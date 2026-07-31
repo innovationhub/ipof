@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Client-facing design system proposal for the Mental Health Forum Moderator Training toolkit.">
+  <title>Moderator Training Toolkit — Design System Proposal</title>
+  <style>
+    :root {
+      --primary: #005eb8;
+      --primary-deep: #004b93;
+      --primary-soft: #e8f1f8;
+      --on-primary: #ffffff;
+      --on-primary-muted: #e5eff8;
+      --on-primary-border: rgb(255 255 255 / 0.34);
+      --on-primary-wash: rgb(255 255 255 / 0.12);
+      --nhs-blue: var(--primary);
+      --nhs-blue-deep: var(--primary-deep);
+      --nhs-blue-soft: var(--primary-soft);
+      --ink: #18252f;
+      --muted: #52636e;
+      --page: #f6f8f5;
+      --surface: #ffffff;
+      --line: #d9e1dd;
+      --input: #cbd8d3;
+      --soft: #eef2ef;
+      --teal: #00afcf;
+      --teal-deep: #007f7a;
+      --teal-soft: #e7f3f1;
+      --coral: #dd5a38;
+      --coral-soft: #fbeae5;
+      --amber: #f0c06e;
+      --amber-soft: #fff1bf;
+      --forest: #1a4b24;
+      --forest-soft: #e7f0e8;
+      --lavender: #656fb4;
+      --lavender-soft: #f0edfb;
+      --support-blue: #77a1d5;
+      --yellow: #f3e950;
+      --lime: #a3cf65;
+      --danger: #b42318;
+      --radius: 8px;
+      --radius-large: 12px;
+      --shadow: 0 14px 36px rgb(24 37 47 / 0.14);
+    }
+
+    :root[data-primary="cyan"] {
+      --primary: #00afcf;
+      --primary-deep: #006879;
+      --primary-soft: #e5f7fa;
+      --on-primary: #18252f;
+      --on-primary-muted: #18252f;
+      --on-primary-border: rgb(24 37 47 / 0.38);
+      --on-primary-wash: rgb(24 37 47 / 0.1);
+    }
+    :root[data-primary="coral"] {
+      --primary: #dd5a38;
+      --primary-deep: #98391f;
+      --primary-soft: #fbeae5;
+      --on-primary: #101820;
+      --on-primary-muted: #101820;
+      --on-primary-border: rgb(16 24 32 / 0.38);
+      --on-primary-wash: rgb(255 255 255 / 0.14);
+    }
+    :root[data-primary="amber"] {
+      --primary: #f0c06e;
+      --primary-deep: #79570f;
+      --primary-soft: #fff5df;
+      --on-primary: #18252f;
+      --on-primary-muted: #18252f;
+      --on-primary-border: rgb(24 37 47 / 0.38);
+      --on-primary-wash: rgb(24 37 47 / 0.1);
+    }
+    :root[data-primary="lavender"] {
+      --primary: #656fb4;
+      --primary-deep: #4c558d;
+      --primary-soft: #efeff9;
+      --on-primary: #ffffff;
+      --on-primary-muted: #ffffff;
+      --on-primary-border: rgb(255 255 255 / 0.36);
+      --on-primary-wash: rgb(0 0 0 / 0.12);
+    }
+    :root[data-primary="forest"] {
+      --primary: #1a4b24;
+      --primary-deep: #123719;
+      --primary-soft: #e7f0e8;
+      --on-primary: #ffffff;
+      --on-primary-muted: #ffffff;
+      --on-primary-border: rgb(255 255 255 / 0.34);
+      --on-primary-wash: rgb(255 255 255 / 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #dfe7e3;
+      color: var(--ink);
+      font-family: Arial, "Helvetica Neue", Helvetica, system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; }
+    svg { display: block; }
+    h1, h2, h3, h4, p { margin: 0; }
+    h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    a { color: inherit; text-underline-offset: 4px; }
+    button, input, textarea { font: inherit; }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      background: var(--ink);
+      color: white;
+      font-weight: 700;
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .document {
+      width: min(1480px, 100%);
+      margin: 0 auto;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .masthead {
+      position: relative;
+      display: grid;
+      min-height: 540px;
+      grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+      align-items: center;
+      gap: 64px;
+      overflow: hidden;
+      padding: 76px 80px 82px;
+      background: var(--nhs-blue);
+      color: var(--on-primary);
+    }
+    .masthead::after {
+      position: absolute;
+      inset: auto 0 0;
+      height: 10px;
+      background: linear-gradient(90deg,
+        var(--teal) 0 18%, var(--coral) 18% 34%, var(--amber) 34% 50%,
+        var(--lavender) 50% 66%, var(--forest) 66% 82%, var(--lime) 82% 100%);
+      content: "";
+    }
+    .masthead-copy { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 24px;
+      padding: 7px 12px;
+      border: 1px solid var(--on-primary-border);
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+    }
+    .eyebrow::before {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--yellow);
+      content: "";
+    }
+    .masthead h1 {
+      max-width: 13ch;
+      font-size: clamp(2.75rem, 5vw, 4.5rem);
+      letter-spacing: -0.035em;
+    }
+    .masthead .lead {
+      max-width: 59ch;
+      margin-top: 24px;
+      color: var(--on-primary-muted);
+      font-size: 1.22rem;
+      line-height: 1.55;
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 32px;
+      color: var(--on-primary-muted);
+      font-size: 0.86rem;
+    }
+    .masthead-art { position: relative; z-index: 1; display: grid; place-items: center; }
+    .masthead-art::before,
+    .masthead-art::after {
+      position: absolute;
+      border: 1px solid var(--on-primary-border);
+      border-radius: 50%;
+      content: "";
+    }
+    .masthead-art::before { width: 420px; height: 420px; }
+    .masthead-art::after { width: 330px; height: 330px; }
+    .masthead-art img {
+      position: relative;
+      width: min(490px, 100%);
+      filter: drop-shadow(0 14px 20px rgb(0 0 0 / 0.18));
+    }
+
+    .theme-lab {
+      display: grid;
+      grid-template-columns: minmax(250px, 0.6fr) minmax(0, 1.4fr);
+      align-items: center;
+      gap: 48px;
+      padding: 34px 80px;
+      border-bottom: 1px solid var(--line);
+      background: white;
+    }
+    .theme-lab h2 { font-size: 1.35rem; }
+    .theme-lab-copy p { max-width: 54ch; margin-top: 7px; color: var(--muted); font-size: 0.88rem; }
+    .theme-options { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; border: 0; }
+    .theme-options legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .theme-option { position: relative; display: inline-flex; min-height: 44px; cursor: pointer; align-items: center; gap: 8px; padding: 7px 11px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: 0.8rem; font-weight: 700; }
+    .theme-option:hover { background: var(--page); }
+    .theme-option:has(input:checked) { border-color: var(--nhs-blue); background: var(--nhs-blue-soft); color: var(--nhs-blue-deep); box-shadow: inset 0 0 0 1px var(--nhs-blue); }
+    .theme-option:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--nhs-blue) 32%, transparent); outline-offset: 2px; }
+    .theme-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .theme-swatch { width: 18px; height: 18px; flex: 0 0 auto; border: 1px solid rgb(24 37 47 / 0.2); border-radius: 50%; background: var(--choice); }
+    .theme-status { margin-top: 9px; color: var(--muted); font-size: 0.78rem; }
+
+    .contents {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 54px;
+      padding: 46px 80px;
+      border-bottom: 1px solid var(--line);
+      background: var(--page);
+    }
+    .contents h2 { font-size: 1rem; }
+    .contents p { max-width: 68ch; color: var(--muted); }
+    .contents ol {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px 24px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: contents;
+    }
+    .contents li { counter-increment: contents; }
+    .contents a { display: block; color: var(--nhs-blue-deep); font-size: 0.91rem; font-weight: 700; }
+    .contents a::before { color: var(--muted); content: counter(contents, decimal-leading-zero) "  "; }
+
+    .section { padding: 76px 80px; border-bottom: 1px solid var(--line); }
+    .section.tinted { background: var(--page); }
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(270px, 0.65fr) minmax(360px, 1fr);
+      align-items: end;
+      gap: 54px;
+      margin-bottom: 40px;
+    }
+    .section-index { margin-bottom: 8px; color: var(--nhs-blue-deep); font-size: 0.84rem; font-weight: 700; }
+    .section-heading h2 { max-width: 22ch; font-size: clamp(2rem, 3vw, 2.55rem); letter-spacing: -0.025em; }
+    .section-heading > p { max-width: 66ch; color: var(--muted); }
+    .subsection { margin-top: 46px; }
+    .subsection-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
+    .subsection-heading h3 { font-size: 1.35rem; }
+    .subsection-heading p { max-width: 64ch; color: var(--muted); font-size: 0.92rem; }
+
+    .principle-lead {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-large);
+    }
+    .principle-copy { min-width: 0; padding: 38px; }
+    .principle-copy h3 { max-width: 24ch; color: var(--nhs-blue-deep); font-size: 2rem; }
+    .principle-copy p { max-width: 58ch; margin-top: 14px; color: var(--muted); }
+    .formula { display: grid; min-width: 0; align-content: center; gap: 13px; padding: 32px 38px; background: var(--nhs-blue); color: var(--on-primary); }
+    .formula-row { display: grid; grid-template-columns: 38px 1fr; align-items: center; gap: 13px; }
+    .formula-row > div { min-width: 0; }
+    .formula-mark { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid var(--on-primary-border); border-radius: 50%; font-weight: 700; }
+    .formula-row strong, .formula-row span { display: block; }
+    .formula-row > .formula-mark { display: grid; place-items: center; line-height: 1; }
+    .formula-row div span { color: var(--on-primary-muted); font-size: 0.86rem; overflow-wrap: anywhere; }
+    .principles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 24px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-large); background: var(--line); }
+    .principle { min-height: 180px; padding: 26px; background: white; }
+    .principle-number { color: var(--nhs-blue-deep); font-size: 0.8rem; font-weight: 700; }
+    .principle h3 { margin-top: 28px; font-size: 1.1rem; }
+    .principle p { margin-top: 8px; color: var(--muted); font-size: 0.9rem; }
+
+    .palette-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .palette-group { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-large); background: white; }
+    .palette-group-head { padding: 22px 24px; border-bottom: 1px solid var(--line); }
+    .palette-group-head h3 { font-size: 1.2rem; }
+    .palette-group-head p { margin-top: 5px; color: var(--muted); font-size: 0.89rem; }
+    .swatches { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .swatch { min-height: 145px; padding: 18px; color: var(--ink); }
+    .swatch.dark { color: white; }
+    .swatch strong, .swatch span, .swatch small { display: block; }
+    .swatch span { margin-top: 42px; font-size: 0.8rem; font-weight: 700; }
+    .swatch small { margin-top: 2px; font-weight: 400; opacity: 1; }
+    .token-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .token-table th, .token-table td { padding: 13px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .token-table tr:last-child td { border-bottom: 0; }
+    .token-table th { background: var(--soft); font-size: 0.78rem; }
+    .token-chip { display: inline-block; width: 13px; height: 13px; margin-right: 8px; border: 1px solid rgb(0 0 0 / 0.12); border-radius: 50%; vertical-align: -2px; }
+    .colour-rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; }
+    .rule-card { padding: 22px; border-top: 4px solid var(--nhs-blue); background: white; box-shadow: inset 0 0 0 1px var(--line); }
+    .rule-card h3 { font-size: 1.05rem; }
+    .rule-card p { margin-top: 7px; color: var(--muted); font-size: 0.89rem; }
+
+    .topic-map { display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-large); }
+    .topic { display: grid; grid-template-columns: 78px 1fr; align-items: center; gap: 16px; min-height: 136px; padding: 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: white; }
+    .topic:nth-child(3n) { border-right: 0; }
+    .topic:nth-last-child(-n+3) { border-bottom: 0; }
+    .topic-art { display: grid; width: 78px; height: 82px; place-items: center; overflow: hidden; border-radius: var(--radius); background: var(--topic-soft); }
+    .topic-art img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+    .topic-kicker { color: var(--topic); font-size: 0.76rem; font-weight: 700; }
+    .topic h3 { margin-top: 4px; font-size: 1rem; }
+    .topic p { margin-top: 5px; color: var(--muted); font-size: 0.79rem; line-height: 1.45; }
+
+    .type-layout { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; }
+    .type-specimen { padding: 36px; border: 1px solid var(--line); border-radius: var(--radius-large); background: white; }
+    .type-display { max-width: 18ch; font-size: 2.8rem; font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
+    .type-intro { max-width: 52ch; margin-top: 24px; font-size: 1.18rem; line-height: 1.55; }
+    .type-body { max-width: 70ch; margin-top: 20px; color: var(--muted); }
+    .type-rules { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-large); background: white; }
+    .type-rule { display: grid; grid-template-columns: 115px 1fr; gap: 16px; padding: 16px 18px; border-bottom: 1px solid var(--line); font-size: 0.86rem; }
+    .type-rule:last-child { border-bottom: 0; }
+    .type-rule span { color: var(--muted); }
+
+    .foundations { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 28px; }
+    .foundation { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-large); background: white; }
+    .foundation h3 { font-size: 1.05rem; }
+    .foundation p { margin-top: 8px; color: var(--muted); font-size: 0.89rem; }
+    .spacing-demo { display: flex; align-items: end; gap: 8px; height: 72px; margin-top: 20px; }
+    .spacing-demo span { width: 22px; border-radius: 3px 3px 0 0; background: var(--nhs-blue); }
+    .radius-demo { display: flex; gap: 10px; margin-top: 20px; }
+    .radius-demo span { width: 54px; height: 54px; border: 1px solid var(--input); background: var(--page); }
+    .surface-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 20px; padding: 10px; border: 1px solid var(--line); background: var(--page); }
+    .surface-demo span { min-height: 45px; border: 1px solid var(--line); background: white; }
+
+    .browser { overflow: hidden; border: 1px solid #bfcac5; border-radius: 10px; background: white; box-shadow: 0 10px 24px rgb(24 37 47 / 0.1); }
+    .browser-bar { display: flex; gap: 6px; height: 28px; align-items: center; padding: 0 12px; border-bottom: 1px solid var(--line); background: var(--soft); }
+    .browser-dot { width: 7px; height: 7px; border-radius: 50%; background: #aab7b1; }
+    .shell-demo { display: grid; min-height: 570px; grid-template-columns: 222px 1fr; }
+    .demo-sidebar { display: flex; flex-direction: column; padding: 22px 14px; background: var(--nhs-blue); color: var(--on-primary); }
+    .demo-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 18px; border-bottom: 1px solid var(--on-primary-border); font-size: 0.85rem; font-weight: 700; }
+    .demo-brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 9px; background: var(--on-primary-wash); }
+    .demo-nav { display: grid; gap: 4px; margin-top: 18px; }
+    .demo-nav span { padding: 8px 10px; border-radius: 7px; font-size: 0.76rem; }
+    .demo-nav .active { background: var(--on-primary-wash); box-shadow: inset 0 0 0 1px var(--on-primary-border); }
+    .demo-sidebar-progress { margin-top: auto; padding: 16px 8px 0; border-top: 1px solid var(--on-primary-border); font-size: 0.72rem; }
+    .demo-sidebar-progress div { height: 4px; margin-top: 8px; overflow: hidden; border-radius: 999px; background: var(--on-primary-wash); }
+    .demo-sidebar-progress span { display: block; width: 44%; height: 100%; background: var(--on-primary); }
+    .demo-main { background: var(--page); }
+    .demo-hero { padding: 26px 30px 22px; border-bottom: 1px solid var(--line); background: white; }
+    .demo-hero h3 { max-width: 26ch; font-size: 1.75rem; }
+    .demo-hero p { max-width: 55ch; margin-top: 8px; color: var(--muted); font-size: 0.78rem; }
+    .demo-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .mini-button { display: inline-flex; min-height: 34px; align-items: center; padding: 7px 12px; border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--ink); font-size: 0.73rem; font-weight: 700; }
+    .mini-button.primary { border-color: var(--nhs-blue); background: var(--nhs-blue); color: var(--on-primary); }
+    .demo-content { display: grid; grid-template-columns: 1fr 215px; gap: 20px; padding: 24px 30px; }
+    .demo-list { overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    .demo-list-head { display: flex; justify-content: space-between; padding: 13px 14px; border-bottom: 1px solid var(--line); font-size: 0.74rem; }
+    .demo-module { display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 11px; min-height: 78px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    .demo-module:last-child { border-bottom: 0; }
+    .demo-module img { width: 54px; height: 48px; object-fit: contain; border-radius: 6px; background: var(--topic-soft); }
+    .demo-module strong { display: block; font-size: 0.72rem; }
+    .demo-module small { display: block; margin-top: 3px; color: var(--muted); font-size: 0.62rem; }
+    .demo-status { padding: 3px 7px; border: 1px solid #bbd5ee; border-radius: 999px; background: #eff6fc; color: #145b99; font-size: 0.58rem; font-weight: 700; }
+    .demo-status.complete { border-color: #b8d8bf; background: #edf7ef; color: var(--forest); }
+    .demo-progress-card { align-self: start; padding: 17px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    .demo-progress-card h4 { font-size: 0.88rem; }
+    .demo-progress-card p { margin-top: 5px; color: var(--muted); font-size: 0.68rem; }
+    .progress-line { height: 7px; margin-top: 14px; overflow: hidden; border-radius: 999px; background: var(--soft); }
+    .progress-line span { display: block; width: 44%; height: 100%; background: var(--nhs-blue); }
+
+    .layout-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; }
+    .layout-note { padding: 21px; border-left: 4px solid var(--nhs-blue); background: var(--page); }
+    .layout-note h3 { font-size: 1rem; }
+    .layout-note p { margin-top: 7px; color: var(--muted); font-size: 0.86rem; }
+
+    .component-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .component-panel { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-large); background: white; }
+    .component-head { padding: 20px 22px; border-bottom: 1px solid var(--line); }
+    .component-head h3 { font-size: 1.1rem; }
+    .component-head p { margin-top: 5px; color: var(--muted); font-size: 0.85rem; }
+    .component-body { min-height: 200px; padding: 24px 22px; background: var(--page); }
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; padding: 8px 14px; border: 1px solid transparent; border-radius: var(--radius); background: var(--nhs-blue); color: var(--on-primary); font-size: 0.87rem; font-weight: 700; }
+    .button.outline { border-color: var(--line); background: white; color: var(--ink); }
+    .button.secondary { background: var(--teal-soft); color: #143a37; }
+    .button.ghost { background: transparent; color: var(--ink); }
+    .button.destructive { background: #f9e9e7; color: var(--danger); }
+    .button[disabled] { opacity: 0.5; }
+    .button-rule { margin-top: 18px; color: var(--muted); font-size: 0.8rem; }
+    .status-row { display: flex; flex-wrap: wrap; gap: 9px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 2px 9px; border: 1px solid #d5dce0; border-radius: 999px; background: #f1f3f5; color: #40515b; font-size: 0.74rem; font-weight: 700; }
+    .badge::before { width: 7px; height: 7px; border: 2px solid currentColor; border-radius: 50%; content: ""; }
+    .badge.started { border-color: #bed7ed; background: #eff6fc; color: #145b99; }
+    .badge.complete { border-color: #bddac3; background: #edf7ef; color: var(--forest); }
+    .badge.complete::before { border: 0; background: currentColor; }
+    .alert { margin-top: 18px; padding: 15px 16px; border: 1px solid #bed7ed; border-radius: var(--radius); background: #eff6fc; color: #163d60; }
+    .alert strong { display: block; font-size: 0.88rem; }
+    .alert p { margin-top: 3px; font-size: 0.8rem; }
+    .field-label { display: block; font-size: 0.88rem; font-weight: 700; }
+    .textarea { width: 100%; min-height: 108px; margin-top: 8px; padding: 10px; resize: none; border: 1px solid var(--input); border-radius: var(--radius); background: white; color: var(--muted); font-size: 0.86rem; }
+    .field-help { margin-top: 7px; color: var(--muted); font-size: 0.75rem; }
+    .accordion { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .accordion-row { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); font-size: 0.86rem; font-weight: 700; }
+    .accordion-row:last-child { border-bottom: 0; }
+    .accordion-row span:last-child { color: var(--muted); font-size: 1.1rem; }
+    .quiz-choice { display: flex; min-height: 48px; align-items: flex-start; gap: 11px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.84rem; }
+    .radio { display: grid; width: 17px; height: 17px; flex: 0 0 auto; place-items: center; margin-top: 3px; border: 1px solid var(--input); border-radius: 50%; background: white; }
+    .quiz-choice.selected { color: var(--nhs-blue-deep); font-weight: 700; }
+    .quiz-choice.selected .radio { border: 5px solid var(--nhs-blue); }
+    .component-guidance { padding: 15px 22px; border-top: 1px solid var(--line); font-size: 0.78rem; }
+    .component-guidance strong { color: var(--nhs-blue-deep); }
+
+    .reader-demo { display: grid; min-height: 590px; grid-template-columns: 250px 1fr; }
+    .reader-rail { border-right: 1px solid var(--line); background: white; }
+    .reader-rail-head { padding: 20px; border-bottom: 1px solid var(--line); }
+    .reader-rail-head a { color: var(--nhs-blue-deep); font-size: 0.7rem; font-weight: 700; }
+    .reader-rail-head h3 { margin-top: 13px; font-size: 1.05rem; }
+    .reader-rail-head p { margin-top: 7px; color: var(--muted); font-size: 0.67rem; }
+    .step-list { display: grid; gap: 3px; padding: 13px; }
+    .step { display: grid; grid-template-columns: 26px 1fr; align-items: center; gap: 9px; padding: 8px; border-radius: 7px; font-size: 0.68rem; }
+    .step.active { background: color-mix(in srgb, var(--nhs-blue) 10%, transparent); color: var(--nhs-blue-deep); font-weight: 700; }
+    .step-mark { display: grid; width: 24px; height: 24px; place-items: center; border: 1px solid var(--input); border-radius: 50%; font-size: 0.61rem; }
+    .step.done .step-mark { border-color: var(--forest); background: var(--forest); color: white; }
+    .step.active .step-mark { border-color: var(--nhs-blue); background: var(--nhs-blue); color: var(--on-primary); }
+    .reader-main { display: flex; min-width: 0; flex-direction: column; background: var(--page); }
+    .reader-columns { display: grid; grid-template-columns: minmax(0, 1fr) 195px; gap: 26px; padding: 32px 36px; }
+    .reader-article .step-label { color: var(--nhs-blue-deep); font-size: 0.7rem; font-weight: 700; }
+    .reader-article h3 { max-width: 18ch; margin-top: 5px; font-size: 1.8rem; }
+    .reader-article hr { height: 1px; margin: 18px 0; border: 0; background: var(--line); }
+    .reader-article p { max-width: 66ch; color: var(--muted); font-size: 0.76rem; }
+    .learning-cue { display: grid; grid-template-columns: 58px 1fr; align-items: center; gap: 13px; margin-top: 20px; padding: 14px; border-left: 4px solid var(--amber); background: var(--amber-soft); }
+    .learning-cue img { width: 58px; height: 48px; object-fit: contain; }
+    .learning-cue strong, .learning-cue span { display: block; }
+    .learning-cue strong { font-size: 0.76rem; }
+    .learning-cue span { margin-top: 2px; color: #514116; font-size: 0.68rem; }
+    .reader-tools { align-self: start; padding: 15px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .reader-tools h4 { font-size: 0.78rem; }
+    .reader-tools p { margin: 7px 0 13px; color: var(--muted); font-size: 0.65rem; }
+    .reader-tools .mini-button { display: flex; width: 100%; margin-top: 6px; justify-content: center; }
+    .reader-footer { display: flex; margin-top: auto; justify-content: space-between; padding: 12px 36px; border-top: 1px solid var(--line); background: rgb(246 248 245 / 0.96); }
+
+    .journey { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-large); background: white; }
+    .journey-step { position: relative; min-height: 190px; padding: 24px 21px; border-right: 1px solid var(--line); }
+    .journey-step:last-child { border-right: 0; }
+    .journey-number { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; background: var(--nhs-blue-soft); color: var(--nhs-blue-deep); font-size: 0.78rem; font-weight: 700; }
+    .journey-step h3 { margin-top: 26px; font-size: 0.96rem; }
+    .journey-step p { margin-top: 7px; color: var(--muted); font-size: 0.8rem; }
+    .privacy-panel { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: 0; margin-top: 26px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-large); }
+    .privacy-copy { padding: 30px; background: var(--nhs-blue); color: var(--on-primary); }
+    .privacy-copy h3 { font-size: 1.45rem; }
+    .privacy-copy p { margin-top: 12px; color: var(--on-primary-muted); font-size: 0.89rem; }
+    .privacy-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
+    .privacy-rule { padding: 24px; background: white; }
+    .privacy-rule strong { display: block; font-size: 0.9rem; }
+    .privacy-rule span { display: block; margin-top: 6px; color: var(--muted); font-size: 0.8rem; }
+
+    .illustration-roles { display: grid; grid-template-columns: 1.25fr 0.9fr 0.7fr; gap: 20px; }
+    .illustration-role { display: flex; min-height: 330px; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-large); background: white; }
+    .illustration-image { display: grid; min-height: 220px; flex: 1; place-items: center; padding: 20px; background: var(--nhs-blue-soft); }
+    .illustration-image img { max-height: 185px; object-fit: contain; }
+    .illustration-role:nth-child(2) .illustration-image { background: var(--lavender-soft); }
+    .illustration-role:nth-child(3) .illustration-image { background: var(--amber-soft); }
+    .illustration-role figcaption { padding: 19px 20px; }
+    .illustration-role h3 { font-size: 1rem; }
+    .illustration-role p { margin-top: 6px; color: var(--muted); font-size: 0.82rem; }
+    .usage { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+    .usage-column { padding: 25px; border: 1px solid var(--line); background: white; }
+    .usage-column.use { border-top: 4px solid var(--forest); }
+    .usage-column.avoid { border-top: 4px solid var(--coral); }
+    .usage-column h3 { font-size: 1.05rem; }
+    .usage-column ul { margin: 14px 0 0; padding-left: 20px; color: var(--muted); font-size: 0.87rem; }
+    .usage-column li + li { margin-top: 6px; }
+    .icon-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 24px; }
+    .icon-example { display: grid; min-height: 92px; place-items: center; gap: 5px; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: white; color: var(--nhs-blue-deep); font-size: 0.72rem; font-weight: 700; }
+    .icon-example svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+
+    .responsive-grid { display: grid; grid-template-columns: 1fr 0.58fr; align-items: end; gap: 28px; }
+    .device { padding: 10px; border: 1px solid #aebcb6; border-radius: 16px; background: #25323a; box-shadow: 0 10px 22px rgb(24 37 47 / 0.14); }
+    .device-screen { overflow: hidden; border-radius: 9px; background: var(--page); }
+    .desktop-screen { display: grid; min-height: 330px; grid-template-columns: 140px 1fr; }
+    .device-sidebar { padding: 15px 9px; background: var(--nhs-blue); color: var(--on-primary); }
+    .device-line { height: 7px; margin-bottom: 9px; border-radius: 999px; background: var(--on-primary-border); }
+    .device-line.active { height: 26px; border-radius: 6px; background: var(--on-primary-wash); box-shadow: inset 0 0 0 1px var(--on-primary-border); }
+    .device-content { padding: 22px; }
+    .device-title { width: 64%; height: 19px; border-radius: 4px; background: var(--ink); }
+    .device-copy { width: 76%; height: 7px; margin-top: 9px; border-radius: 999px; background: var(--input); }
+    .device-card { height: 62px; margin-top: 16px; border: 1px solid var(--line); border-radius: 8px; background: white; }
+    .mobile-screen { min-height: 430px; }
+    .mobile-head { display: flex; height: 50px; align-items: center; justify-content: space-between; padding: 0 14px; border-bottom: 1px solid var(--line); background: white; font-size: 0.65rem; font-weight: 700; }
+    .menu-box { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid var(--line); border-radius: 6px; }
+    .mobile-content { padding: 18px 14px; }
+    .mobile-select { height: 42px; margin-top: 18px; border: 1px solid var(--line); border-radius: 7px; background: white; }
+    .responsive-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 25px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-large); background: var(--line); }
+    .responsive-rule { padding: 22px; background: white; }
+    .responsive-rule strong { display: block; font-size: 0.9rem; }
+    .responsive-rule span { display: block; margin-top: 5px; color: var(--muted); font-size: 0.81rem; }
+
+    .access-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .access-item { min-height: 170px; padding: 23px; border: 1px solid var(--line); border-radius: var(--radius-large); background: white; }
+    .access-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--forest-soft); color: var(--forest); font-weight: 700; }
+    .access-item h3 { margin-top: 22px; font-size: 1rem; }
+    .access-item p { margin-top: 7px; color: var(--muted); font-size: 0.83rem; }
+    .focus-demo { display: flex; align-items: center; justify-content: space-between; gap: 25px; margin-top: 26px; padding: 27px; border: 1px solid var(--line); border-radius: var(--radius-large); background: var(--page); }
+    .focus-demo-copy h3 { font-size: 1.08rem; }
+    .focus-demo-copy p { max-width: 62ch; margin-top: 6px; color: var(--muted); font-size: 0.85rem; }
+    .focus-control { display: inline-flex; min-height: 44px; flex: 0 0 auto; align-items: center; padding: 8px 14px; border: 1px solid var(--nhs-blue); border-radius: var(--radius); background: white; color: var(--nhs-blue-deep); box-shadow: 0 0 0 3px color-mix(in srgb, var(--nhs-blue) 28%, transparent); font-weight: 700; }
+
+    .boundaries { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .boundary { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-large); background: white; }
+    .boundary h3 { font-size: 1.15rem; }
+    .boundary ul { margin: 16px 0 0; padding-left: 20px; color: var(--muted); }
+    .boundary li + li { margin-top: 8px; }
+
+    .approval { padding: 76px 80px; background: var(--nhs-blue); color: var(--on-primary); }
+    .approval-grid { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 58px; }
+    .approval h2 { max-width: 16ch; font-size: 2.5rem; }
+    .approval > p { color: var(--on-primary-muted); }
+    .approval-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .approval-item { display: grid; grid-template-columns: 28px 1fr; gap: 11px; padding: 17px; border: 1px solid var(--on-primary-border); border-radius: var(--radius); background: var(--on-primary-wash); }
+    .approval-check { display: grid; width: 25px; height: 25px; place-items: center; border-radius: 50%; background: var(--on-primary); color: var(--nhs-blue); font-weight: 700; }
+    .approval-item strong { display: block; font-size: 0.87rem; }
+    .approval-item div span { display: block; margin-top: 3px; color: var(--on-primary); font-size: 0.75rem; }
+    .approval-note { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--on-primary-border); color: var(--on-primary-muted); font-size: 0.86rem; }
+    .footer { display: flex; justify-content: space-between; gap: 30px; padding: 24px 80px; background: var(--ink); color: rgb(255 255 255 / 0.68); font-size: 0.75rem; }
+
+    @media (max-width: 1050px) {
+      .section, .approval { padding: 64px 48px; }
+      .contents { padding-inline: 48px; }
+      .theme-lab { grid-template-columns: 1fr; gap: 20px; padding-inline: 48px; }
+      .masthead, .section-heading, .approval-grid { grid-template-columns: 1fr; }
+      .masthead-art { max-width: 520px; }
+      .contents { grid-template-columns: 1fr; gap: 20px; }
+      .contents ol { grid-template-columns: repeat(2, 1fr); }
+      .principle-lead, .palette-roles, .type-layout { grid-template-columns: 1fr; }
+      .principles { grid-template-columns: repeat(2, 1fr); }
+      .topic-map { grid-template-columns: repeat(2, 1fr); }
+      .topic:nth-child(3n) { border-right: 1px solid var(--line); }
+      .topic:nth-child(2n) { border-right: 0; }
+      .topic:nth-last-child(-n+3) { border-bottom: 1px solid var(--line); }
+      .topic:nth-last-child(-n+2) { border-bottom: 0; }
+      .journey { grid-template-columns: repeat(3, 1fr); }
+      .journey-step { border-bottom: 1px solid var(--line); }
+      .journey-step:nth-child(3) { border-right: 0; }
+      .journey-step:nth-last-child(-n+2) { border-bottom: 0; }
+      .shell-demo { grid-template-columns: 180px 1fr; }
+      .demo-content { grid-template-columns: 1fr; }
+      .demo-progress-card { display: none; }
+      .reader-demo { grid-template-columns: 210px 1fr; }
+      .reader-columns { grid-template-columns: 1fr; }
+      .reader-tools { border: 1px solid var(--line); padding: 15px; }
+      .illustration-roles { grid-template-columns: 1fr 1fr; }
+      .illustration-role:first-child { grid-column: 1 / -1; }
+      .access-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 850px) {
+      .component-grid, .privacy-panel, .responsive-grid, .boundaries { grid-template-columns: 1fr; }
+      .shell-demo, .reader-demo { grid-template-columns: 1fr; }
+      .demo-sidebar, .reader-rail { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      body { background: white; }
+      .document { box-shadow: none; }
+      .masthead, .section, .approval { padding: 52px 24px; }
+      .theme-lab { padding: 30px 24px; }
+      .masthead { min-height: auto; gap: 42px; }
+      .masthead-art::before { width: 300px; height: 300px; }
+      .masthead-art::after { width: 230px; height: 230px; }
+      .contents { padding: 34px 24px; }
+      .contents ol { grid-template-columns: 1fr; }
+      .section-heading { gap: 18px; }
+      .principle-lead, .palette-roles, .type-layout, .privacy-panel, .responsive-grid, .boundaries { grid-template-columns: 1fr; }
+      .principles, .foundations, .colour-rules, .component-grid, .access-grid { grid-template-columns: 1fr; }
+      .swatches { grid-template-columns: repeat(2, 1fr); }
+      .topic-map { grid-template-columns: 1fr; }
+      .topic, .topic:nth-child(2n), .topic:nth-child(3n), .topic:nth-last-child(-n+2) { border-right: 0; border-bottom: 1px solid var(--line); }
+      .topic:last-child { border-bottom: 0; }
+      .shell-demo { grid-template-columns: 1fr; }
+      .demo-sidebar { display: none; }
+      .demo-content { grid-template-columns: 1fr; padding: 18px; }
+      .demo-progress-card { display: none; }
+      .layout-notes { grid-template-columns: 1fr; }
+      .reader-demo { grid-template-columns: 1fr; }
+      .reader-rail { display: none; }
+      .reader-columns { grid-template-columns: 1fr; padding: 24px; }
+      .reader-tools { border: 1px solid var(--line); padding: 15px; }
+      .reader-footer { padding: 12px 24px; }
+      .journey { grid-template-columns: 1fr; }
+      .journey-step, .journey-step:nth-child(3), .journey-step:nth-last-child(-n+2) { border-right: 0; border-bottom: 1px solid var(--line); }
+      .journey-step:last-child { border-bottom: 0; }
+      .privacy-rules, .responsive-rules { grid-template-columns: 1fr; }
+      .illustration-roles { grid-template-columns: 1fr; }
+      .illustration-role:first-child { grid-column: auto; }
+      .usage { grid-template-columns: 1fr; }
+      .icon-row { grid-template-columns: repeat(3, 1fr); }
+      .focus-demo { align-items: flex-start; flex-direction: column; }
+      .approval-list { grid-template-columns: 1fr; }
+      .footer { flex-direction: column; padding: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    @media print {
+      @page { size: A4 landscape; margin: 12mm; }
+      body { background: white; font-size: 11px; }
+      .document { width: 100%; box-shadow: none; }
+      .skip-link, .theme-lab, .contents { display: none; }
+      .masthead, .section, .approval { padding: 36px; break-inside: avoid; }
+      .masthead { min-height: 0; }
+      .browser, .component-panel, .palette-group, .foundation, .access-item { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to design system</a>
+  <main class="document" id="main-content">
+    <header class="masthead">
+      <div class="masthead-copy">
+        <p class="eyebrow">Design system proposal · for sign-off</p>
+        <h1>Mental Health Forum Moderator Training</h1>
+        <p class="lead">This proposal defines the navigation, typography, colour, components and learning patterns for the toolkit. The colour scheme combines <span data-primary-name>NHS blue</span> with accents taken from the commissioned artwork.</p>
+        <div class="masthead-meta">
+          <span>Visual and interaction specification</span><span>Responsive web application</span><span>July 2026</span>
+        </div>
+      </div>
+      <figure class="masthead-art">
+        <img src="../../public/illustrations/Main%20Image.svg" alt="Commissioned illustration showing people, speech and connection">
+      </figure>
+    </header>
+
+    <section class="theme-lab" id="primary-preview" aria-labelledby="primary-preview-title">
+      <div class="theme-lab-copy">
+        <h2 id="primary-preview-title">Test the primary colour</h2>
+        <p id="primary-preview-instruction">Choose a structural primary for this document. Navigation, actions, focus and section markers will update; the topic palette will remain fixed.</p>
+      </div>
+      <div>
+        <fieldset class="theme-options" aria-describedby="primary-preview-instruction primary-preview-status">
+          <legend>Choose a primary colour</legend>
+          <label class="theme-option"><input type="radio" name="primary-preview" value="nhs" checked><span class="theme-swatch" style="--choice:#005eb8"></span><span>NHS blue</span></label>
+          <label class="theme-option"><input type="radio" name="primary-preview" value="cyan"><span class="theme-swatch" style="--choice:#00afcf"></span><span>Cyan</span></label>
+          <label class="theme-option"><input type="radio" name="primary-preview" value="coral"><span class="theme-swatch" style="--choice:#dd5a38"></span><span>Coral</span></label>
+          <label class="theme-option"><input type="radio" name="primary-preview" value="amber"><span class="theme-swatch" style="--choice:#f0c06e"></span><span>Amber</span></label>
+          <label class="theme-option"><input type="radio" name="primary-preview" value="lavender"><span class="theme-swatch" style="--choice:#656fb4"></span><span>Lavender</span></label>
+          <label class="theme-option"><input type="radio" name="primary-preview" value="forest"><span class="theme-swatch" style="--choice:#1a4b24"></span><span>Forest</span></label>
+        </fieldset>
+        <p class="theme-status" id="primary-preview-status" role="status" aria-live="polite">NHS blue is shown as the structural primary.</p>
+      </div>
+    </section>
+
+    <nav class="contents" aria-label="Document contents">
+      <div><h2>Design system contents</h2><p>The sections below define the proposed visual and interaction rules for the toolkit.</p></div>
+      <ol>
+        <li><a href="#principles">Principles</a></li>
+        <li><a href="#colour">Colour</a></li>
+        <li><a href="#topics">Topic identity</a></li>
+        <li><a href="#type">Typography</a></li>
+        <li><a href="#structure">Structure</a></li>
+        <li><a href="#components">Components</a></li>
+        <li><a href="#patterns">Learning patterns</a></li>
+        <li><a href="#imagery">Imagery and icons</a></li>
+        <li><a href="#responsive">Responsive behaviour</a></li>
+        <li><a href="#accessibility">Accessibility</a></li>
+        <li><a href="#boundaries">System boundaries</a></li>
+        <li><a href="#approval">Approval</a></li>
+      </ol>
+    </nav>
+
+    <section class="section" id="principles" aria-labelledby="principles-title">
+      <div class="section-heading">
+        <div><p class="section-index">01 · Governing principles</p><h2 id="principles-title">A stable system for focused learning</h2></div>
+        <p>The interface stays consistent across the course. Topic colour and artwork help learners recognise where they are without changing how navigation, reading, reflection or assessment works.</p>
+      </div>
+      <div class="principle-lead">
+        <div class="principle-copy"><h3>Content leads. The interface supports.</h3><p>Navigation and progress remain visible, while learning content is given a quiet reading surface and a clear hierarchy. Colour is used for orientation and state, not to fill space.</p></div>
+        <div class="formula" aria-label="Design system formula">
+          <div class="formula-row"><span class="formula-mark">1</span><div><strong>Consistent foundation</strong><span data-primary-foundation>NHS blue, neutral surfaces and shared controls</span></div></div>
+          <div class="formula-row"><span class="formula-mark">+</span><div><strong>Topic identity</strong><span>One artwork colour and one illustration</span></div></div>
+          <div class="formula-row"><span class="formula-mark">+</span><div><strong>Accessible patterns</strong><span>Labels, status, focus and responsive structure</span></div></div>
+        </div>
+      </div>
+      <div class="principles">
+        <article class="principle"><span class="principle-number">01</span><h3>Learning first</h3><p>Every visual choice supports orientation, comprehension or completion of a learning task.</p></article>
+        <article class="principle"><span class="principle-number">02</span><h3>Stable navigation</h3><p>Global and topic navigation use repeatable positions, labels and interaction patterns.</p></article>
+        <article class="principle"><span class="principle-number">03</span><h3>Visible progress</h3><p>Text, percentage, progress bars and status labels work together. Colour never carries status alone.</p></article>
+        <article class="principle"><span class="principle-number">04</span><h3>Private reflection</h3><p>Reflection interfaces state clearly that answers stay in the learner’s browser.</p></article>
+        <article class="principle"><span class="principle-number">05</span><h3>Quiet surfaces</h3><p>White and lightly tinted surfaces protect readability and keep sensitive content calm.</p></article>
+        <article class="principle"><span class="principle-number">06</span><h3>Controlled expression</h3><p>Illustration and topic colour add identity at planned moments rather than decorating every page.</p></article>
+        <article class="principle"><span class="principle-number">07</span><h3>Plain language</h3><p>Labels describe the task directly: Start, Resume, Mark complete, Download and Clear.</p></article>
+        <article class="principle"><span class="principle-number">08</span><h3>Responsive by default</h3><p>The same hierarchy adapts from a persistent desktop rail to compact mobile controls.</p></article>
+      </div>
+    </section>
+
+    <section class="section tinted" id="colour" aria-labelledby="colour-title">
+      <div class="section-heading">
+        <div><p class="section-index">02 · Colour system</p><h2 id="colour-title">Structure from <span data-primary-name>NHS blue</span>, identity from the artwork</h2></div>
+        <p><span data-primary-name>NHS blue</span> anchors navigation, actions and keyboard focus. Commissioned illustration colours identify topics and support selected learning moments. Neutral colours carry most reading and layout work.</p>
+      </div>
+      <div class="palette-roles">
+        <article class="palette-group">
+          <header class="palette-group-head"><h3>Structural palette</h3><p>Consistent across every route and topic.</p></header>
+          <div class="swatches">
+            <div class="swatch" style="background:var(--nhs-blue);color:var(--on-primary)"><strong data-primary-name>NHS blue</strong><span><span data-primary-hex>#005EB8</span><small>Navigation, action, focus</small></span></div>
+            <div class="swatch" style="background:#f6f8f5"><strong>Page</strong><span>#F6F8F5<small>Application background</small></span></div>
+            <div class="swatch" style="background:#ffffff"><strong>Surface</strong><span>#FFFFFF<small>Reading and task surfaces</small></span></div>
+            <div class="swatch dark" style="background:#18252f"><strong>Ink</strong><span>#18252F<small>Primary text</small></span></div>
+            <div class="swatch dark" style="background:#52636e"><strong>Muted</strong><span>#52636E<small>Supporting text</small></span></div>
+            <div class="swatch" style="background:#d9e1dd"><strong>Border</strong><span>#D9E1DD<small>Grouping and separation</small></span></div>
+          </div>
+        </article>
+        <article class="palette-group">
+          <header class="palette-group-head"><h3>Illustration-derived palette</h3><p>Used selectively for topic identity and learning cues.</p></header>
+          <div class="swatches">
+            <div class="swatch" style="background:#00afcf"><strong>Cyan</strong><span>#00AFCF<small>Topic identity</small></span></div>
+            <div class="swatch" style="background:#dd5a38;color:#101820"><strong>Coral</strong><span>#DD5A38<small>Topic identity</small></span></div>
+            <div class="swatch" style="background:#f0c06e"><strong>Amber</strong><span>#F0C06E<small>Topic and reflection</small></span></div>
+            <div class="swatch dark" style="background:#656fb4"><strong>Lavender</strong><span>#656FB4<small>Topic and glossary</small></span></div>
+            <div class="swatch dark" style="background:#1a4b24"><strong>Forest</strong><span>#1A4B24<small>Topic and completion</small></span></div>
+            <div class="swatch" style="background:linear-gradient(90deg,#77a1d5 0 33%,#f3e950 33% 66%,#a3cf65 66%)"><strong>Supporting art</strong><span>Blue · yellow · lime<small>Illustration details only</small></span></div>
+          </div>
+        </article>
+      </div>
+      <div class="subsection">
+        <div class="subsection-heading"><h3>Semantic colours</h3><p>State meanings remain fixed even when the current topic uses a similar colour.</p></div>
+        <table class="token-table">
+          <thead><tr><th>Meaning</th><th>Presentation</th><th>Use</th><th>Required support</th></tr></thead>
+          <tbody>
+            <tr><td><span class="token-chip" style="background:#f1f3f5"></span>Not started</td><td>Neutral grey</td><td>Untouched topics and steps</td><td>Status text and dashed-circle icon</td></tr>
+            <tr><td><span class="token-chip" style="background:#eff6fc"></span>In progress</td><td>Soft blue</td><td>Started topics and active work</td><td>Status text, clock icon and percentage</td></tr>
+            <tr><td><span class="token-chip" style="background:#edf7ef"></span>Complete</td><td>Soft green</td><td>Completed topics, steps and results</td><td>Status text and check icon</td></tr>
+            <tr><td><span class="token-chip" style="background:#fff1bf"></span>Reflect or review</td><td>Soft amber</td><td>Reflection prompts and considered attention</td><td>Heading and explanatory copy</td></tr>
+            <tr><td><span class="token-chip" style="background:#f9e9e7"></span>Destructive</td><td>Soft red</td><td>Clearing saved answers or progress</td><td>Explicit verb and confirmation dialog</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="colour-rules">
+        <article class="rule-card"><h3>Identity colour</h3><p>Marks the current topic in artwork, progress and selected orientation cues.</p></article>
+        <article class="rule-card"><h3>Semantic colour</h3><p>Success, warning, information and destructive actions keep one meaning everywhere.</p></article>
+        <article class="rule-card"><h3>Reading colour</h3><p>Long-form content stays dark on white or mist. Saturated colour is not used behind body copy.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="topics" aria-labelledby="topics-title">
+      <div class="section-heading">
+        <div><p class="section-index">03 · Topic identity</p><h2 id="topics-title">A defined identity for each topic</h2></div>
+        <p>Each topic combines one commissioned image with one controlled accent. The pattern repeats across topic rows and progress indicators while the underlying interface remains unchanged.</p>
+      </div>
+      <div class="topic-map">
+        <article class="topic" style="--topic:#007f7a;--topic-soft:#e5f7fa"><div class="topic-art"><img src="../../public/course-assets/topic1-edit.png" alt=""></div><div><span class="topic-kicker">Topic 1 · Cyan</span><h3>Overview</h3><p>Purpose, audience and how the training works.</p></div></article>
+        <article class="topic" style="--topic:#b84326;--topic-soft:#fbeae5"><div class="topic-art"><img src="../../public/course-assets/topic2-edit.png" alt=""></div><div><span class="topic-kicker">Topic 2 · Coral</span><h3>The Moderator Role</h3><p>Tasks, boundaries and responsibilities.</p></div></article>
+        <article class="topic" style="--topic:#8a651c;--topic-soft:#fff5df"><div class="topic-art"><img src="../../public/course-assets/topic3-edit.png" alt=""></div><div><span class="topic-kicker">Topic 3 · Amber</span><h3>Moderator Support</h3><p>Organisational, peer and self-care support.</p></div></article>
+        <article class="topic" style="--topic:#515a99;--topic-soft:#efeff9"><div class="topic-art"><img src="../../public/course-assets/topic4-edit.png" alt=""></div><div><span class="topic-kicker">Topic 4 · Lavender</span><h3>Mental Health on Online Forums</h3><p>Mental health, peer support and forum context.</p></div></article>
+        <article class="topic" style="--topic:#1a4b24;--topic-soft:#e7f0e8"><div class="topic-art"><img src="../../public/course-assets/topic5-edit.png" alt=""></div><div><span class="topic-kicker">Topic 5 · Forest</span><h3>Expressing Empathy</h3><p>Language that responds to user needs.</p></div></article>
+        <article class="topic" style="--topic:#b84326;--topic-soft:#fbeae5"><div class="topic-art"><img src="../../public/course-assets/topic6-edit.png" alt=""></div><div><span class="topic-kicker">Topic 6 · Coral</span><h3>Managing Risk</h3><p>Concerns, escalation and safeguarding.</p></div></article>
+        <article class="topic" style="--topic:#8a651c;--topic-soft:#fff5df"><div class="topic-art"><img src="../../public/course-assets/topic7-edit.png" alt=""></div><div><span class="topic-kicker">Topic 7 · Amber</span><h3>Challenging Situations</h3><p>Difficult posts, disagreements and boundaries.</p></div></article>
+        <article class="topic" style="--topic:#007f7a;--topic-soft:#e5f7fa"><div class="topic-art"><img src="../../public/course-assets/topic8-edit.png" alt=""></div><div><span class="topic-kicker">Topic 8 · Cyan</span><h3>Encouraging Activity</h3><p>Active, accessible and welcoming forums.</p></div></article>
+        <article class="topic" style="--topic:#515a99;--topic-soft:#efeff9"><div class="topic-art"><img src="../../public/course-assets/topic9-edit.png" alt=""></div><div><span class="topic-kicker">Topic 9 · Lavender</span><h3>Ongoing Learning</h3><p>Development, supervision and reflection.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section tinted" id="type" aria-labelledby="type-title">
+      <div class="section-heading">
+        <div><p class="section-index">04 · Typography and foundations</p><h2 id="type-title">Practical typography for sustained reading</h2></div>
+        <p>Arial, Helvetica and system sans-serif fonts keep the toolkit familiar, legible and independent of external font services. Hierarchy is created with size, weight and spacing.</p>
+      </div>
+      <div class="type-layout">
+        <div class="type-specimen"><p class="type-display">Moderation helps create supportive spaces.</p><p class="type-intro">Online forums give people a place to share experiences, find information and connect with others who may understand.</p><p class="type-body">Clear hierarchy and comfortable line length keep the course content in the foreground. Headings are direct, body copy remains at a readable size, and interface text uses deliberate weight without relying on capital letters.</p></div>
+        <div class="type-rules">
+          <div class="type-rule"><strong>Route H1</strong><span>32–36px · bold · 1.2</span></div>
+          <div class="type-rule"><strong>Section H2</strong><span>24px · bold · 1.3</span></div>
+          <div class="type-rule"><strong>Heading H3</strong><span>18–20px · semibold</span></div>
+          <div class="type-rule"><strong>Body</strong><span>16px · regular · 1.75 in course prose</span></div>
+          <div class="type-rule"><strong>Interface</strong><span>14–16px · medium or semibold</span></div>
+          <div class="type-rule"><strong>Supporting</strong><span>12–14px · muted foreground</span></div>
+          <div class="type-rule"><strong>Measure</strong><span>Approximately 65–75 characters</span></div>
+          <div class="type-rule"><strong>Case</strong><span>Sentence case; no decorative display type</span></div>
+        </div>
+      </div>
+      <div class="foundations">
+        <article class="foundation"><h3>Spacing</h3><p>A four-pixel spacing scale creates predictable gaps. Most component and layout spacing uses 8, 12, 16, 20, 24, 32 or 40 pixels.</p><div class="spacing-demo" aria-hidden="true"><span style="height:8px"></span><span style="height:16px"></span><span style="height:24px"></span><span style="height:32px"></span><span style="height:48px"></span><span style="height:64px"></span></div></article>
+        <article class="foundation"><h3>Shape</h3><p>Eight-pixel corners are the system default. Twelve-pixel corners contain larger panels. Pills are reserved for compact status.</p><div class="radius-demo" aria-hidden="true"><span style="border-radius:8px"></span><span style="border-radius:12px"></span><span style="border-radius:999px"></span></div></article>
+        <article class="foundation"><h3>Surfaces</h3><p>One-pixel borders define most boundaries. Shadows are limited to temporary overlays and the mobile navigation sheet.</p><div class="surface-demo" aria-hidden="true"><span></span><span></span><span></span><span></span></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="structure" aria-labelledby="structure-title">
+      <div class="section-heading">
+        <div><p class="section-index">05 · Application structure</p><h2 id="structure-title">Navigation, learning and progress stay in view</h2></div>
+        <p>The desktop shell uses a strong primary-colour rail for global orientation. The main area holds course content and, where useful, a narrow contextual column for progress or tools.</p>
+      </div>
+      <div class="browser" aria-label="Illustration of the toolkit dashboard">
+        <div class="browser-bar" aria-hidden="true"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span></div>
+        <div class="shell-demo">
+          <aside class="demo-sidebar"><div class="demo-brand"><span class="demo-brand-mark">▤</span><span>Moderator training<br><small>Mental health forums</small></span></div><div class="demo-nav"><span class="active">Home</span><span>Topics</span><span>Glossary</span><span>Resources</span><span>Quiz</span><span>Accessibility</span></div><div class="demo-sidebar-progress">Your topics<div><span></span></div></div></aside>
+          <div class="demo-main"><header class="demo-hero"><h3>Mental Health Forum Moderator Training</h3><p>Work through nine short topics, then use the course summary, final self-reflection and quiz.</p><div class="demo-actions"><span class="mini-button primary">Resume learning →</span><span class="mini-button">View all topics</span></div></header><div class="demo-content"><div><div class="demo-list"><div class="demo-list-head"><strong>Learning topics</strong><span>Learn in any order</span></div><div class="demo-module" style="--topic-soft:#e5f7fa"><img src="../../public/course-assets/topic1-edit.png" alt=""><div><strong>Topic 1: Overview</strong><small>Purpose, audience and how the training works.</small></div><span class="demo-status complete">Complete</span></div><div class="demo-module" style="--topic-soft:#fbeae5"><img src="../../public/course-assets/topic2-edit.png" alt=""><div><strong>Topic 2: The Moderator Role</strong><small>Tasks, boundaries and responsibilities.</small></div><span class="demo-status">In progress</span></div><div class="demo-module" style="--topic-soft:#fff5df"><img src="../../public/course-assets/topic3-edit.png" alt=""><div><strong>Topic 3: Moderator Support</strong><small>Organisational, peer and self-care support.</small></div><span class="demo-status" style="color:#52636e;background:#f1f3f5;border-color:#d5dce0">Not started</span></div></div></div><aside class="demo-progress-card"><h4>Your progress</h4><p>4 of 9 topics complete</p><div class="progress-line"><span></span></div><p>44% of topics complete</p><hr style="margin:16px 0;border:0;border-top:1px solid #d9e1dd"><h4>Saved on this device</h4><p>Progress and reflections stay in this browser.</p></aside></div></div>
+        </div>
+      </div>
+      <div class="layout-notes">
+        <article class="layout-note"><h3>Global rail · 280px</h3><p>Persistent on desktop. Holds primary routes, topic progress and reset access.</p></article>
+        <article class="layout-note"><h3>Reading area · flexible</h3><p>Uses available width while maintaining comfortable prose measure and hierarchy.</p></article>
+        <article class="layout-note"><h3>Context column · 304px</h3><p>Used for course progress, learning tools or quiz guidance when the space allows.</p></article>
+      </div>
+    </section>
+
+    <section class="section tinted" id="components" aria-labelledby="components-title">
+      <div class="section-heading">
+        <div><p class="section-index">06 · Core components</p><h2 id="components-title">A small component set with clear jobs</h2></div>
+        <p>Controls use consistent shape, sizing, focus treatment and direct labels. Variants reflect task priority rather than adding visual novelty.</p>
+      </div>
+      <div class="component-grid">
+        <article class="component-panel"><header class="component-head"><h3>Actions</h3><p>Button hierarchy follows the importance and consequence of the task.</p></header><div class="component-body"><div class="button-row"><span class="button">Start topic →</span><span class="button outline">View all topics</span><span class="button secondary">Search glossary</span><span class="button ghost">Clear this answer</span><span class="button destructive">Clear progress</span><span class="button" aria-disabled="true" style="opacity:.5">Unavailable</span></div><p class="button-rule">Standard controls are at least 44 pixels high. Icons support the visible label; they do not replace it.</p></div><footer class="component-guidance"><strong>Use:</strong> one clear primary action within each decision area.</footer></article>
+        <article class="component-panel"><header class="component-head"><h3>Status and progress</h3><p>Learners receive text, icon, proportion and percentage where appropriate.</p></header><div class="component-body"><div class="status-row"><span class="badge">Not started</span><span class="badge started">In progress</span><span class="badge complete">Complete</span></div><div style="margin-top:28px"><strong style="font-size:.86rem">Topic progress</strong><div class="progress-line" style="height:9px"><span style="width:68%;background:#656fb4"></span></div><p style="margin-top:8px;color:#52636e;font-size:.78rem">Step 4 of 6, 68% complete</p></div></div><footer class="component-guidance"><strong>Rule:</strong> topic colour may fill a progress bar, but adjacent text supplies its meaning.</footer></article>
+        <article class="component-panel"><header class="component-head"><h3>Information and privacy</h3><p>Alerts explain a condition and the action available to the learner.</p></header><div class="component-body"><div class="alert"><strong>Private to this browser</strong><p>Your answers stay in this browser unless you download them. Do not include identifiable information about forum users or other people.</p></div><div class="alert" style="border-color:#ead28f;background:#fff8df;color:#4d3b0a"><strong>Browser storage unavailable</strong><p>Your progress can continue for this session but cannot be saved.</p></div></div><footer class="component-guidance"><strong>Use:</strong> plain consequences and recovery guidance; no vague status messages.</footer></article>
+        <article class="component-panel"><header class="component-head"><h3>Reflection field</h3><p>Optional writing is visibly local, editable and controlled by the learner.</p></header><div class="component-body"><label class="field-label" for="reflection-example">What will you take forward from this topic?</label><textarea class="textarea" id="reflection-example" readonly placeholder="Write your reflection here…"></textarea><p class="field-help">Answers save automatically in this browser. Download and clear controls remain available.</p></div><footer class="component-guidance"><strong>Rule:</strong> never imply reflection content is submitted, reviewed or stored by the organisation.</footer></article>
+        <article class="component-panel"><header class="component-head"><h3>Accordion</h3><p>Progressive disclosure is used for related explanations, not to hide essential instructions.</p></header><div class="component-body"><div class="accordion"><div class="accordion-row"><span>Connection with other people</span><span>−</span></div><div style="padding:0 0 15px;color:#52636e;font-size:.8rem">Forums can reduce isolation by helping people connect around shared experience.</div><div class="accordion-row"><span>Information and signposting</span><span>+</span></div><div class="accordion-row"><span>Peer support</span><span>+</span></div></div></div><footer class="component-guidance"><strong>Accessibility:</strong> triggers are keyboard controls with expanded and collapsed state.</footer></article>
+        <article class="component-panel"><header class="component-head"><h3>Quiz choice and feedback</h3><p>Answers use large labelled rows and feedback remains close to the question.</p></header><div class="component-body"><div class="quiz-choice"><span class="radio"></span><span>Respond immediately without checking the forum policy.</span></div><div class="quiz-choice selected"><span class="radio"></span><span>Follow the agreed escalation route and record the concern.</span></div><div class="alert" style="border-color:#bddac3;background:#edf7ef;color:#1a4b24"><strong>Correct</strong><p>This follows the organisation’s risk-management process.</p></div></div><footer class="component-guidance"><strong>Rule:</strong> correct and incorrect feedback uses text as well as colour.</footer></article>
+      </div>
+    </section>
+
+    <section class="section" id="patterns" aria-labelledby="patterns-title">
+      <div class="section-heading">
+        <div><p class="section-index">07 · Learning patterns</p><h2 id="patterns-title">One task at a time, with a clear route forward</h2></div>
+        <p>The reader keeps the current step, topic progress, learning tools and previous or next actions available without surrounding the content with generic learning-management chrome.</p>
+      </div>
+      <div class="browser" aria-label="Illustration of the topic reader">
+        <div class="browser-bar" aria-hidden="true"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span></div>
+        <div class="reader-demo"><aside class="reader-rail"><div class="reader-rail-head"><a href="#patterns">Training home</a><h3>Topic 4: Mental Health on Online Forums</h3><div class="progress-line"><span style="width:60%;background:#656fb4"></span></div><p>Step 3 of 5, 60% complete</p></div><div class="step-list"><div class="step done"><span class="step-mark">✓</span><span>Introduction</span></div><div class="step done"><span class="step-mark">✓</span><span>What forums offer</span></div><div class="step active"><span class="step-mark">3</span><span>Why people visit forums</span></div><div class="step"><span class="step-mark">4</span><span>Self-reflection</span></div><div class="step"><span class="step-mark">5</span><span>Summary</span></div></div></aside><div class="reader-main"><div class="reader-columns"><article class="reader-article"><span class="step-label">Step 3</span><h3>Why people visit online mental health forums</h3><hr><p>People may join for very different reasons. Good moderation begins with the person, their needs and the context of the conversation.</p><div class="learning-cue"><img src="../../public/illustrations/3speechbubbs.svg" alt=""><div><strong>Keep in mind</strong><span>Connection and peer support can reduce isolation.</span></div></div><div class="accordion" style="margin-top:20px"><div class="accordion-row"><span>Connection with other people</span><span>−</span></div><div class="accordion-row"><span>Sharing experience and peer support</span><span>+</span></div><div class="accordion-row"><span>Information and signposting</span><span>+</span></div></div></article><aside class="reader-tools"><h4>Learning tools</h4><p>Your place and completed steps are saved in this browser.</p><span class="mini-button">Search the glossary</span><span class="mini-button primary">Mark step complete</span></aside></div><footer class="reader-footer"><span class="mini-button">← Previous</span><span class="mini-button primary">Next →</span></footer></div></div>
+      </div>
+      <div class="subsection"><div class="subsection-heading"><h3>Core learner journey</h3><p>Progress is locally remembered, but the learner can enter topics and supporting material in any order.</p></div><div class="journey"><article class="journey-step"><span class="journey-number">1</span><h3>Start or resume</h3><p>The dashboard offers the next useful action and a complete topic overview.</p></article><article class="journey-step"><span class="journey-number">2</span><h3>Read one step</h3><p>A focused heading, content area and stable step position support concentration.</p></article><article class="journey-step"><span class="journey-number">3</span><h3>Reflect or practise</h3><p>Optional prompts and activities sit directly beside the relevant learning.</p></article><article class="journey-step"><span class="journey-number">4</span><h3>Mark complete</h3><p>The learner controls completion and receives visible progress feedback.</p></article><article class="journey-step"><span class="journey-number">5</span><h3>Review and assess</h3><p>Summary, final reflection and quiz remain available without artificial locking.</p></article></div></div>
+      <div class="privacy-panel"><div class="privacy-copy"><h3>Local by design</h3><p>The toolkit has no learner accounts or server-side learner database. Progress, reflection drafts and quiz results remain in the current browser.</p></div><div class="privacy-rules"><div class="privacy-rule"><strong>Progress</strong><span>Saved automatically and clearly described as device-specific.</span></div><div class="privacy-rule"><strong>Reflections</strong><span>Private, optional, downloadable and removable by the learner.</span></div><div class="privacy-rule"><strong>Quiz results</strong><span>Stored locally to support review without creating a learner record.</span></div><div class="privacy-rule"><strong>Reset</strong><span>Destructive actions require clear labels and confirmation.</span></div></div></div>
+    </section>
+
+    <section class="section tinted" id="imagery" aria-labelledby="imagery-title">
+      <div class="section-heading">
+        <div><p class="section-index">08 · Illustration and iconography</p><h2 id="imagery-title">Commissioned artwork for identity, icons for action</h2></div>
+        <p>The two image systems have separate roles. Commissioned illustrations orient and identify learning. Consistent line icons support navigation and controls.</p>
+      </div>
+      <div class="illustration-roles">
+        <figure class="illustration-role"><div class="illustration-image"><img src="../../public/illustrations/Main%20Image.svg" alt=""></div><figcaption><h3>Orientation · large</h3><p>Course introduction and significant completion moments.</p></figcaption></figure>
+        <figure class="illustration-role"><div class="illustration-image"><img src="../../public/illustrations/blue-eye.svg" alt=""></div><figcaption><h3>Topic identity · medium</h3><p>Topic rows, overviews and return-to-learning cues.</p></figcaption></figure>
+        <figure class="illustration-role"><div class="illustration-image"><img src="../../public/illustrations/2yellowhands.svg" alt=""></div><figcaption><h3>Learning cue · small</h3><p>Only when the motif reinforces the meaning.</p></figcaption></figure>
+      </div>
+      <div class="usage"><article class="usage-column use"><h3>Use illustrations to</h3><ul><li>Orient learners at the start of the course or a topic.</li><li>Give each topic a recognisable visual signature.</li><li>Reinforce a relevant learning cue or completion moment.</li><li>Add warmth without reducing the available reading space.</li></ul></article><article class="usage-column avoid"><h3>Avoid using illustrations to</h3><ul><li>Fill routine empty space or decorate controls.</li><li>Replace navigation labels, status text or instructions.</li><li>Mix several topic motifs within one learning step.</li><li>Communicate risk or progress through colour alone.</li></ul></article></div>
+      <div class="subsection"><div class="subsection-heading"><h3>Interface icon family</h3><p>Lucide line icons use a consistent weight and normally appear with a visible label.</p></div><div class="icon-row" aria-label="Examples of interface icon roles"><div class="icon-example"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg><span>Home</span></div><div class="icon-example"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v17h4.5A2.5 2.5 0 0 1 20 22z"/></svg><span>Learning</span></div><div class="icon-example"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.8 1.8c-1 .7-1.6 1.1-1.6 2.2"/><path d="M12 17h.01"/></svg><span>Quiz</span></div><div class="icon-example"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Download</span></div><div class="icon-example"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Privacy</span></div><div class="icon-example"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Complete</span></div></div></div>
+    </section>
+
+    <section class="section" id="responsive" aria-labelledby="responsive-title">
+      <div class="section-heading">
+        <div><p class="section-index">09 · Responsive behaviour</p><h2 id="responsive-title">The hierarchy adapts without changing the task</h2></div>
+        <p>Desktop makes persistent navigation and contextual tools available. Smaller screens replace those regions with compact controls and move supporting content into the natural reading order.</p>
+      </div>
+      <div class="responsive-grid"><div class="device"><div class="device-screen desktop-screen"><div class="device-sidebar"><div class="device-line" style="width:70%;height:12px;margin-bottom:24px"></div><div class="device-line active"></div><div class="device-line" style="width:55%"></div><div class="device-line" style="width:75%"></div><div class="device-line" style="width:62%"></div></div><div class="device-content"><div class="device-title"></div><div class="device-copy"></div><div style="display:grid;grid-template-columns:1fr 28%;gap:12px;margin-top:22px"><div><div class="device-card"></div><div class="device-card"></div><div class="device-card"></div></div><div class="device-card" style="height:150px"></div></div></div></div></div><div class="device"><div class="device-screen mobile-screen"><div class="mobile-head"><span>Moderator training</span><span class="menu-box">☰</span></div><div class="mobile-content"><div class="device-title" style="width:88%;height:16px"></div><div class="device-copy" style="width:94%"></div><div class="mobile-select"></div><div class="device-card" style="height:105px"></div><div class="device-card" style="height:105px"></div><div class="device-card" style="height:70px"></div></div></div></div></div>
+      <div class="responsive-rules"><div class="responsive-rule"><strong>Navigation</strong><span>The persistent navigation rail becomes a labelled menu button and accessible left-hand sheet.</span></div><div class="responsive-rule"><strong>Topic steps</strong><span>The vertical step rail becomes a labelled select showing all steps and the current position.</span></div><div class="responsive-rule"><strong>Context panels</strong><span>Progress, learning tools and guidance move below or alongside the relevant content.</span></div><div class="responsive-rule"><strong>Controls</strong><span>Touch targets retain practical size and related actions wrap without losing their labels.</span></div></div>
+    </section>
+
+    <section class="section tinted" id="accessibility" aria-labelledby="accessibility-title">
+      <div class="section-heading">
+        <div><p class="section-index">10 · Accessibility</p><h2 id="accessibility-title">Accessibility is part of every pattern</h2></div>
+        <p>The system combines semantic structure, visible focus, readable colour, keyboard operation, media alternatives and responsive layouts. Accessibility requirements sit beside the component they govern.</p>
+      </div>
+      <div class="access-grid"><article class="access-item"><span class="access-mark">H1</span><h3>Clear page structure</h3><p>Every route has one clear H1. Headings follow the content hierarchy and landmarks identify navigation, main content and supporting regions.</p></article><article class="access-item"><span class="access-mark">↹</span><h3>Keyboard access</h3><p>All controls are keyboard-operable. A skip link reaches main content and changing a learning step moves focus to its heading.</p></article><article class="access-item"><span class="access-mark">Aa</span><h3>Readable contrast</h3><p>Text targets WCAG AA. Saturated artwork colours are adjusted or paired with suitable foregrounds when used functionally.</p></article><article class="access-item"><span class="access-mark">44</span><h3>Practical targets</h3><p>Primary controls and navigation links provide at least a 44-pixel interaction height wherever practical.</p></article><article class="access-item"><span class="access-mark">▶</span><h3>Media alternatives</h3><p>Meaningful images have useful alternatives. Decorative artwork is ignored. Videos require captions and transcripts.</p></article><article class="access-item"><span class="access-mark">≋</span><h3>Reduced motion</h3><p>Motion is limited to state feedback. Reduced-motion preferences remove non-essential transitions and quiz celebration effects.</p></article><article class="access-item"><span class="access-mark">✓</span><h3>Status beyond colour</h3><p>Progress and results combine visible wording, icons, percentages and programmatic status rather than relying on hue.</p></article><article class="access-item"><span class="access-mark">☰</span><h3>Responsive reflow</h3><p>Content remains available without horizontal scrolling. Mobile navigation uses a labelled, focus-managed sheet.</p></article><article class="access-item"><span class="access-mark">i</span><h3>Plain privacy language</h3><p>Local-only storage is explained beside progress and reflection controls, including what happens if storage is unavailable.</p></article></div>
+      <div class="focus-demo"><div class="focus-demo-copy"><h3>Visible keyboard focus</h3><p>A three-pixel primary-colour focus ring appears around interactive controls. On the navigation rail, a contrasting ring remains visible against the background.</p></div><span class="focus-control">Focused control</span></div>
+    </section>
+
+    <section class="section" id="boundaries" aria-labelledby="boundaries-title">
+      <div class="section-heading">
+        <div><p class="section-index">11 · System boundaries</p><h2 id="boundaries-title">Deliberate restraint keeps the toolkit coherent</h2></div>
+        <p>The design system defines both what is included and what is intentionally excluded. Following approval, additions should use these patterns unless a different learner need is agreed.</p>
+      </div>
+      <div class="boundaries"><article class="boundary"><h3>The system supports</h3><ul><li>Focused, step-based learning.</li><li>Visible local progress and resumption.</li><li>Private reflection controlled by the learner.</li><li>Glossary, resources and assessment alongside the course.</li><li>Controlled topic identity from commissioned artwork.</li><li>Static Berkshire Healthcare hosting and iframe use.</li></ul></article><article class="boundary"><h3>The system avoids</h3><ul><li>Marketing-page layouts and promotional hero copy.</li><li>Generic LMS chrome, badges and invented performance metrics.</li><li>Nested cards and decorative dashboard panels.</li><li>Gradient text, ornamental blobs and background effects.</li><li>Multiple competing topic accents in one learning step.</li><li>Interfaces that imply reflection answers are uploaded.</li></ul></article></div>
+    </section>
+
+    <section class="approval" id="approval" aria-labelledby="approval-title">
+      <div class="approval-grid"><div><p class="eyebrow">Client approval</p><h2 id="approval-title">Design decisions for sign-off</h2><p style="margin-top:18px;color:var(--on-primary-muted)">Approval confirms the proposed visual and interaction language for the toolkit. It does not approve final course wording or additional functionality.</p></div><div class="approval-list"><div class="approval-item"><span class="approval-check">✓</span><div><strong>Structural identity</strong><span data-primary-approval>NHS blue navigation and actions with quiet reading surfaces.</span></div></div><div class="approval-item"><span class="approval-check">✓</span><div><strong>Topic language</strong><span>Controlled colour and artwork identity across nine topics.</span></div></div><div class="approval-item"><span class="approval-check">✓</span><div><strong>Typography</strong><span>System fonts, direct hierarchy and accessible reading measure.</span></div></div><div class="approval-item"><span class="approval-check">✓</span><div><strong>Core patterns</strong><span>Dashboard, reader, reflection, glossary, resources and quiz.</span></div></div><div class="approval-item"><span class="approval-check">✓</span><div><strong>Responsive behaviour</strong><span>Persistent desktop structure and compact mobile controls.</span></div></div><div class="approval-item"><span class="approval-check">✓</span><div><strong>Accessibility commitments</strong><span>Keyboard access, focus, contrast, alternatives and reduced motion.</span></div></div></div></div>
+      <p class="approval-note"><strong>Proposal:</strong> approve this design system as the governing visual and interaction language for the Mental Health Forum Moderator Training toolkit.</p>
+    </section>
+    <footer class="footer"><span>Mental Health Forum Moderator Training · Design System Proposal</span><span>Berkshire Healthcare NHS Foundation Trust · For client sign-off</span></footer>
+  </main>
+  <script>
+    const primaryThemes = {
+      nhs: { name: 'NHS blue', hex: '#005EB8' },
+      cyan: { name: 'Cyan', hex: '#00AFCF' },
+      coral: { name: 'Coral', hex: '#DD5A38' },
+      amber: { name: 'Amber', hex: '#F0C06E' },
+      lavender: { name: 'Lavender', hex: '#656FB4' },
+      forest: { name: 'Forest', hex: '#1A4B24' }
+    };
+    const primaryOptions = document.querySelectorAll('input[name="primary-preview"]');
+    const primaryStatus = document.querySelector('#primary-preview-status');
+
+    primaryOptions.forEach((option) => {
+      option.addEventListener('change', () => {
+        if (!option.checked) return;
+        const theme = primaryThemes[option.value];
+        if (option.value === 'nhs') {
+          document.documentElement.removeAttribute('data-primary');
+        } else {
+          document.documentElement.dataset.primary = option.value;
+        }
+        document.querySelectorAll('[data-primary-name]').forEach((element) => {
+          element.textContent = theme.name;
+        });
+        document.querySelector('[data-primary-hex]').textContent = theme.hex;
+        document.querySelector('[data-primary-foundation]').textContent = `${theme.name}, neutral surfaces and shared controls`;
+        document.querySelector('[data-primary-approval]').textContent = `${theme.name} navigation and actions with quiet reading surfaces.`;
+        primaryStatus.textContent = `${theme.name} is shown as the structural primary.`;
+      });
+    });
+  </script>
+</body>
+</html>
