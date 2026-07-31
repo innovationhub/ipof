@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "templateId": "2880",
+  "referenceOnly": true,
+  "runtimeDependency": false,
+  "xmlPath": "data/source/xerte-2880.xml",
+  "siteMapPath": "discovery/additional-docs/old-xerte-site-map.md",
+  "sourceCreatedAt": "2025-03-26T09:42:51",
+  "sourceLastUpdatedAt": "2025-08-13T15:15:42",
+  "sha256": "92712d50c32421e1dd65584f541495d25cd2832ea08525cd2c752cc525d0676c"
+}

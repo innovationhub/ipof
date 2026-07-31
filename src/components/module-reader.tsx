@@ -1,0 +1,250 @@
+"use client"
+
+import * as React from "react"
+import Link from "next/link"
+import { useRouter, useSearchParams } from "next/navigation"
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  BookOpenIcon,
+  CheckIcon,
+  HomeIcon,
+} from "lucide-react"
+
+import { StepRenderer } from "@/components/step-renderer"
+import { Button, buttonVariants } from "@/components/ui/button"
+import { Progress, ProgressIndicator, ProgressTrack } from "@/components/ui/progress"
+import { Separator } from "@/components/ui/separator"
+import type { CourseModule } from "@/content/course"
+import { getNextModule, getPreviousModule } from "@/content/course"
+import { useCourseProgress } from "@/hooks/use-course-progress"
+import { completedStepSet, modulePercent } from "@/lib/progress"
+import { glossaryHref } from "@/lib/navigation"
+import { cn } from "@/lib/utils"
+
+export function ModuleReader({ module }: { module: CourseModule }) {
+  const router = useRouter()
+  const params = useSearchParams()
+  const { progress, markStepComplete, markLastStep } = useCourseProgress()
+  const parsedStep = Number(params.get("step") ?? "1")
+  const requestedStep = Number.isInteger(parsedStep) ? parsedStep : 1
+  const stepIndex = Math.min(Math.max(requestedStep - 1, 0), module.steps.length - 1)
+  const step = module.steps[stepIndex]
+  const percent = modulePercent(module, progress)
+  const completed = completedStepSet(progress, module.slug)
+  const previousModule = getPreviousModule(module.slug)
+  const nextModule = getNextModule(module.slug)
+  const stepHeadingRef = React.useRef<HTMLHeadingElement>(null)
+  const previousStepIdRef = React.useRef(step.id)
+
+  React.useEffect(() => {
+    markLastStep(module.slug, step.id)
+  }, [markLastStep, module.slug, step.id])
+
+  React.useEffect(() => {
+    if (previousStepIdRef.current !== step.id) {
+      stepHeadingRef.current?.focus({ preventScroll: true })
+    }
+    previousStepIdRef.current = step.id
+  }, [step.id])
+
+  function setStep(index: number) {
+    const nextIndex = Math.min(Math.max(index, 0), module.steps.length - 1)
+    const nextStep = module.steps[nextIndex]
+    markLastStep(module.slug, nextStep.id)
+    router.push(`/modules/${module.slug}?step=${nextIndex + 1}`)
+  }
+
+  function goNext() {
+    markStepComplete(module.slug, step.id)
+    if (stepIndex < module.steps.length - 1) {
+      setStep(stepIndex + 1)
+      return
+    }
+    if (nextModule) {
+      router.push(`/modules/${nextModule.slug}`)
+      return
+    }
+    router.push("/")
+  }
+
+  return (
+    <div className="grid min-h-dvh bg-background xl:grid-cols-[320px_minmax(0,1fr)]">
+      <aside aria-label={`${module.title} step navigation`} className="hidden border-r bg-card xl:block">
+        <div className="sticky top-0 flex max-h-dvh flex-col">
+          <div className="border-b p-5">
+            <Link href="/" className="text-sm font-medium text-primary hover:underline">
+              Training home
+            </Link>
+            <p className="mt-4 text-xl font-bold leading-7">{module.title}</p>
+            <Progress value={percent} className="mt-4" aria-label={`${module.title} progress`}>
+              <ProgressTrack className="h-2">
+                <ProgressIndicator style={{ backgroundColor: module.colour }} />
+              </ProgressTrack>
+            </Progress>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Step {stepIndex + 1} of {module.steps.length}, {percent}% complete
+            </p>
+          </div>
+
+          <nav aria-label={`${module.title} steps`} className="overflow-y-auto p-4">
+            <ol className="flex flex-col gap-1">
+              {module.steps.map((moduleStep, index) => {
+                const active = index === stepIndex
+                const done = completed.has(moduleStep.id)
+                return (
+                  <li key={moduleStep.id}>
+                    <button
+                      type="button"
+                      onClick={() => setStep(index)}
+                      aria-current={active ? "step" : undefined}
+                      className={cn(
+                        "grid w-full grid-cols-[2rem_1fr] gap-3 rounded-lg px-3 py-3 text-left text-sm transition hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                        active && "bg-primary/10 text-primary"
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "grid size-7 place-items-center rounded-full border text-xs font-semibold",
+                          done && "border-green-600 bg-green-600 text-white",
+                          active && !done && "border-primary bg-primary text-primary-foreground"
+                        )}
+                      >
+                        {done ? <CheckIcon aria-hidden="true" /> : index + 1}
+                      </span>
+                      <span>
+                        <span className="block font-medium">{moduleStep.title}</span>
+                        <span className="sr-only">
+                          {done ? "Completed" : active ? "Current step" : "Not completed"}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
+          </nav>
+        </div>
+      </aside>
+
+      <section className="min-w-0">
+        <div className="module-layout-container mx-auto max-w-6xl px-5 pt-8 pb-28 lg:px-10">
+          <div className="mb-6 rounded-xl border bg-card p-4 xl:hidden">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              <HomeIcon aria-hidden="true" className="size-4" />
+              Training home
+            </Link>
+            <p className="mt-2 text-sm font-medium text-primary">{module.title}</p>
+            <Progress value={percent} className="mt-3" aria-label={`${module.title} progress`}>
+              <ProgressTrack className="h-2">
+                <ProgressIndicator style={{ backgroundColor: module.colour }} />
+              </ProgressTrack>
+            </Progress>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Step {stepIndex + 1} of {module.steps.length}, {percent}% complete
+            </p>
+            <label
+              htmlFor={`module-step-${module.slug}`}
+              className="mt-4 block text-sm font-medium"
+            >
+              Topic overview
+            </label>
+            <select
+              id={`module-step-${module.slug}`}
+              name={`module-step-${module.slug}`}
+              value={stepIndex + 1}
+              onChange={(event) => setStep(Number(event.target.value) - 1)}
+              className="mt-2 min-h-11 w-full rounded-lg border bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              {module.steps.map((moduleStep, index) => (
+                <option key={moduleStep.id} value={index + 1}>
+                  {index + 1}. {moduleStep.title}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="module-layout-grid gap-8">
+            <article className="min-w-0">
+              <p className="text-sm font-semibold text-primary">Step {stepIndex + 1}</p>
+              <h1
+                ref={stepHeadingRef}
+                tabIndex={-1}
+                className="mt-2 text-3xl font-bold leading-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-4xl"
+              >
+                {step.title}
+              </h1>
+              <Separator className="my-6" />
+              <StepRenderer moduleSlug={module.slug} step={step} />
+            </article>
+
+            <aside aria-label="Learning tools" className="border-y py-5">
+              <h2 className="text-base font-semibold">Learning tools</h2>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Your place and completed steps are saved in this browser.
+              </p>
+              <div className="mt-4 flex flex-col gap-2">
+                <Link
+                  className={buttonVariants({
+                    variant: "outline",
+                    className:
+                      "w-full border-primary/50! bg-background text-primary hover:border-primary! hover:bg-primary/5",
+                  })}
+                  href={glossaryHref(
+                    `/modules/${module.slug}?step=${stepIndex + 1}`
+                  )}
+                >
+                  <BookOpenIcon data-icon="inline-start" />
+                  Search the glossary
+                </Link>
+                <Button
+                  type="button"
+                  className="w-full"
+                  onClick={() => markStepComplete(module.slug, step.id)}
+                >
+                  <CheckIcon data-icon="inline-start" />
+                  Mark this step complete
+                </Button>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div className="sticky bottom-0 border-t bg-background/95 px-5 py-4 backdrop-blur lg:px-10">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+            {stepIndex > 0 ? (
+              <Button type="button" variant="outline" onClick={() => setStep(stepIndex - 1)}>
+                <ArrowLeftIcon data-icon="inline-start" />
+                Previous
+              </Button>
+            ) : previousModule ? (
+              <Link
+                className={buttonVariants({ variant: "outline" })}
+                href={`/modules/${previousModule.slug}`}
+              >
+                <ArrowLeftIcon data-icon="inline-start" />
+                Previous module
+              </Link>
+            ) : (
+              <Link className={buttonVariants({ variant: "outline" })} href="/">
+                <HomeIcon data-icon="inline-start" />
+                Training home
+              </Link>
+            )}
+            <Button type="button" onClick={goNext}>
+              {stepIndex < module.steps.length - 1
+                ? "Next"
+                : nextModule
+                  ? "Next module"
+                  : "Finish and return home"}
+              <ArrowRightIcon data-icon="inline-end" />
+            </Button>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}

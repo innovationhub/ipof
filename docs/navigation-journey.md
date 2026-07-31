@@ -1,0 +1,41 @@
+# Navigation Journey
+
+The toolkit presents one learning journey without imposing prerequisites.
+
+## Dashboard structure
+
+1. **Learning topics** — nine topic rows, each with approved local artwork, approximate
+   duration, browser-local status, percentage progress and a Start, Resume or Review action.
+2. **After the topics** — Course Summary, Final self-reflection and Final quiz.
+3. **Reference and support** — Glossary, References and Resources.
+
+The second and third groups are always directly available. Their placement communicates the
+intended sequence without locking a learner out.
+
+## Start and resume
+
+- With no saved location, the primary dashboard action is **Start Topic 1**.
+- With a saved location, the action uses **Resume** and includes the destination name.
+- Both the primary action and an in-progress topic-row action include the exact saved step.
+- Resetting course progress returns the dashboard to the first-use state while retaining
+  private reflection answers.
+
+## Module routes
+
+- Every step has a stable address:
+  `/modules/{module-slug}?step={number}`.
+- Browser back and forward work because step changes push a route rather than replacing local
+  component state.
+- Desktop provides the full step rail. Smaller screens provide a labelled **Topic overview**
+  selector.
+- The first topic links back to toolkit home instead of presenting an empty previous action.
+- The final module ends with **Finish and return home**.
+- Course Summary and Final self-reflection remain module routes; the complete quiz is delivered
+  once at `/quiz`.
+
+## Glossary return path
+
+Module links to the glossary include the originating module step in a `returnTo` parameter. The
+glossary offers a labelled return link to that exact location. The return value is accepted only
+when it is a relative `/modules/{slug}` path with an optional positive numeric `step`; external
+origins, fragments and additional parameters are rejected.

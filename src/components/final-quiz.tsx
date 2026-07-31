@@ -1,0 +1,360 @@
+"use client"
+
+import * as React from "react"
+import { CheckCircle2Icon, RotateCcwIcon, XCircleIcon } from "lucide-react"
+
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
+import {
+  finalQuizMatches,
+  finalQuizMatchingMaxAttempts,
+  finalQuizQuestions,
+  formatQuizScore,
+  isQuestionCorrect,
+  matchingCorrectCount,
+  quizScore,
+  seededRandom,
+  shuffled,
+} from "@/lib/final-quiz"
+import { useCourseProgress } from "@/hooks/use-course-progress"
+
+type Answers = Record<string, string[]>
+type MatchSelections = Record<string, string>
+
+function focusAfterUpdate(getElement: () => HTMLElement | null) {
+  window.requestAnimationFrame(() => getElement()?.focus())
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+}
+
+export function FinalQuiz() {
+  const { progress, saveQuizAttempt } = useCourseProgress()
+  const quizSeed = React.useId()
+  const [answers, setAnswers] = React.useState<Answers>({})
+  const [submitted, setSubmitted] = React.useState<Set<string>>(() => new Set())
+  const [matchSelections, setMatchSelections] = React.useState<MatchSelections>({})
+  const [matchingAttempts, setMatchingAttempts] = React.useState(0)
+  const [matchingFinished, setMatchingFinished] = React.useState(false)
+  const [optionOrder, setOptionOrder] = React.useState(() =>
+    Object.fromEntries(
+      finalQuizQuestions.map((question) => [
+        question.id,
+        shuffled(question.options, seededRandom(`${quizSeed}:${question.id}`)),
+      ])
+    )
+  )
+  const [matchAnswerOrder, setMatchAnswerOrder] = React.useState(() =>
+    shuffled(finalQuizMatches, seededRandom(`${quizSeed}:matches`))
+  )
+  const [lastMatchingCorrect, setLastMatchingCorrect] = React.useState(0)
+  const feedbackRefs = React.useRef<Record<string, HTMLDivElement | null>>({})
+  const resultRef = React.useRef<HTMLDivElement>(null)
+  const matchingFeedbackRef = React.useRef<HTMLDivElement>(null)
+
+  const allMultipleChoiceSubmitted = finalQuizQuestions.every((question) =>
+    submitted.has(question.id)
+  )
+  const complete = allMultipleChoiceSubmitted && matchingFinished
+  const score = quizScore(
+    finalQuizQuestions,
+    answers,
+    submitted,
+    finalQuizMatches,
+    matchSelections
+  )
+
+  React.useEffect(() => {
+    if (!complete) return
+    saveQuizAttempt({
+      score,
+      total: 10,
+      completedAt: new Date().toISOString(),
+    })
+    focusAfterUpdate(() => resultRef.current)
+  }, [complete, saveQuizAttempt, score])
+
+  function updateAnswer(questionId: string, optionId: string, multiple: boolean) {
+    setAnswers((current) => {
+      if (!multiple) return { ...current, [questionId]: [optionId] }
+      const selected = new Set(current[questionId] ?? [])
+      if (selected.has(optionId)) selected.delete(optionId)
+      else selected.add(optionId)
+      return { ...current, [questionId]: Array.from(selected) }
+    })
+  }
+
+  function submitQuestion(questionId: string) {
+    setSubmitted((current) => new Set(current).add(questionId))
+    focusAfterUpdate(() => feedbackRefs.current[questionId])
+  }
+
+  function retryQuestion(questionId: string) {
+    setAnswers((current) => {
+      const next = { ...current }
+      delete next[questionId]
+      return next
+    })
+    setSubmitted((current) => {
+      const next = new Set(current)
+      next.delete(questionId)
+      return next
+    })
+  }
+
+  function submitMatching() {
+    const nextAttempt = matchingAttempts + 1
+    const correct = matchingCorrectCount(finalQuizMatches, matchSelections)
+    setMatchingAttempts(nextAttempt)
+    setLastMatchingCorrect(correct)
+    if (correct === finalQuizMatches.length || nextAttempt >= finalQuizMatchingMaxAttempts) {
+      setMatchingFinished(true)
+    }
+    focusAfterUpdate(() => matchingFeedbackRef.current)
+  }
+
+  function retryMatching() {
+    setMatchSelections({})
+    setMatchingAttempts(0)
+    setLastMatchingCorrect(0)
+    setMatchingFinished(false)
+  }
+
+  function restartQuiz() {
+    setAnswers({})
+    setSubmitted(new Set())
+    setMatchSelections({})
+    setMatchingAttempts(0)
+    setLastMatchingCorrect(0)
+    setMatchingFinished(false)
+    setOptionOrder(
+      Object.fromEntries(
+        finalQuizQuestions.map((question) => [question.id, shuffled(question.options)])
+      )
+    )
+    setMatchAnswerOrder(shuffled(finalQuizMatches))
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    })
+  }
+
+  return (
+    <div className="quiz-layout-grid gap-6">
+      <section aria-label="Quiz questions">
+        <div>
+          {finalQuizQuestions.map((question, index) => {
+            const selectedIds = answers[question.id] ?? []
+            const isSubmitted = submitted.has(question.id)
+            const correct = isQuestionCorrect(question, selectedIds)
+            const multiple = question.mode === "multiple"
+
+            return (
+              <fieldset
+                key={question.id}
+                className="border-t py-7 first:border-t-0 first:pt-0"
+              >
+                <legend className="max-w-prose px-1 font-semibold">
+                  {index + 1}. {question.prompt}
+                </legend>
+                <p id={`${question.id}-instruction`} className="mt-2 text-sm text-muted-foreground">
+                  {multiple ? "Select all answers that apply." : "Select one answer."}
+                </p>
+                <div
+                  aria-describedby={`${question.id}-instruction`}
+                  className="mt-4 divide-y border-y"
+                >
+                  {(optionOrder[question.id] ?? question.options).map((option) => (
+                    <label
+                      key={option.id}
+                      className="flex min-h-12 cursor-pointer items-start gap-3 px-3 py-3 text-sm transition-colors has-checked:bg-primary/8 hover:bg-muted/70"
+                    >
+                      <input
+                        type={multiple ? "checkbox" : "radio"}
+                        name={question.id}
+                        value={option.id}
+                        checked={selectedIds.includes(option.id)}
+                        disabled={isSubmitted}
+                        onChange={() => updateAnswer(question.id, option.id, multiple)}
+                        className="mt-0.5 size-4 shrink-0 accent-primary"
+                      />
+                      <span>{option.label}</span>
+                    </label>
+                  ))}
+                </div>
+
+                {!isSubmitted ? (
+                  <Button
+                    type="button"
+                    className="mt-4"
+                    disabled={selectedIds.length === 0}
+                    onClick={() => submitQuestion(question.id)}
+                  >
+                    Check answer
+                  </Button>
+                ) : (
+                  <div
+                    ref={(element) => {
+                      feedbackRefs.current[question.id] = element
+                    }}
+                    tabIndex={-1}
+                    role="status"
+                    aria-live="polite"
+                    className={`mt-4 rounded-lg border p-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 ${
+                      correct
+                        ? "border-green-200 bg-green-50 text-green-950"
+                        : "border-red-200 bg-red-50 text-red-950"
+                    }`}
+                  >
+                    <h2 className="flex items-center gap-2 font-semibold">
+                      {correct ? (
+                        <CheckCircle2Icon aria-hidden="true" className="size-5" />
+                      ) : (
+                        <XCircleIcon aria-hidden="true" className="size-5" />
+                      )}
+                      {correct ? "Correct" : "Not quite"}
+                    </h2>
+                    {selectedIds.map((optionId) => {
+                      const option = question.options.find((item) => item.id === optionId)
+                      return option?.feedback ? (
+                        <p key={optionId} className="mt-2 text-sm">{option.feedback}</p>
+                      ) : null
+                    })}
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="mt-3"
+                      onClick={() => retryQuestion(question.id)}
+                    >
+                      <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
+                      Retry question
+                    </Button>
+                  </div>
+                )}
+              </fieldset>
+            )
+          })}
+
+          <fieldset className="border-t py-7">
+            <legend className="px-1 font-semibold">
+              10. Match each forum situation to the appropriate response
+            </legend>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Choose one response for each situation. You have up to three attempts.
+            </p>
+            <div className="mt-4 grid gap-5">
+              {finalQuizMatches.map((match, index) => (
+                <label key={match.id} className="grid gap-2 text-sm font-medium">
+                  <span>{String.fromCharCode(97 + index)}. {match.prompt}</span>
+                  <select
+                    value={matchSelections[match.id] ?? ""}
+                    disabled={matchingFinished}
+                    onChange={(event) =>
+                      setMatchSelections((current) => ({
+                        ...current,
+                        [match.id]: event.target.value,
+                      }))
+                    }
+                    className="min-h-11 w-full rounded-lg border bg-card px-3 py-2 font-normal outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                  >
+                    <option value="">Choose a response</option>
+                    {matchAnswerOrder.map((answer) => (
+                      <option
+                        key={answer.id}
+                        value={answer.id}
+                        disabled={
+                          matchSelections[match.id] !== answer.id &&
+                          Object.values(matchSelections).includes(answer.id)
+                        }
+                      >
+                        {answer.answer}
+                      </option>
+                    ))}
+                  </select>
+                  {matchingFinished ? (
+                    <span className="rounded-md bg-muted px-3 py-2 font-normal">
+                      Correct response: {match.answer}
+                    </span>
+                  ) : null}
+                </label>
+              ))}
+            </div>
+
+            {!matchingFinished ? (
+              <Button
+                type="button"
+                className="mt-5"
+                disabled={Object.keys(matchSelections).length !== finalQuizMatches.length}
+                onClick={submitMatching}
+              >
+                Check matches
+              </Button>
+            ) : null}
+
+            {matchingAttempts > 0 ? (
+              <div
+                ref={matchingFeedbackRef}
+                tabIndex={-1}
+                role="status"
+                aria-live="polite"
+                className="mt-4 rounded-lg border bg-muted p-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
+                <h2 className="font-semibold">
+                  {lastMatchingCorrect} of 3 matches correct
+                </h2>
+                <p className="mt-1 text-sm">
+                  Attempt {matchingAttempts} of {finalQuizMatchingMaxAttempts}.
+                  {!matchingFinished ? " Change your selections and try again." : ""}
+                </p>
+                {matchingFinished ? (
+                  <Button type="button" variant="outline" className="mt-3" onClick={retryMatching}>
+                    <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
+                    Retry question 10
+                  </Button>
+                ) : null}
+              </div>
+            ) : null}
+          </fieldset>
+        </div>
+
+        {complete ? (
+          <Alert ref={resultRef} tabIndex={-1} className="mt-6 border-green-200 bg-green-50 text-green-950">
+            <CheckCircle2Icon aria-hidden="true" />
+            <AlertTitle>Quiz complete</AlertTitle>
+            <AlertDescription>
+              You scored {formatQuizScore(score)} out of 10. There is no pass or fail. This
+              result is stored locally in this browser.
+            </AlertDescription>
+          </Alert>
+        ) : null}
+
+        <Button type="button" variant="outline" className="mt-2" onClick={restartQuiz}>
+          <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
+          Restart whole quiz
+        </Button>
+      </section>
+
+      <aside className="border-y py-5 lg:sticky lg:top-6 lg:self-start">
+        <div>
+          <h2 className="font-semibold">Progress</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {submitted.size} of 9 multiple-choice questions checked
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Question 10: {matchingFinished ? "complete" : "not complete"}
+          </p>
+        </div>
+
+        {progress.quizAttempt ? (
+          <div className="mt-5 border-t pt-5">
+            <h2 className="font-semibold">Last quiz result</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {formatQuizScore(progress.quizAttempt.score)} of {progress.quizAttempt.total}
+            </p>
+          </div>
+        ) : null}
+      </aside>
+    </div>
+  )
+}

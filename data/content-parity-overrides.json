@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "overrides": [
+    {
+      "linkId": "PG1709547765015",
+      "outcome": "replaced",
+      "destination": "/",
+      "rationale": "The Xerte connector menu is replaced by the application dashboard and persistent navigation.",
+      "evidence": [
+        "src/components/dashboard.tsx",
+        "src/components/app-shell.tsx"
+      ]
+    },
+    {
+      "linkId": "PG1742983687513",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-1-overview?step=3",
+      "rationale": "The visible legacy launcher is consolidated with its hidden canonical local video, captions and transcript as one learner-facing step.",
+      "evidence": ["data/media-manifest.json", "src/content/generated/course-content.json"],
+      "retainedContent": {
+        "learningPoints": ["Introductory animation guidance"],
+        "prompts": [],
+        "feedback": [],
+        "media": ["overview"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1737537262520",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-1-overview?step=3",
+      "rationale": "The duplicate hosted-video alternative is consolidated into the canonical local video step.",
+      "evidence": ["data/media-manifest.json", "public/media/captions/overview.en.vtt"],
+      "retainedContent": {
+        "learningPoints": ["PG1717669555498 transcript and local video"],
+        "prompts": [],
+        "feedback": [],
+        "media": ["overview"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1742984226848",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-2-the-moderator-role?step=4",
+      "rationale": "The visible legacy launcher is consolidated with its hidden canonical local video, captions and transcript as one learner-facing step.",
+      "evidence": ["data/media-manifest.json", "src/content/generated/course-content.json"],
+      "retainedContent": {
+        "learningPoints": ["Moderator-role animation guidance"],
+        "prompts": [],
+        "feedback": [],
+        "media": ["moderator-role"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1738070765833",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-2-the-moderator-role?step=4",
+      "rationale": "The duplicate hosted-video alternative is consolidated into the canonical local video step.",
+      "evidence": ["data/media-manifest.json", "public/media/captions/moderator-role.en.vtt"],
+      "retainedContent": {
+        "learningPoints": ["PG1717576528182 transcript and local video"],
+        "prompts": [],
+        "feedback": [],
+        "media": ["moderator-role"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1742984692829",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-3-moderator-support?step=6",
+      "rationale": "The visible legacy launcher is consolidated with its hidden canonical local video, captions and transcript as one learner-facing step.",
+      "evidence": ["data/media-manifest.json", "src/content/generated/course-content.json"],
+      "retainedContent": {
+        "learningPoints": ["Moderator-support animation guidance"],
+        "prompts": [],
+        "feedback": [],
+        "media": ["moderator-support"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1738071120694",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-3-moderator-support?step=6",
+      "rationale": "The duplicate hosted-video alternative is consolidated into the canonical local video step.",
+      "evidence": ["data/media-manifest.json", "public/media/captions/moderator-support.en.vtt"],
+      "retainedContent": {
+        "learningPoints": ["PG1717587036559 transcript and local video"],
+        "prompts": [],
+        "feedback": [],
+        "media": ["moderator-support"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1742984822248",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-4-mental-health-on-online-forums?step=8",
+      "rationale": "The visible legacy launcher is consolidated with its hidden canonical local video, captions and transcript as one learner-facing step.",
+      "evidence": ["data/media-manifest.json", "src/content/generated/course-content.json"],
+      "retainedContent": {
+        "learningPoints": ["Mental-health-forums animation guidance"],
+        "prompts": [],
+        "feedback": [],
+        "media": ["mental-health-forums"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1738071266285",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-4-mental-health-on-online-forums?step=8",
+      "rationale": "The duplicate hosted-video alternative is consolidated into the canonical local video step.",
+      "evidence": ["data/media-manifest.json", "public/media/captions/mental-health-forums.en.vtt"],
+      "retainedContent": {
+        "learningPoints": ["PG1717664139170 transcript and local video"],
+        "prompts": [],
+        "feedback": [],
+        "media": ["mental-health-forums"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1722412595115",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-4-mental-health-on-online-forums?step=3#resource-PG1722412595115",
+      "rationale": "The linked lightbox PDF is retained as a supporting resource on the Five Ways learning page rather than a mandatory sequential step.",
+      "evidence": [
+        "src/content/generated/course-content.json",
+        "public/downloads/five-ways-to-wellbeing.pdf"
+      ],
+      "retainedContent": {
+        "learningPoints": [],
+        "prompts": [],
+        "feedback": [],
+        "media": [],
+        "references": [],
+        "downloads": ["Five Ways to Wellbeing PDF and accessible HTML equivalent"]
+      }
+    },
+    {
+      "linkId": "PG1755094470121",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-5-expressing-empathy-through-language?step=2",
+      "rationale": "The visible legacy launcher is consolidated with its hidden canonical local video, captions and transcript as one learner-facing step.",
+      "evidence": ["data/media-manifest.json", "src/content/generated/course-content.json"],
+      "retainedContent": {
+        "learningPoints": ["Expressing-empathy introduction"],
+        "prompts": [],
+        "feedback": [],
+        "media": ["expressing-empathy"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1738071354938",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-5-expressing-empathy-through-language?step=2",
+      "rationale": "The duplicate hosted-video alternative is consolidated into the canonical local video step.",
+      "evidence": ["data/media-manifest.json", "public/media/captions/expressing-empathy.en.vtt"],
+      "retainedContent": {
+        "learningPoints": ["PG1709112511105 transcript and local video"],
+        "prompts": [],
+        "feedback": [],
+        "media": ["expressing-empathy"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1742990073642",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-6-managing-risk?step=3",
+      "rationale": "The empty legacy launcher is consolidated with its hidden canonical local video, captions and transcript as one learner-facing step.",
+      "evidence": ["data/media-manifest.json", "src/content/generated/course-content.json"],
+      "retainedContent": {
+        "learningPoints": [],
+        "prompts": [],
+        "feedback": [],
+        "media": ["managing-risk"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1738071424347",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-6-managing-risk?step=3",
+      "rationale": "The duplicate hosted-video alternative is consolidated into the canonical local video step.",
+      "evidence": ["data/media-manifest.json", "public/media/captions/managing-risk.en.vtt"],
+      "retainedContent": {
+        "learningPoints": ["PG1728310188944 transcript and local video"],
+        "prompts": [],
+        "feedback": [],
+        "media": ["managing-risk"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1742990280761",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-7-managing-challenging-situations?step=3",
+      "rationale": "The empty legacy launcher is consolidated with its hidden canonical local video, captions and transcript as one learner-facing step.",
+      "evidence": ["data/media-manifest.json", "src/content/generated/course-content.json"],
+      "retainedContent": {
+        "learningPoints": [],
+        "prompts": [],
+        "feedback": [],
+        "media": ["challenging-situations"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1738071592843",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-7-managing-challenging-situations?step=3",
+      "rationale": "The duplicate hosted-video alternative is consolidated into the canonical local video step.",
+      "evidence": ["data/media-manifest.json", "public/media/captions/challenging-situations.en.vtt"],
+      "retainedContent": {
+        "learningPoints": ["PG1728311557868 transcript and local video"],
+        "prompts": [],
+        "feedback": [],
+        "media": ["challenging-situations"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1742990425579",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-8-encouraging-activity?step=6",
+      "rationale": "The visible legacy launcher is consolidated with its hidden canonical local video, captions and transcript as one learner-facing step.",
+      "evidence": ["data/media-manifest.json", "src/content/generated/course-content.json"],
+      "retainedContent": {
+        "learningPoints": ["Encouraging-activity animation guidance"],
+        "prompts": [],
+        "feedback": [],
+        "media": ["encouraging-activity"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1738071721881",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-8-encouraging-activity?step=6",
+      "rationale": "The duplicate hosted-video alternative is consolidated into the canonical local video step.",
+      "evidence": ["data/media-manifest.json", "public/media/captions/encouraging-activity.en.vtt"],
+      "retainedContent": {
+        "learningPoints": ["PG1728291485527 transcript and local video"],
+        "prompts": [],
+        "feedback": [],
+        "media": ["encouraging-activity"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1742990582872",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-9-ongoing-learning?step=5",
+      "rationale": "The stale legacy launcher is consolidated with the correctly titled hidden canonical local video, captions and transcript as one learner-facing step; its incorrect Topic 8 label is not retained.",
+      "evidence": ["data/media-manifest.json", "src/content/generated/course-content.json"],
+      "retainedContent": {
+        "learningPoints": [],
+        "prompts": [],
+        "feedback": [],
+        "media": ["ongoing-learning"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1738071781626",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-9-ongoing-learning?step=5",
+      "rationale": "The duplicate hosted-video alternative is consolidated into the canonical local video step.",
+      "evidence": ["data/media-manifest.json", "public/media/captions/ongoing-learning.en.vtt"],
+      "retainedContent": {
+        "learningPoints": ["PG1717668401586 transcript and local video"],
+        "prompts": [],
+        "feedback": [],
+        "media": ["ongoing-learning"],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
+      "linkId": "PG1719304590384",
+      "outcome": "excluded",
+      "destination": "/quiz",
+      "rationale": "The hidden duplicate quiz container is excluded. The canonical learner-facing Questions 1-10 are implemented once on the final quiz route.",
+      "evidence": [
+        "src/components/final-quiz.tsx",
+        "src/lib/final-quiz.ts",
+        "tests/e2e/toolkit.spec.ts"
+      ]
+    },
+    {
+      "linkId": "PG1696935343472",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-10-course-summary?step=5#resource-PG1696935343472",
+      "rationale": "The linked lightbox PDF is retained beside the Community of Practice content rather than becoming a final-quiz step.",
+      "evidence": [
+        "src/content/generated/course-content.json",
+        "public/downloads/using-moodle-open-learning.pdf"
+      ],
+      "retainedContent": {
+        "learningPoints": [],
+        "prompts": [],
+        "feedback": [],
+        "media": [],
+        "references": [],
+        "downloads": ["Community of Practice joining instructions PDF and accessible HTML equivalent"]
+      }
+    },
+    {
+      "linkId": "PG1696935550900",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-10-course-summary?step=5#resource-PG1696935550900",
+      "rationale": "The linked lightbox PDF is retained beside the Community of Practice content rather than becoming a final-quiz step.",
+      "evidence": [
+        "src/content/generated/course-content.json",
+        "public/downloads/reset-password-help-ipof.pdf"
+      ],
+      "retainedContent": {
+        "learningPoints": [],
+        "prompts": [],
+        "feedback": [],
+        "media": [],
+        "references": [],
+        "downloads": ["Community of Practice password-reset PDF and accessible HTML equivalent"]
+      }
+    }
+  ]
+}

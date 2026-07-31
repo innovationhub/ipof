@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "ownedAssetReviewStatus": "technical-copy-pending-content-owner",
+  "stepHtmlOverrides": [
+    {
+      "stepId": "PG1713877111058",
+      "reviewStatus": "replacement-navigation-copy-pending-content-owner",
+      "rationale": "Replace instructions for the retired course player with an introduction to the standalone learning product.",
+      "html": "<p><img src=\"/course-assets/main-image.svg\" alt=\"Abstract head with speech bubbles\" width=\"390\" height=\"300\"></p><p>Welcome to the Mental Health Forum Moderator Training toolkit.</p><p>The course is organised into short modules. Work through them in order or return to a module from the dashboard. Your progress is saved on this device.</p><p>Select <strong>Next</strong> to learn how to move around the course.</p>"
+    },
+    {
+      "stepId": "PG1696236065194",
+      "reviewStatus": "replacement-navigation-copy-pending-content-owner",
+      "rationale": "Describe the replacement application's labelled navigation instead of obsolete player icons.",
+      "html": "<p>Use the module list to choose a topic. Within a module, the step list shows where you are and the <strong>Previous</strong> and <strong>Next</strong> controls move between steps.</p><p>On a smaller screen, open the labelled menu to reach modules, the glossary and resources. Audio and video use familiar labelled controls and provide captions or a transcript.</p><blockquote><p>Tell me and I forget, teach me and I may remember, involve me and I learn.</p><footer>Benjamin Franklin</footer></blockquote>"
+    },
+    {
+      "stepId": "PG1719307830029",
+      "reviewStatus": "replacement-accessibility-copy-pending-content-owner",
+      "rationale": "Replace instructions for retired accessibility controls with the accessibility support available in the replacement.",
+      "html": "<p>You can zoom text using your browser or device settings. The course supports keyboard navigation, visible focus, screen readers, captions and transcripts.</p><p>Use the <a href=\"/accessibility\">accessibility statement</a> for details, known limitations and ways to report a problem.</p>"
+    },
+    {
+      "stepId": "PG1710408995135",
+      "reviewStatus": "replacement-interaction-copy-pending-content-owner",
+      "rationale": "Replace instructions for slides positioned in the retired player with instructions for the accessible sequential sections.",
+      "html": "<p>Forums thrive when they are active and engaging. Lively discussions create new content for people to read and opportunities to connect.</p><p>This topic focuses on how moderators can help forums remain vibrant places for people to seek and offer support.</p><p>Open each section below for ideas that can help generate user engagement.</p>"
+    },
+    {
+      "stepId": "PG1696848845178",
+      "reviewStatus": "replacement-interaction-copy-pending-content-owner",
+      "rationale": "Replace instructions for the retired slide player with instructions for the accessible sequential sections.",
+      "html": "<p>Moderators are vital to ensuring that forum users feel supported and can access the information they need.</p><p>Open each section below for practical tips on talking to people online.</p>"
+    }
+  ],
+  "removedAssets": [
+    {
+      "sourcePath": "media/Forum_moderation/Access black.png",
+      "rationale": "The screenshot describes display controls that do not exist in the replacement."
+    },
+    {
+      "sourcePath": "media/Forum_moderation/Glossary3.PNG",
+      "rationale": "The old-player glossary icon is replaced by labelled application navigation."
+    },
+    {
+      "sourcePath": "media/Forum_moderation/Hamburger_black.png",
+      "rationale": "The old-player menu icon is replaced by labelled application navigation."
+    },
+    {
+      "sourcePath": "media/Forum_moderation/Left_arrow_black.png",
+      "rationale": "The old-player arrow image is replaced by the application's Previous control."
+    },
+    {
+      "sourcePath": "media/Forum_moderation/Right_arrow_black.png",
+      "rationale": "The old-player arrow image is replaced by the application's Next control."
+    },
+    {
+      "sourcePath": "media/Forum_moderation/Play_Video.png",
+      "rationale": "The decorative trigger is redundant beside native labelled media controls."
+    },
+    {
+      "sourcePath": "media/Forum_moderation/peoplesquigg.svg",
+      "rationale": "The abstract supporting illustration is decorative beside the complete positive-impact text and is omitted from the accessible single-column reconstruction."
+    },
+    {
+      "sourcePath": "media/Forum_moderation/Clickicon.png",
+      "rationale": "The old-player completion prompt is redundant beside the application's Next control."
+    },
+    {
+      "sourcePath": "media/Forum_moderation/clickdownload.png",
+      "rationale": "The old reflection screenshot is redundant beside the labelled local reflection controls."
+    },
+    {
+      "sourcePath": "media/image(1).png",
+      "rationale": "The screenshot describes accessibility controls that do not exist in the replacement."
+    }
+  ],
+  "downloads": [
+    {
+      "sourcePath": "media/Forum_moderation/five_ways_to_wellbeing.pdf",
+      "url": "/downloads/five-ways-to-wellbeing.pdf",
+      "title": "Five Ways to Wellbeing",
+      "format": "PDF",
+      "sizeBytes": 375104,
+      "sha256": "094205763071998e6c5745cf24e475a40a100619eff918718a393cb259987e95",
+      "reviewStatus": "technical-copy-pending-content-owner",
+      "accessibleSummaryHtml": "<h3>Five Ways to Wellbeing</h3><ol><li><strong>Connect:</strong> Make time to connect with friends, family, colleagues or people in your community. In-person contact can be valuable, while online contact can help people stay in touch.</li><li><strong>Be active:</strong> Physical activity can support physical and mental health, lift mood and self-esteem, help people connect and provide time outdoors. Choose activity you enjoy.</li><li><strong>Learn new skills:</strong> Learning can build confidence and connection. Try a hobby, a new task at work, cooking or a practical project.</li><li><strong>Give to others:</strong> Kind actions can benefit other people, support connection and help us feel good about ourselves.</li><li><strong>Be present:</strong> Noticing what is happening now can help manage rumination, worry and stress. Mindfulness or meditation may help if this is difficult.</li></ol>"
+    },
+    {
+      "sourcePath": "media/Forum_moderation/Using_Moodle_Open_Learning.pdf",
+      "url": "/downloads/using-moodle-open-learning.pdf",
+      "title": "Community of Practice joining instructions",
+      "format": "PDF",
+      "sizeBytes": 443535,
+      "sha256": "adf20d817235a899b0ba9d1f2ed3b5772a081fa5db22bb8f3c08abf353d8026a",
+      "reviewStatus": "instructions-and-enrolment-details-pending-owner-review",
+      "accessibleSummaryHtml": "<h3>Join the Community of Practice</h3><ol><li>Open Lancaster University Open Learning and create a new account.</li><li>Read and accept the privacy notice, then use the verification link sent by email.</li><li>Open course 431 and enter the enrolment key shown in the PDF.</li><li>Select <strong>Enrol me</strong>.</li></ol><h3>Use the community page</h3><p>Announcements contain news and updates. Sections can be expanded or collapsed. The Discussions section lets members start topics and reply. Notification subscriptions can be changed for individual discussions or for the forum in its settings.</p><p><strong>Review note:</strong> Screenshots, course access and enrolment details must be confirmed by the Community of Practice owner before release.</p>"
+    },
+    {
+      "sourcePath": "media/Forum_moderation/Reset_Password_Help_IPOF.pdf",
+      "url": "/downloads/reset-password-help-ipof.pdf",
+      "title": "Community of Practice password reset",
+      "format": "PDF",
+      "sizeBytes": 280373,
+      "sha256": "dc60dc9e5c786bd4730904dad8cf8865085ed8bfbd0dac629f8e13eb590f78d5",
+      "reviewStatus": "instructions-pending-owner-review",
+      "accessibleSummaryHtml": "<h3>Reset your Open Learning password</h3><ol><li>Open Lancaster University Open Learning and select <strong>Log in</strong>.</li><li>Select <strong>Forgotten your username or password?</strong></li><li>Enter the email address used to register. The email address is also the username, so enter it in one search field only.</li><li>Select <strong>Search</strong> and follow the reset link sent by email.</li></ol><p><strong>Review note:</strong> The interface and instructions must be confirmed by the Community of Practice owner before release.</p>"
+    }
+  ],
+  "externalLinks": [
+    {
+      "match": "http://www.lancaster.ac.uk/health-and-medicine/research/spectrum/research/ipof/",
+      "url": "https://www.lancaster.ac.uk/health-and-medicine/research/spectrum/research/ipof/",
+      "title": "Improving Peer Online Forums research",
+      "reviewStatus": "reachable-pending-content-owner",
+      "evidence": "HTTP 200 after HTTPS redirect"
+    },
+    {
+      "match": "https://philpapers.org/rec/ROLCRF",
+      "url": "https://books.google.co.uk/books/about/Critical_Reflection_for_Nursing_and_the.html?id=kcAPGwAACAAJ",
+      "title": "Critical Reflection for Nursing and the Helping Professions",
+      "reviewStatus": "reachable-pending-content-owner",
+      "evidence": "Current bibliographic record reviewed"
+    },
+    {
+      "match": "https://doi.org/10.1177/1754073914558466",
+      "url": "https://doi.org/10.1177/1754073914558466",
+      "title": "Empathy: A Review of the Concept",
+      "reviewStatus": "publisher-page-reachable-pending-content-owner",
+      "evidence": "DOI resolves to the current SAGE article"
+    },
+    {
+      "match": "https://doi.org/10.1016/j.dcm.2018.01.008",
+      "url": "https://doi.org/10.1016/j.dcm.2018.01.008",
+      "title": "Expression of empathy in a Facebook-based diabetes support group",
+      "reviewStatus": "publisher-page-reachable-pending-content-owner",
+      "evidence": "DOI resolves to the current Elsevier article"
+    },
+    {
+      "match": "https://doi.org/10.2196/preprints.58891",
+      "url": "https://doi.org/10.2196/58891",
+      "title": "Understanding the Needs of Moderators in Online Mental Health Forums",
+      "reviewStatus": "published-version-reachable-pending-content-owner",
+      "evidence": "Preprint superseded by the 2025 peer-reviewed JMIR publication"
+    },
+    {
+      "match": "https://preprints.jmir.org/preprint/58891",
+      "url": "https://doi.org/10.2196/58891",
+      "title": "Understanding the Needs of Moderators in Online Mental Health Forums",
+      "reviewStatus": "published-version-reachable-pending-content-owner",
+      "evidence": "Preprint superseded by the 2025 peer-reviewed JMIR publication"
+    },
+    {
+      "match": "https://www.futurelearn.com/info/courses/career-smart-sell-yourself/0/steps/25057",
+      "url": "https://www.futurelearn.com/info/courses/career-smart-sell-yourself/0/steps/25057",
+      "title": "What? So what? Now what?",
+      "reviewStatus": "browser-reachable-pending-content-owner",
+      "evidence": "Current FutureLearn activity reviewed"
+    },
+    {
+      "match": "https://www.youtubeFwatch?v=1Evwgu369Jw&ab_channel=RSA",
+      "url": "https://www.youtube.com/watch?v=1Evwgu369Jw",
+      "title": "Brené Brown on Empathy",
+      "reviewStatus": "corrected-and-reachable-pending-content-owner",
+      "evidence": "Malformed stored destination corrected to the current RSA YouTube video"
+    },
+    {
+      "match": "https://www.youtube.com/watch?v=1Evwgu369Jw&ab_channel=RSA",
+      "url": "https://www.youtube.com/watch?v=1Evwgu369Jw",
+      "title": "Brené Brown on Empathy",
+      "reviewStatus": "corrected-and-reachable-pending-content-owner",
+      "evidence": "Current RSA YouTube video reviewed"
+    },
+    {
+      "match": "https://www.minded.org.uk/",
+      "url": "https://www.minded.org.uk/",
+      "title": "MindEd mental health learning",
+      "reviewStatus": "reachable-pending-content-owner",
+      "evidence": "HTTP 200"
+    },
+    {
+      "match": "https://learn.nes.nhs.scot/64773",
+      "url": "https://learn.nes.nhs.scot/64773",
+      "title": "NHS Education for Scotland learning resources",
+      "reviewStatus": "reachable-pending-content-owner",
+      "evidence": "HTTP 200"
+    },
+    {
+      "match": "https://www.samaritans.org/about-samaritans/research-policy/internet-suicide/online-safety-resources/",
+      "url": "https://www.samaritans.org/about-samaritans/research-policy/internet-suicide/online-safety-resources/",
+      "title": "Samaritans online safety resources",
+      "reviewStatus": "reachable-pending-content-owner",
+      "evidence": "HTTP 200"
+    },
+    {
+      "match": "https://www.mind.org.uk/workplace/mental-health-at-work/tips-for-employees/#:~:text=Whistle%20while%20you%20work,encourage%20relaxation%20and%20reduce%20anxiety.",
+      "url": "https://www.mind.org.uk/information-support/tips-for-everyday-living/how-to-be-mentally-healthy-at-work/work-and-mental-health/",
+      "title": "Mind: how to be mentally healthy at work",
+      "reviewStatus": "broken-link-replaced-pending-content-owner",
+      "evidence": "Stored destination returned 404; replaced with the current Mind guidance"
+    },
+    {
+      "match": "https://www.bps.org.uk/guidelines-documents-library",
+      "url": "https://www.bps.org.uk/guidelines-documents-library",
+      "title": "British Psychological Society guidelines and documents",
+      "reviewStatus": "reachable-pending-content-owner",
+      "evidence": "HTTP 200"
+    },
+    {
+      "match": "https://books.google.com.au/books/about/Critical_Reflection_for_Nursing_and_the.html?id=kcAPGwAACAAJ",
+      "url": "https://books.google.co.uk/books/about/Critical_Reflection_for_Nursing_and_the.html?id=kcAPGwAACAAJ",
+      "title": "Critical Reflection for Nursing and the Helping Professions",
+      "reviewStatus": "reachable-pending-content-owner",
+      "evidence": "Current bibliographic record reviewed"
+    },
+    {
+      "match": "https://modelthinkers.com/mental-model/what-so-what-now-what",
+      "url": "https://modelthinkers.com/mental-model/what-so-what-now-what",
+      "title": "What? So what? Now what? worksheet",
+      "reviewStatus": "reachable-pending-content-owner",
+      "evidence": "HTTP 200"
+    },
+    {
+      "match": "https://hubofhope.co.uk/",
+      "url": "https://hubofhope.co.uk/",
+      "title": "Hub of Hope service directory",
+      "reviewStatus": "reachable-pending-content-owner",
+      "evidence": "HTTP 200"
+    },
+    {
+      "match": "https://openlearning.lancs.ac.uk/",
+      "url": "https://openlearning.lancs.ac.uk/",
+      "title": "Lancaster University Open Learning",
+      "reviewStatus": "reachable-pending-community-owner",
+      "evidence": "HTTP 200"
+    },
+    {
+      "match": "https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/talking-therapies-and-counselling/",
+      "url": "https://www.nhs.uk/mental-health/mental-health-treatments/",
+      "title": "NHS mental health treatments",
+      "reviewStatus": "redirect-updated-pending-content-owner",
+      "evidence": "Stored destination redirects to the current NHS page"
+    },
+    {
+      "match": "https://www.mind.org.uk/media/9005/top-tips-for-setting-and-maintaining-boundaries.pdf",
+      "url": "https://www.mind.org.uk/media/9005/top-tips-for-setting-and-maintaining-boundaries.pdf",
+      "title": "Mind: setting and maintaining boundaries",
+      "reviewStatus": "reachable-pending-content-owner",
+      "evidence": "HTTP 200"
+    }
+  ]
+}

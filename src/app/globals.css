@@ -1,0 +1,262 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--ipof-background);
+  --color-foreground: var(--ipof-foreground);
+  --font-sans: var(--ipof-font-sans);
+  --font-mono: var(--ipof-font-mono);
+  --font-heading: var(--ipof-font-sans);
+  --color-sidebar-blue: var(--ipof-sidebar-blue);
+  --color-lavender-soft: var(--ipof-lavender-soft);
+  --color-teal-soft: var(--ipof-teal-soft);
+  --color-amber-soft: var(--ipof-amber-soft);
+  --color-sidebar-ring: var(--ipof-sidebar-ring);
+  --color-sidebar-border: var(--ipof-sidebar-border);
+  --color-sidebar-accent-foreground: var(--ipof-sidebar-accent-foreground);
+  --color-sidebar-accent: var(--ipof-sidebar-accent);
+  --color-sidebar-primary-foreground: var(--ipof-sidebar-primary-foreground);
+  --color-sidebar-primary: var(--ipof-sidebar-primary);
+  --color-sidebar-foreground: var(--ipof-sidebar-foreground);
+  --color-sidebar: var(--ipof-sidebar);
+  --color-chart-5: var(--ipof-chart-5);
+  --color-chart-4: var(--ipof-chart-4);
+  --color-chart-3: var(--ipof-chart-3);
+  --color-chart-2: var(--ipof-chart-2);
+  --color-chart-1: var(--ipof-chart-1);
+  --color-ring: var(--ipof-ring);
+  --color-input: var(--ipof-input);
+  --color-border: var(--ipof-border);
+  --color-destructive: var(--ipof-destructive);
+  --color-accent-foreground: var(--ipof-accent-foreground);
+  --color-accent: var(--ipof-accent);
+  --color-muted-foreground: var(--ipof-muted-foreground);
+  --color-muted: var(--ipof-muted);
+  --color-secondary-foreground: var(--ipof-secondary-foreground);
+  --color-secondary: var(--ipof-secondary);
+  --color-primary-foreground: var(--ipof-primary-foreground);
+  --color-primary: var(--ipof-primary);
+  --color-popover-foreground: var(--ipof-popover-foreground);
+  --color-popover: var(--ipof-popover);
+  --color-card-foreground: var(--ipof-card-foreground);
+  --color-card: var(--ipof-card);
+  --radius-sm: 0.375rem;
+  --radius-md: var(--ipof-radius);
+  --radius-lg: var(--ipof-radius);
+  --radius-xl: var(--ipof-radius);
+  --radius-2xl: var(--ipof-radius);
+  --radius-3xl: var(--ipof-radius);
+  --radius-4xl: var(--ipof-radius);
+}
+
+:root {
+  --ipof-background: #f6f8f5;
+  --ipof-foreground: #18252f;
+  --ipof-card: #ffffff;
+  --ipof-card-foreground: #18252f;
+  --ipof-popover: #ffffff;
+  --ipof-popover-foreground: #18252f;
+  --ipof-primary: #005eb8;
+  --ipof-primary-foreground: #ffffff;
+  --ipof-secondary: #e7f3f1;
+  --ipof-secondary-foreground: #143a37;
+  --ipof-muted: #eef2ef;
+  --ipof-muted-foreground: #52636e;
+  --ipof-accent: #fff1bf;
+  --ipof-accent-foreground: #3c2d06;
+  --ipof-destructive: #b42318;
+  --ipof-border: #d9e1dd;
+  --ipof-input: #cbd8d3;
+  --ipof-ring: #005eb8;
+  --ipof-chart-1: #005eb8;
+  --ipof-chart-2: #007f7a;
+  --ipof-chart-3: #f6c443;
+  --ipof-chart-4: #de7d31;
+  --ipof-chart-5: #7469b6;
+  --ipof-radius: 0.5rem;
+  --ipof-sidebar: #005eb8;
+  --ipof-sidebar-blue: #005eb8;
+  --ipof-sidebar-foreground: #ffffff;
+  --ipof-sidebar-primary: #ffffff;
+  --ipof-sidebar-primary-foreground: #005eb8;
+  --ipof-sidebar-accent: rgb(255 255 255 / 0.12);
+  --ipof-sidebar-accent-foreground: #ffffff;
+  --ipof-sidebar-border: rgb(255 255 255 / 0.18);
+  --ipof-sidebar-ring: rgb(255 255 255 / 0.48);
+  --ipof-lavender-soft: #f0edfb;
+  --ipof-teal-soft: #e7f3f1;
+  --ipof-amber-soft: #fff1bf;
+  --ipof-font-sans:
+    Arial, "Helvetica Neue", Helvetica, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --ipof-font-mono:
+    "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-balance;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+  p,
+  li {
+    @apply text-pretty;
+  }
+  a {
+    @apply underline-offset-4;
+  }
+}
+
+@layer components {
+  .course-prose {
+    @apply max-w-none text-base leading-7 text-foreground;
+  }
+
+  .course-prose h1,
+  .course-prose h2,
+  .course-prose h3 {
+    @apply mt-7 mb-3 font-bold text-foreground;
+  }
+
+  .course-prose h1 {
+    @apply text-3xl;
+  }
+
+  .course-prose h2 {
+    @apply text-2xl;
+  }
+
+  .course-prose h3 {
+    @apply text-xl;
+  }
+
+  .course-prose p,
+  .course-prose ul,
+  .course-prose ol {
+    @apply my-4;
+  }
+
+  .course-prose ul,
+  .course-prose ol {
+    @apply pl-6;
+  }
+
+  .course-prose ul {
+    @apply list-disc;
+  }
+
+  .course-prose ol {
+    @apply list-decimal;
+  }
+
+  .course-prose li {
+    @apply my-2;
+  }
+
+  .course-prose a {
+    @apply font-medium text-primary underline;
+  }
+
+  .course-prose table {
+    @apply my-5 w-full border-collapse overflow-hidden text-left text-sm;
+  }
+
+  .course-prose th,
+  .course-prose td {
+    @apply border border-border px-3 py-2 align-top;
+  }
+
+  .course-prose th {
+    @apply bg-muted font-semibold;
+  }
+
+  .course-prose img {
+    @apply my-5 max-w-full rounded-lg border bg-white;
+  }
+
+  .course-prose iframe {
+    @apply aspect-video w-full rounded-lg border;
+  }
+
+  .dashboard-layout-container,
+  .module-layout-container,
+  .quiz-layout-container {
+    container-type: inline-size;
+  }
+
+  .dashboard-layout-grid,
+  .glossary-group-layout,
+  .glossary-term-row,
+  .module-layout-grid,
+  .quiz-layout-grid {
+    @apply grid;
+  }
+
+  .glossary-reference {
+    container-type: inline-size;
+  }
+
+  .glossary-group-layout {
+    @apply gap-3;
+  }
+
+  .glossary-term-row {
+    @apply gap-1;
+  }
+}
+
+@container (min-width: 70ch) {
+  .glossary-group-layout {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    @apply gap-6;
+  }
+
+  .glossary-term-row {
+    grid-template-columns: 34% minmax(0, 1fr);
+    @apply gap-6;
+  }
+}
+
+@container (min-width: 48rem) {
+  .dashboard-layout-grid,
+  .quiz-layout-grid {
+    grid-template-columns: minmax(0, 1fr) 304px;
+  }
+}
+
+@container (min-width: 60rem) {
+  .module-layout-grid {
+    grid-template-columns: minmax(0, 1fr) 304px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

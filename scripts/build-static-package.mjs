@@ -1,0 +1,31 @@
+import { spawnSync } from "node:child_process"
+
+const defaultBasePath = "/mental-health-forum-moderator-toolkit"
+const configuredBasePath =
+  process.env.IPOF_PACKAGE_BASE_PATH ?? defaultBasePath
+const basePath =
+  configuredBasePath === "/" ? "" : configuredBasePath.replace(/\/+$/, "")
+
+if (basePath && !basePath.startsWith("/")) {
+  throw new Error("IPOF_PACKAGE_BASE_PATH must be empty or begin with /")
+}
+
+const environment = {
+  ...process.env,
+  NEXT_PUBLIC_IPOF_BASE_PATH: basePath,
+}
+const next = spawnSync("npx", ["next", "build"], {
+  env: environment,
+  stdio: "inherit",
+})
+if (next.status !== 0) process.exit(next.status ?? 1)
+
+const verify = spawnSync(
+  process.execPath,
+  ["scripts/verify-static-package.mjs", `--base-path=${basePath}`],
+  {
+    env: environment,
+    stdio: "inherit",
+  }
+)
+process.exit(verify.status ?? 1)

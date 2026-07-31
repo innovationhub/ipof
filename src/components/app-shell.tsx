@@ -1,0 +1,179 @@
+"use client"
+
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { useState } from "react"
+import {
+  BookOpenIcon,
+  FileTextIcon,
+  HelpCircleIcon,
+  HomeIcon,
+  InfoIcon,
+  MenuIcon,
+} from "lucide-react"
+
+import { ResetProgressDialog } from "@/components/reset-progress-dialog"
+import { Button } from "@/components/ui/button"
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
+import { Separator } from "@/components/ui/separator"
+import { topicModules } from "@/content/course"
+import { useCourseProgress } from "@/hooks/use-course-progress"
+import { cn } from "@/lib/utils"
+import { modulePercent } from "@/lib/progress"
+
+const navItems = [
+  { href: "/", label: "Home", icon: HomeIcon },
+  { href: "/#topics", label: "Topics", icon: BookOpenIcon, activePrefix: "/modules" },
+  { href: "/glossary", label: "Glossary", icon: BookOpenIcon },
+  { href: "/resources", label: "Resources", icon: FileTextIcon },
+  { href: "/quiz", label: "Quiz", icon: HelpCircleIcon },
+  { href: "/accessibility", label: "Accessibility", icon: InfoIcon },
+]
+
+function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+  const pathname = usePathname()
+  const { progress } = useCourseProgress()
+
+  return (
+    <div className="flex min-h-full flex-col gap-6 bg-sidebar-blue px-4 py-5 text-white">
+      <div className="flex items-start gap-3">
+        <div className="grid size-11 place-items-center rounded-xl bg-white/12 ring-1 ring-white/20">
+          <BookOpenIcon aria-hidden="true" />
+        </div>
+        <div>
+          <p className="text-lg font-semibold leading-6">Moderator training</p>
+          <p className="mt-1 text-sm text-white/90">Mental health forums</p>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation" className="flex flex-col gap-1">
+        {navItems.map((item) => {
+          const Icon = item.icon
+          const active =
+            item.href === "/"
+              ? pathname === "/"
+              : item.activePrefix
+                ? pathname.startsWith(item.activePrefix)
+                : pathname.startsWith(item.href)
+
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={onNavigate}
+              className={cn(
+                "flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-white/95 transition hover:bg-black/10 hover:text-white focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white/40",
+                active && "bg-black/12 text-white ring-1 ring-white/30"
+              )}
+              aria-current={active ? "page" : undefined}
+            >
+              <Icon aria-hidden="true" />
+              <span>{item.label}</span>
+            </Link>
+          )
+        })}
+      </nav>
+
+      <Separator className="bg-white/18" />
+
+      <div className="flex flex-col gap-3">
+        <p className="text-sm font-semibold text-white">Your topics</p>
+        <div className="flex flex-col gap-2">
+          {topicModules.map((module) => {
+            const percent = modulePercent(module, progress)
+            const active = pathname.startsWith(`/modules/${module.slug}`)
+            return (
+              <Link
+                href={`/modules/${module.slug}`}
+                key={module.slug}
+                onClick={onNavigate}
+                className={cn(
+                  "group rounded-lg px-2 py-1.5 text-sm text-white/95 hover:bg-black/10 hover:text-white focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white/40",
+                  active && "bg-black/12 text-white ring-1 ring-white/30"
+                )}
+                aria-current={active ? "page" : undefined}
+              >
+                <span className="line-clamp-1">{module.title.replace(/^Topic \d+:\s*/, "")}</span>
+                <span className="mt-1 block h-1 rounded-full bg-white/16">
+                  <span
+                    className="block h-1 rounded-full bg-white"
+                    style={{ width: `${percent}%` }}
+                  />
+                </span>
+              </Link>
+            )
+          })}
+        </div>
+      </div>
+
+      <div className="mt-auto">
+        <ResetProgressDialog sidebar />
+      </div>
+    </div>
+  )
+}
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const { isLoaded, storageMessage, storageStatus } = useCourseProgress()
+  const [navigationOpen, setNavigationOpen] = useState(false)
+
+  return (
+    <div className="min-h-dvh bg-background text-foreground">
+      <a
+        href="#main-content"
+        className="fixed top-3 left-3 z-50 -translate-y-24 rounded-lg bg-foreground px-4 py-3 font-semibold text-background shadow-lg focus-visible:translate-y-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring"
+      >
+        Skip to main content
+      </a>
+      <aside
+        aria-label="Primary navigation"
+        className="fixed inset-y-0 left-0 hidden w-[280px] overflow-y-auto lg:block"
+      >
+        <SidebarContent />
+      </aside>
+
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-background/95 px-4 backdrop-blur lg:hidden">
+        <Link href="/" className="font-semibold text-foreground">
+          Moderator training
+        </Link>
+        <Sheet open={navigationOpen} onOpenChange={setNavigationOpen}>
+          <SheetTrigger render={<Button variant="outline" size="icon" />}>
+            <MenuIcon />
+            <span className="sr-only">Open navigation</span>
+          </SheetTrigger>
+          <SheetContent side="left" className="w-[20rem] max-w-[85vw] p-0" showCloseButton>
+            <SheetHeader className="sr-only">
+              <SheetTitle>Navigation</SheetTitle>
+              <SheetDescription>Open module, glossary, resource, and progress links.</SheetDescription>
+            </SheetHeader>
+            <SidebarContent onNavigate={() => setNavigationOpen(false)} />
+          </SheetContent>
+        </Sheet>
+      </header>
+
+      <main id="main-content" tabIndex={-1} className="min-w-0 outline-none lg:pl-[280px]">
+        {isLoaded && storageMessage ? (
+          <div
+            role="status"
+            className={cn(
+              "border-b px-5 py-3 text-sm lg:px-10",
+              storageStatus === "unavailable"
+                ? "border-amber-300 bg-amber-50 text-amber-950"
+                : "bg-muted text-foreground"
+            )}
+          >
+            {storageMessage}
+          </div>
+        ) : null}
+        {children}
+      </main>
+    </div>
+  )
+}

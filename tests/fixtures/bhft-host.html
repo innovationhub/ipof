@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Representative BHFT host shell</title>
+    <style>
+      :root {
+        --primary: #7a1b67;
+      }
+
+      * {
+        box-sizing: content-box;
+      }
+
+      body {
+        margin: 0;
+        background: #fff4fb;
+        color: #251321;
+        font-family: Georgia, serif;
+      }
+
+      a {
+        color: #7a1b67;
+      }
+
+      button {
+        border: 4px solid #251321;
+        border-radius: 0;
+        background: #ffdb4d;
+        color: #251321;
+        font: inherit;
+      }
+
+      @keyframes enter {
+        from { outline-color: red; }
+        to { outline-color: blue; }
+      }
+
+      .bhft-header,
+      .bhft-footer {
+        padding: 1rem;
+        background: #7a1b67;
+        color: #ffffff;
+      }
+
+      .bhft-nav {
+        display: flex;
+        gap: 1rem;
+        padding: 0.75rem 1rem;
+        background: #ffe9f8;
+      }
+
+      .bhft-main {
+        padding: 1rem;
+      }
+
+      #ipof-toolkit-frame {
+        display: block;
+        width: 100%;
+        min-height: 900px;
+        border: 2px solid #7a1b67;
+        background: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bhft-header" data-testid="host-header">
+      <strong>BHFT representative host</strong>
+    </header>
+    <nav class="bhft-nav" aria-label="Host navigation" data-testid="host-nav">
+      <a href="#host-content">Host content</a>
+      <button type="button" data-testid="host-button">Host control</button>
+    </nav>
+    <main id="host-content" class="bhft-main">
+      <h1>Host learning page</h1>
+      <iframe
+        id="ipof-toolkit-frame"
+        data-testid="toolkit-frame"
+        title="Mental Health Forum Moderator Training"
+        src="{{IPOF_BASE_PATH}}/"
+        sandbox="allow-downloads allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+      ></iframe>
+    </main>
+    <footer class="bhft-footer" data-testid="host-footer">BHFT host footer</footer>
+  </body>
+</html>

@@ -1,0 +1,255 @@
+"use client"
+
+import {
+  DownloadIcon,
+  ExternalLinkIcon,
+  FileTextIcon,
+  PlayCircleIcon,
+} from "lucide-react"
+
+import { AnalyticsResourceLink } from "@/components/analytics-resource-link"
+import { type ReactNode, useState } from "react"
+
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { buttonVariants } from "@/components/ui/button"
+import { LearningActivity } from "@/components/learning-activity"
+import { ReflectionBox } from "@/components/reflection-box"
+import { SafeHtml } from "@/components/safe-html"
+import type { CourseStep } from "@/content/course"
+import { withToolkitBasePath } from "@/lib/base-path"
+import { analyticsResourceId } from "@/lib/analytics"
+
+type SupportingResource = NonNullable<CourseStep["supportingResources"]>[number]
+type RenderableResource = CourseStep | SupportingResource
+
+function formatFileSize(sizeBytes?: number) {
+  if (!sizeBytes) return null
+  return `${Math.ceil(sizeBytes / 1024)} KB`
+}
+
+function ResourcePanel({
+  moduleSlug,
+  resource,
+}: {
+  moduleSlug: string
+  resource: RenderableResource
+}) {
+  const isDownload = resource.resourceKind === "local-download"
+  const fileDetails = [
+    resource.resourceFormat,
+    formatFileSize(resource.resourceSizeBytes),
+  ]
+    .filter(Boolean)
+    .join(" · ")
+
+  return (
+    <Alert id={`resource-${resource.id}`} className="scroll-mt-24">
+      <FileTextIcon aria-hidden="true" />
+      <AlertTitle>{resource.title}</AlertTitle>
+      <AlertDescription className="mt-3">
+        {fileDetails ? (
+          <p className="mb-3 text-sm text-muted-foreground">{fileDetails}</p>
+        ) : null}
+        <AnalyticsResourceLink
+          className={buttonVariants({ variant: "outline" })}
+          href={resource.url ? withToolkitBasePath(resource.url) : undefined}
+          download={isDownload || undefined}
+          target={isDownload ? undefined : "_blank"}
+          rel={isDownload ? undefined : "noopener noreferrer"}
+          event={isDownload ? "resource_download" : "resource_open"}
+          resourceId={analyticsResourceId(resource.url ?? resource.id)}
+          moduleId={moduleSlug}
+        >
+          {isDownload ? (
+            <DownloadIcon data-icon="inline-start" />
+          ) : (
+            <ExternalLinkIcon data-icon="inline-start" />
+          )}
+          {resource.label ?? "Open resource"}
+        </AnalyticsResourceLink>
+        {resource.accessibleSummaryHtml ? (
+          <Accordion className="mt-4">
+            <AccordionItem value="accessible-version">
+              <AccordionTrigger>Read the accessible version</AccordionTrigger>
+              <AccordionContent>
+                <SafeHtml html={resource.accessibleSummaryHtml} />
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        ) : null}
+      </AlertDescription>
+    </Alert>
+  )
+}
+
+function MediaPlayer({ step }: { step: CourseStep }) {
+  const [failed, setFailed] = useState(false)
+
+  if (!step.mediaUrl || failed) {
+    return (
+      <Alert>
+        <PlayCircleIcon aria-hidden="true" />
+        <AlertTitle>{failed ? "Media could not be loaded" : "Media unavailable"}</AlertTitle>
+        <AlertDescription>
+          {failed && step.mediaUrl ? (
+            <a
+              className="font-medium underline"
+              href={withToolkitBasePath(step.mediaUrl)}
+              download
+            >
+              Download the media file instead
+            </a>
+          ) : (
+            "A playable media file is not available for this source step."
+          )}
+        </AlertDescription>
+      </Alert>
+    )
+  }
+
+  const track = step.captionsUrl ? (
+    <track
+      kind="captions"
+      src={withToolkitBasePath(step.captionsUrl)}
+      srcLang="en"
+      label="English"
+      default
+    />
+  ) : null
+
+  if (step.mediaFormat === "audio") {
+    return (
+      <audio
+        className="w-full"
+        controls
+        preload="metadata"
+        aria-label={step.title}
+        onError={() => setFailed(true)}
+      >
+        <source src={withToolkitBasePath(step.mediaUrl)} type="audio/mp4" />
+        {track}
+        Your browser does not support the audio element.
+      </audio>
+    )
+  }
+
+  return (
+    <video
+      className="aspect-video w-full rounded-xl border bg-slate-950"
+      controls
+      preload="metadata"
+      playsInline
+      aria-label={step.title}
+      onError={() => setFailed(true)}
+    >
+      <source src={withToolkitBasePath(step.mediaUrl)} type="video/mp4" />
+      {track}
+      Your browser does not support the video element.
+    </video>
+  )
+}
+
+export function StepRenderer({
+  moduleSlug,
+  step,
+}: {
+  moduleSlug: string
+  step: CourseStep
+}) {
+  function withSupportingResources(content: ReactNode) {
+    if (!step.supportingResources?.length) return content
+
+    return (
+      <div className="flex flex-col gap-5">
+        {content}
+        <section aria-label="Supporting resources" className="space-y-4">
+          {step.supportingResources.map((resource) => (
+            <ResourcePanel
+              key={resource.id}
+              moduleSlug={moduleSlug}
+              resource={resource}
+            />
+          ))}
+        </section>
+      </div>
+    )
+  }
+
+  if (step.kind === "accordion" || step.kind === "slides") {
+    return withSupportingResources(
+      <div className="flex flex-col gap-5">
+        <SafeHtml html={step.html} />
+        <Accordion defaultValue={step.items?.[0]?.id ? [step.items[0].id] : undefined}>
+          {(step.items ?? []).map((item) => (
+            <AccordionItem key={item.id} value={item.id}>
+              <AccordionTrigger className="text-base">{item.title}</AccordionTrigger>
+              <AccordionContent>
+                <SafeHtml html={item.html} />
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </div>
+    )
+  }
+
+  if (step.kind === "media") {
+    return withSupportingResources(
+      <div className="flex flex-col gap-5">
+        <SafeHtml html={step.html} />
+        <MediaPlayer step={step} />
+        {step.transcript ? (
+          <Accordion>
+            <AccordionItem value="transcript">
+              <AccordionTrigger>Transcript</AccordionTrigger>
+              <AccordionContent>
+                <SafeHtml html={step.transcript} />
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        ) : null}
+      </div>
+    )
+  }
+
+  if (step.kind === "reflection") {
+    return withSupportingResources(
+      <div className="grid gap-6">
+        <SafeHtml html={step.html} />
+        <ReflectionBox moduleSlug={moduleSlug} step={step} />
+      </div>
+    )
+  }
+
+  if (step.kind === "summary") {
+    return withSupportingResources(
+      <Alert className="border-green-200 bg-green-50/80 text-green-950">
+        <FileTextIcon aria-hidden="true" />
+        <AlertTitle>Key points</AlertTitle>
+        <AlertDescription>
+          <SafeHtml html={step.html} />
+        </AlertDescription>
+      </Alert>
+    )
+  }
+
+  if (step.kind === "resource") {
+    return <ResourcePanel moduleSlug={moduleSlug} resource={step} />
+  }
+
+  if (step.kind === "activity") {
+    return withSupportingResources(<LearningActivity step={step} />)
+  }
+
+  if (step.kind === "quiz") {
+    return withSupportingResources(<SafeHtml html={step.html} />)
+  }
+
+  return withSupportingResources(<SafeHtml html={step.html} />)
+}

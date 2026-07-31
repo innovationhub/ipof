@@ -1,0 +1,1035 @@
+import AxeBuilder from "@axe-core/playwright"
+import { expect, test, type Page } from "@playwright/test"
+import { readFile } from "node:fs/promises"
+
+const progressKey = "ipof:moderator-toolkit:v1"
+const legacyProgressKey = "moderator-toolkit:v1:progress"
+
+async function clearProgress(page: Page) {
+  await page.goto("/")
+  await expect
+    .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
+    .not.toBeNull()
+  await page.evaluate(
+    ([currentKey, legacyKey]) => {
+      window.localStorage.removeItem(currentKey)
+      window.localStorage.removeItem(legacyKey)
+    },
+    [progressKey, legacyProgressKey]
+  )
+}
+
+async function expectNoAccessibilityViolations(page: Page) {
+  const results = await new AxeBuilder({ page }).analyze()
+  expect(results.violations).toEqual([])
+}
+
+async function expectNoHorizontalOverflow(page: Page) {
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document.documentElement.scrollWidth <=
+            document.documentElement.clientWidth &&
+          document.body.scrollWidth <= document.documentElement.clientWidth
+      )
+    )
+    .toBe(true)
+}
+
+async function followMainNavigation(page: Page, name: string) {
+  const navigationButton = page.getByRole("button", { name: "Open navigation" })
+  if (await navigationButton.isVisible()) await navigationButton.click()
+
+  const links = await page.getByRole("link", { name, exact: true }).all()
+  for (const link of links) {
+    if (await link.isVisible()) {
+      await link.click()
+      return
+    }
+  }
+  throw new Error(`Visible ${name} navigation link was not found`)
+}
+
+test.describe("moderator toolkit", () => {
+  test.beforeEach(async ({ page }) => {
+    await clearProgress(page)
+  })
+
+  test("loads the dashboard with modules and passes axe", async ({ page }) => {
+    await page.goto("/")
+
+    await expect(
+      page.getByRole("heading", { name: "Mental Health Forum Moderator Training" })
+    ).toBeVisible()
+    await expect(
+      page.getByRole("link", { name: "Topic 1: Overview", exact: true })
+    ).toBeVisible()
+    await expect(page.getByRole("link", { name: /glossary/i }).first()).toBeVisible()
+    await expect(
+      page.getByRole("link", { name: "Start Topic 1", exact: true })
+    ).toBeVisible()
+    await expect(page.getByRole("link", { name: "Resume learning" })).toHaveCount(0)
+
+    const topics = page.locator("#topics article")
+    await expect(topics).toHaveCount(9)
+    await expect(topics.first()).toContainText("About 15 minutes")
+    await expect(topics.first().locator("img")).toHaveAttribute(
+      "src",
+      "/course-assets/topic1-edit.png"
+    )
+    await expect(page.getByRole("link", { name: "Course Summary" })).toBeVisible()
+    await expect(page.getByRole("link", { name: "Final self-reflection" })).toHaveAttribute(
+      "href",
+      /quiz-and-final-self-reflection\/?\?step=2/
+    )
+    await expect(page.getByRole("link", { name: "Final quiz" })).toBeVisible()
+    await expect(page.getByRole("link", { name: "References" })).toHaveAttribute(
+      "href",
+      /topic-9-ongoing-learning\/?\?step=9/
+    )
+    await expect(page.getByRole("link", { name: "Resources" }).last()).toBeVisible()
+
+    await expectNoAccessibilityViolations(page)
+  })
+
+  test("keeps analytics silent before consent and emits only governed events", async ({
+    page,
+  }) => {
+    test.skip(
+      !process.env.NEXT_PUBLIC_IPOF_GA4_MEASUREMENT_ID,
+      "analytics integration requires the test provider build configuration"
+    )
+
+    const providerRequests: string[] = []
+    page.on("request", (request) => {
+      if (
+        request.url().startsWith("https://www.googletagmanager.com/") ||
+        request.url().startsWith("https://analytics.invalid/")
+      ) {
+        providerRequests.push(request.url())
+      }
+    })
+    await page.route("https://www.googletagmanager.com/**", (route) =>
+      route.fulfill({
+        contentType: "application/javascript",
+        body: "window.__ipofGa4TestLoaded = true",
+      })
+    )
+    await page.route("https://analytics.invalid/**", (route) =>
+      route.fulfill({ status: 200, contentType: "application/json", body: "{}" })
+    )
+
+    await page.goto("/")
+    await page.waitForTimeout(100)
+    expect(providerRequests).toEqual([])
+    await expect
+      .poll(() =>
+        page.evaluate(() => window.ipofAnalytics?.getConsent() ?? "missing")
+      )
+      .toBe("denied")
+
+    await page.evaluate(() => window.ipofAnalytics?.setConsent("granted"))
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          (window.dataLayer ?? [])
+            .map((entry) => Array.from(entry))
+            .filter((entry) => entry[0] === "event")
+            .map((entry) => entry[1])
+        )
+      )
+      .toContain("toolkit_view")
+
+    await page.getByRole("link", { name: "Start Topic 1", exact: true }).click()
+    for (let step = 2; step <= 6; step += 1) {
+      await page.getByRole("button", { name: "Next", exact: true }).click()
+      await expect(page).toHaveURL(new RegExp(`step=${step}`))
+    }
+    await page.getByRole("button", { name: "Mark this step complete" }).click()
+    await followMainNavigation(page, "Resources")
+    await page
+      .getByRole("listitem")
+      .filter({ hasText: "Five Ways to Wellbeing" })
+      .getByRole("link", { name: "Download" })
+      .click()
+    await followMainNavigation(page, "Quiz")
+    await followMainNavigation(page, "Home")
+    await page.getByRole("button", { name: "Reset course progress" }).last().click()
+    await page
+      .getByRole("dialog", { name: "Reset course progress?" })
+      .getByRole("button", { name: "Reset course progress" })
+      .click()
+
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          (window.dataLayer ?? [])
+            .map((entry) => Array.from(entry))
+            .filter((entry) => entry[0] === "event")
+            .map((entry) => ({
+              name: entry[1],
+              properties: entry[2],
+            }))
+        )
+      )
+      .toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ name: "toolkit_view" }),
+          expect.objectContaining({ name: "module_view" }),
+          expect.objectContaining({ name: "module_complete" }),
+          expect.objectContaining({ name: "resource_download" }),
+          expect.objectContaining({ name: "quiz_start" }),
+          expect.objectContaining({ name: "progress_reset" }),
+        ])
+      )
+
+    const capturedEvents = await page.evaluate(() =>
+      (window.dataLayer ?? [])
+        .map((entry) => Array.from(entry))
+        .filter((entry) => entry[0] === "event")
+    )
+    const capturedText = JSON.stringify(capturedEvents)
+    expect(capturedText).not.toContain("Five Ways to Wellbeing")
+    expect(capturedText).not.toContain("/downloads/")
+    expect(capturedText).not.toContain("Keep this private reflection")
+    expect(capturedText).not.toMatch(/PG\d{10,}/)
+    expect(providerRequests.some((url) => url.includes("googletagmanager"))).toBe(true)
+
+    const toolkitViews = capturedEvents.filter(
+      (entry) => entry[1] === "toolkit_view"
+    )
+    expect(toolkitViews).toHaveLength(1)
+
+    await page.evaluate(() => window.ipofAnalytics?.setConsent("denied"))
+    const requestCountAfterRevocation = providerRequests.length
+    await page.goto("/modules/topic-2-the-moderator-role")
+    await page.waitForTimeout(100)
+    expect(providerRequests).toHaveLength(requestCountAfterRevocation)
+  })
+
+  test("offers skip navigation and one clear page heading", async ({ page }) => {
+    await page.goto("/")
+
+    const skipLink = page.getByRole("link", { name: "Skip to main content" })
+    await page.keyboard.press("Tab")
+    await expect(skipLink).toBeFocused()
+    await skipLink.press("Enter")
+    await expect(page.locator("#main-content")).toBeFocused()
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
+
+    await page.goto("/accessibility")
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
+    await expect(
+      page.getByRole("heading", { name: "Compliance status" })
+    ).toBeVisible()
+    await expect(
+      page.getByRole("heading", { name: "Technical information about accessibility" })
+    ).toBeVisible()
+    await expect(page.getByText("We aim to respond to public queries within 5 working days."))
+      .toBeVisible()
+    await expect(
+      page.getByRole("link", { name: "digital.marcomms@berkshire.nhs.uk" })
+    ).toHaveAttribute("href", "mailto:digital.marcomms@berkshire.nhs.uk")
+  })
+
+  test("opens a module and persists local progress", async ({ page }) => {
+    await page.goto("/modules/topic-1-overview")
+
+    await expect(page.getByRole("heading", { name: "Topic 1: Overview" }).first()).toBeVisible()
+    await page.getByRole("button", { name: "Next", exact: true }).click()
+    await expect(page).toHaveURL(/step=2/)
+
+    const stored = await page.evaluate((key) => window.localStorage.getItem(key), progressKey)
+    expect(stored).toContain("topic-1-overview")
+
+    await page.goto("/")
+    await expect(page.getByText("In progress").first()).toBeVisible()
+    await expect(page.getByRole("link", { name: "Resume Overview", exact: true })).toHaveAttribute(
+      "href",
+      /topic-1-overview\/?\?step=2/
+    )
+    await expect(
+      page.getByRole("link", { name: "Resume Topic 1: Overview" })
+    ).toHaveAttribute("href", /topic-1-overview\/?\?step=2/)
+  })
+
+  test("recovers an invalid step query at the first learning step", async ({ page }) => {
+    await page.goto("/modules/topic-1-overview?step=invalid")
+
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Topic 1: Overview")
+    await expect(
+      page.locator("p:visible").filter({ hasText: "Step 1 of 5, 0% complete" })
+    ).toBeVisible()
+    await expect(page.locator('[aria-current="step"]')).toContainText("Topic 1: Overview")
+    await expectNoAccessibilityViolations(page)
+  })
+
+  test("announces in-topic navigation through the visible H1 and current step", async ({
+    page,
+  }) => {
+    await page.goto("/modules/topic-1-overview")
+
+    const firstHeading = page.getByRole("heading", { level: 1 })
+    await expect(firstHeading).toHaveCount(1)
+    await expect(firstHeading).toHaveText("Topic 1: Overview")
+    await expect(firstHeading).not.toBeFocused()
+
+    await page.getByRole("button", { name: "Next", exact: true }).click()
+    const nextHeading = page.getByRole("heading", {
+      level: 1,
+      name: "Topic 1: Overview - Introduction",
+    })
+    await expect(nextHeading).toBeFocused()
+
+    const currentStep = page.locator(
+      'nav[aria-label="Topic 1: Overview steps"] button[aria-current="step"]'
+    )
+    await expect(currentStep).toContainText("Topic 1: Overview - Introduction")
+    await expect(currentStep).toHaveAttribute("aria-current", "step")
+    await expect(
+      page.getByText(/^(title|html|accordion|media|reflection)$/)
+    ).toHaveCount(0)
+  })
+
+  test("resumes the exact saved step in a new browser page", async ({ page, context }) => {
+    await page.goto("/modules/topic-1-overview?step=3")
+    await expect
+      .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
+      .toContain("PG1717669555498")
+
+    await page.close()
+    const resumedPage = await context.newPage()
+    await resumedPage.goto("/")
+    const resume = resumedPage.getByRole("link", { name: "Resume learning" })
+    await expect(resume).toHaveAttribute(
+      "href",
+      "/modules/topic-1-overview/?step=3"
+    )
+    await resume.click()
+    await expect(resumedPage).toHaveURL(/topic-1-overview\/\?step=3$/)
+  })
+
+  test("completes one of nine topics only on reaching its end screen", async ({ page }) => {
+    await page.goto("/modules/topic-1-overview?step=4")
+    await page.goto("/")
+    await expect(page.getByText("0 of 9 topics complete")).toBeVisible()
+
+    await page.goto("/modules/topic-1-overview?step=5")
+    await expect
+      .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
+      .toContain('"completedTopicIds":["topic-1-overview"]')
+    await page.goto("/")
+    await expect(page.getByText("1 of 9 topics complete")).toBeVisible()
+    await expect(page.getByRole("complementary", { name: "Course progress" })).toContainText(
+      "11% of topics complete"
+    )
+  })
+
+  test("confirms reset and keeps private reflection text", async ({ page }) => {
+    await page.goto("/modules/topic-1-overview?step=4")
+    await page
+      .getByLabel("What do I hope to gain from this training course?")
+      .fill("Keep this private reflection.")
+    await expect
+      .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
+      .toContain("Keep this private reflection.")
+    await page.goto("/modules/topic-1-overview?step=5")
+    await expect
+      .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
+      .toContain('"completedTopicIds":["topic-1-overview"]')
+    await page.goto("/")
+    await expect(page.getByText("1 of 9 topics complete")).toBeVisible()
+
+    await page.getByRole("button", { name: "Reset course progress" }).last().click()
+    const dialog = page.getByRole("dialog", { name: "Reset course progress?" })
+    await expect(dialog).toContainText("Your private reflection text will be kept.")
+    await expectNoAccessibilityViolations(page)
+    await dialog.getByRole("button", { name: "Cancel" }).click()
+    await expect(page.getByText("1 of 9 topics complete")).toBeVisible()
+
+    await page.getByRole("button", { name: "Reset course progress" }).last().click()
+    await dialog.getByRole("button", { name: "Reset course progress" }).click()
+    await expect(page.getByText("0 of 9 topics complete")).toBeVisible()
+    const stored = await page.evaluate((key) => window.localStorage.getItem(key), progressKey)
+    expect(stored).toContain("Keep this private reflection.")
+    expect(stored).not.toContain("topic-1-overview\":[\"PG")
+  })
+
+  test("migrates legacy progress into the versioned ipof namespace", async ({ page }) => {
+    await page.evaluate(
+      ([currentKey, legacyKey, moduleSlug, stepId]) => {
+        window.localStorage.removeItem(currentKey)
+        window.localStorage.setItem(
+          legacyKey,
+          JSON.stringify({
+            completedStepIds: { [moduleSlug]: [stepId] },
+            lastModuleSlug: moduleSlug,
+            lastStepId: stepId,
+            reflectionDrafts: { private: "Migrated reflection" },
+          })
+        )
+      },
+      [progressKey, legacyProgressKey, "topic-1-overview", "PG1696326671423"]
+    )
+
+    await page.reload()
+    await expect(page.getByText("1 of 9 topics complete")).toBeVisible()
+    await expect(page.getByText("Saved progress was updated")).toBeVisible()
+    await expect
+      .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
+      .toContain('"schemaVersion":1')
+    await expect
+      .poll(() => page.evaluate((key) => window.localStorage.getItem(key), legacyProgressKey))
+      .toBeNull()
+  })
+
+  test("keeps the course usable when browser storage is unavailable", async ({ page }) => {
+    await page.addInitScript(() => {
+      const blocked = () => {
+        throw new DOMException("Storage blocked", "SecurityError")
+      }
+      Object.defineProperties(Storage.prototype, {
+        getItem: { configurable: true, value: blocked },
+        setItem: { configurable: true, value: blocked },
+        removeItem: { configurable: true, value: blocked },
+      })
+    })
+
+    await page.goto("/modules/topic-1-overview?step=4")
+    await expect(page.getByText("Progress cannot be saved in this browser")).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Topic 1: Overview" }).first()).toBeVisible()
+    await page
+      .getByLabel("What do I hope to gain from this training course?")
+      .fill("This remains available in memory.")
+    await expect(
+      page.getByRole("region", { name: "Self-reflection" }).getByRole("status")
+    ).toContainText("Not saved. Browser storage is unavailable.")
+    await expectNoAccessibilityViolations(page)
+    await page.getByRole("button", { name: "Next", exact: true }).click()
+    await expect(page).toHaveURL(/step=5/)
+  })
+
+  test("browses, filters and clears the compact glossary index", async ({ page }) => {
+    await page.goto("/glossary")
+
+    await expect(page.getByRole("heading", { name: "Symbols" })).toBeVisible()
+    await expect(page.locator("dt").filter({ hasText: /^#$/ })).toBeVisible()
+    const moderatorIndexLink = page.getByRole("link", {
+      name: "Go to M glossary terms",
+    })
+    await moderatorIndexLink.focus()
+    await moderatorIndexLink.press("Enter")
+    await expect(page.getByRole("heading", { name: "M", exact: true })).toBeFocused()
+
+    await page.getByLabel("Search glossary").fill("moderator")
+    await expect(page.getByRole("status")).toHaveText("4 results")
+    await expect(page.locator("dt").filter({ hasText: /^Moderator$/ })).toBeVisible()
+    await expect(page.getByText("Avatar", { exact: true })).toHaveCount(0)
+    await expect(
+      page.getByLabel("A has no matching terms")
+    ).toHaveAttribute("aria-disabled", "true")
+
+    const definitionMeasure = await page.locator("dd").first().evaluate((element) => ({
+      width: element.getBoundingClientRect().width,
+      maxWidth: getComputedStyle(element).maxWidth,
+    }))
+    expect(definitionMeasure.maxWidth).not.toBe("none")
+    expect(definitionMeasure.width).toBeLessThanOrEqual(700)
+
+    await page.getByLabel("Search glossary").fill("not-a-course-term")
+    await expect(page.getByRole("status")).toHaveText("0 results")
+    await expect(page.getByRole("heading", { name: "No matching terms" })).toBeVisible()
+    await expectNoAccessibilityViolations(page)
+
+    await page.getByRole("button", { name: "Clear search" }).click()
+    await expect(page.getByLabel("Search glossary")).toBeFocused()
+    await expect(page.getByRole("status")).toHaveText("29 terms")
+    await expect(page.getByRole("heading", { name: "Symbols" })).toBeVisible()
+    await expectNoHorizontalOverflow(page)
+    await expectNoAccessibilityViolations(page)
+  })
+
+  test("returns from the glossary to the exact learning step and preserves history", async ({
+    page,
+  }) => {
+    await page.goto("/modules/topic-4-mental-health-on-online-forums?step=12")
+    await page.getByRole("link", { name: "Search the glossary" }).click()
+
+    await expect(page).toHaveURL(/\/glossary\/?\?returnTo=/)
+    const returnLink = page.getByRole("link", {
+      name: "Back to Topic 4: Mental Health on Online Forums",
+    })
+    await expect(returnLink).toHaveAttribute(
+      "href",
+      /topic-4-mental-health-on-online-forums\/?\?step=12/
+    )
+    await returnLink.click()
+    await expect(page).toHaveURL(/topic-4-mental-health-on-online-forums\/?\?step=12$/)
+
+    await page.goBack()
+    await expect(page).toHaveURL(/\/glossary\/?\?returnTo=/)
+    await page.goForward()
+    await expect(page).toHaveURL(/topic-4-mental-health-on-online-forums\/?\?step=12$/)
+  })
+
+  test("finishes the final module without a navigation dead end", async ({ page }) => {
+    await page.goto("/modules/quiz-and-final-self-reflection?step=14")
+
+    await page.getByRole("button", { name: "Finish and return home" }).click()
+    await expect(page).toHaveURL(/\/$/)
+    await expect(
+      page.getByRole("heading", { name: "Mental Health Forum Moderator Training" })
+    ).toBeVisible()
+  })
+
+  test("shows resources and source module links", async ({ page }) => {
+    await page.goto("/resources")
+
+    await expect(page.getByRole("heading", { name: "Resources", exact: true })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Downloads" })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Further reading" })).toBeVisible()
+    await expect(page.getByRole("link", { name: /Topic/ }).first()).toBeVisible()
+    const localDownload = page
+      .getByRole("listitem")
+      .filter({ hasText: "Five Ways to Wellbeing" })
+    await expect(localDownload).toContainText("PDF · 367 KB")
+    await expect(localDownload.getByRole("link", { name: "Download" })).toHaveAttribute(
+      "href",
+      "/downloads/five-ways-to-wellbeing.pdf"
+    )
+    await expect(
+      localDownload.getByRole("link", { name: "Download" })
+    ).not.toHaveAttribute("target", "_blank")
+
+    const externalResource = page
+      .getByRole("listitem")
+      .filter({ hasText: "NHS mental health treatments" })
+    const externalLink = externalResource.getByRole("link", { name: "Open" })
+    await expect(externalLink).toHaveAttribute("target", "_blank")
+    await expect(externalLink).toHaveAttribute("rel", "noopener noreferrer")
+    await expect(page.getByText(/^https?:\/\//)).toHaveCount(0)
+    await expectNoAccessibilityViolations(page)
+  })
+
+  test("provides an accessible HTML equivalent beside a local PDF", async ({ page }) => {
+    await page.goto("/modules/topic-4-mental-health-on-online-forums?step=3")
+
+    await expect(
+      page.getByText("An accessible version of this image is available here:", {
+        exact: false,
+      })
+    ).toBeVisible()
+    const accessibleVersionLink = page.getByRole("link", {
+      name: "Five Ways to Wellbeing accessible version",
+    })
+    await expect(accessibleVersionLink).toHaveAttribute(
+      "href",
+      "#resource-PG1722412595115"
+    )
+    await accessibleVersionLink.click()
+    await expect(page).toHaveURL(
+      /\/modules\/topic-4-mental-health-on-online-forums\/?\?step=3#resource-PG1722412595115$/
+    )
+
+    await expect(page.getByText("PDF · 367 KB")).toBeVisible()
+    const download = page.getByRole("link", { name: "Download PDF" })
+    await expect(download).toHaveAttribute(
+      "href",
+      "/downloads/five-ways-to-wellbeing.pdf"
+    )
+    await expect(download).toHaveAttribute("download", "")
+
+    await page.getByRole("button", { name: "Read the accessible version" }).click()
+    const supportingResources = page.getByRole("region", {
+      name: "Supporting resources",
+    })
+    await expect(
+      supportingResources.getByRole("heading", {
+        name: "Five Ways to Wellbeing",
+        exact: true,
+      })
+    ).toBeVisible()
+    await expect(page.getByText(/Make time to connect with friends/)).toBeVisible()
+    await expectNoAccessibilityViolations(page)
+  })
+
+  test("keeps linked PDF support material out of the sequential course steps", async ({
+    page,
+  }) => {
+    await page.goto("/modules/topic-10-course-summary?step=5")
+
+    const joiningInstructions = page.getByRole("link", {
+      name: "joining instructions",
+      exact: true,
+    })
+    const passwordInstructions = page.getByRole("link", {
+      name: "instructions to reset your password",
+    })
+    await expect(joiningInstructions).toHaveAttribute(
+      "href",
+      "#resource-PG1696935343472"
+    )
+    await expect(passwordInstructions).toHaveAttribute(
+      "href",
+      "#resource-PG1696935550900"
+    )
+    await expect(
+      page.getByText("Joining Instructions for Community of Practice")
+    ).toBeVisible()
+    await expect(page.getByText("Reset Password for Community of Practice")).toBeVisible()
+
+    await page.goto("/modules/quiz-and-final-self-reflection")
+    await expect(page.getByLabel("Topic overview").locator("option")).toHaveCount(14)
+    await expect(
+      page.getByLabel("Topic overview").locator("option", {
+        hasText: "Joining Instructions for Community of Practice",
+      })
+    ).toHaveCount(0)
+    await expect(
+      page.getByLabel("Topic overview").locator("option", {
+        hasText: "Reset Password for Community of Practice",
+      })
+    ).toHaveCount(0)
+    await expectNoAccessibilityViolations(page)
+  })
+
+  test("provides playable media without autoplay and an accessible transcript", async ({
+    page,
+  }) => {
+    await page.goto("/modules/topic-1-overview?step=3")
+
+    await expect(page.getByLabel("Topic overview").locator("option")).toHaveCount(5)
+    await expect(
+      page
+        .getByLabel("Topic overview")
+        .locator("option")
+        .filter({ hasText: "Introductory Animation" })
+    ).toHaveCount(1)
+    const video = page.locator("video")
+    await expect(video).toBeVisible()
+    await expect(video).toHaveAccessibleName("Topic 1: Overview - Introductory Animation")
+    await expect(video).toHaveAttribute("controls", "")
+    await expect(video).not.toHaveAttribute("autoplay", /.*/)
+    await expect(video.locator("source")).toHaveAttribute("src", "/media/videos/overview.mp4")
+    await expect(video.locator("track[kind=captions]")).toHaveAttribute(
+      "src",
+      "/media/captions/overview.en.vtt"
+    )
+    await expect(page.locator("iframe")).toHaveCount(0)
+    await video.focus()
+    await expect(video).toBeFocused()
+
+    await page.getByRole("button", { name: "Transcript" }).click()
+    await expect(page.getByText("Welcome to our moderator training overview.")).toBeVisible()
+  })
+
+  test("restores the positive and negative forum impacts without empty steps", async ({
+    page,
+  }) => {
+    await page.goto("/modules/topic-4-mental-health-on-online-forums?step=9")
+
+    const overview = page.getByLabel("Topic overview")
+    await expect(overview.locator("option")).toHaveCount(16)
+    await expect(
+      overview.locator("option").filter({ hasText: "Topic 4: Animation" })
+    ).toHaveCount(1)
+    await expect(page.getByText("Feeling understood", { exact: true })).toBeVisible()
+    await expect(
+      page.getByText("Having the opportunity to help others - and feeling good about this")
+    ).toBeVisible()
+    await expectNoAccessibilityViolations(page)
+    await expectNoHorizontalOverflow(page)
+
+    await page.getByRole("button", { name: "Next", exact: true }).click()
+    await expect(page).toHaveURL(/step=10/)
+    await expect(page.getByText("Being misinformed", { exact: true })).toBeVisible()
+    await expect(
+      page.getByText("Worrying about other people in the forum", { exact: true })
+    ).toBeVisible()
+    await expectNoAccessibilityViolations(page)
+  })
+
+  test("provides local audio and a transcript when the animation master is unavailable", async ({
+    page,
+  }) => {
+    await page.goto(
+      "/modules/topic-4-mental-health-on-online-forums?step=4"
+    )
+
+    const audio = page.locator("audio")
+    await expect(audio).toBeVisible()
+    await expect(audio).toHaveAccessibleName("Topic 4: Five Ways to Wellbeing Animation")
+    await expect(audio.locator("source")).toHaveAttribute(
+      "src",
+      "/media/audio/five-ways-to-wellbeing.m4a"
+    )
+    await expect(audio.locator("track[kind=captions]")).toHaveAttribute(
+      "src",
+      "/media/captions/five-ways-to-wellbeing.en.vtt"
+    )
+
+    await page.getByRole("button", { name: "Transcript" }).click()
+    await expect(page.getByText(/Many of us know the value of talking with others/)).toBeVisible()
+  })
+
+  test("offers a direct download when local media playback fails", async ({ page }) => {
+    await page.route("**/media/videos/overview.mp4", (route) => route.abort())
+    await page.goto("/modules/topic-1-overview?step=3")
+
+    await expect(page.getByText("Media could not be loaded")).toBeVisible()
+    await expect(
+      page.getByRole("link", { name: "Download the media file instead" })
+    ).toHaveAttribute("href", "/media/videos/overview.mp4")
+    await expect(page.getByRole("button", { name: "Transcript" })).toBeVisible()
+  })
+
+  test("renders migrated accordions and slide sets as keyboard-operable sections", async ({
+    page,
+  }) => {
+    await page.goto("/modules/topic-1-overview?step=2")
+
+    const accordionTrigger = page.getByRole("button", {
+      name: "Why are we offering it?",
+    })
+    await expect(accordionTrigger).toHaveAttribute("aria-expanded", "false")
+    await accordionTrigger.focus()
+    await page.keyboard.press("Enter")
+    await expect(accordionTrigger).toHaveAttribute("aria-expanded", "true")
+    await expect(page.getByText(/Moderators play a crucial role/)).toBeVisible()
+
+    await page.goto("/modules/topic-8-encouraging-activity?step=3")
+    await expect(page.getByText("Open each section below for ideas")).toBeVisible()
+    await expect(page.getByText(/window on the right/i)).toHaveCount(0)
+    const slideTrigger = page.getByRole("button", { name: "Do a poll or quiz" })
+    await slideTrigger.click()
+    await expect(page.getByText(/brief survey, where users vote/)).toBeVisible()
+    await expectNoAccessibilityViolations(page)
+  })
+
+  test("provides the complete text alternative for the emotions diagram", async ({ page }) => {
+    await page.goto("/modules/topic-4-mental-health-on-online-forums?step=12")
+
+    await expect(page.getByRole("img", { name: "Emotions colour wheel" })).toBeVisible()
+    const definitions = page.getByRole("region", { name: "Emotion definitions" })
+    for (const term of [
+      "Fearful",
+      "Overwhelmed",
+      "Thankful",
+      "Fragile",
+      "Hopeful",
+      "Resentful",
+    ]) {
+      await expect(definitions.getByText(term, { exact: true })).toBeVisible()
+    }
+    await expect(definitions.getByText(/Feeling or showing fear or anxiety/)).toBeVisible()
+    await expectNoAccessibilityViolations(page)
+  })
+
+  test("supports a keyboard-only opinion activity and sends final questions to the quiz", async ({
+    page,
+  }) => {
+    await page.goto("/modules/topic-4-mental-health-on-online-forums?step=14")
+
+    const choices = page.getByRole("radio")
+    await expect(choices).toHaveCount(4)
+    const showNextStep = page.getByRole("button", { name: "Show next step" })
+    await expect(showNextStep).toBeDisabled()
+    await choices.first().focus()
+    await page.keyboard.press("ArrowDown")
+    await expect(choices.nth(1)).toBeChecked()
+    await expect(showNextStep).toBeEnabled()
+    await showNextStep.click()
+    const feedback = page.getByRole("status")
+    await expect(feedback).toBeFocused()
+    await expect(feedback).toContainText("where could you find more resources")
+    await expectNoAccessibilityViolations(page)
+
+    await page.goto("/modules/quiz-and-final-self-reflection?step=4")
+    const quizLink = page.getByRole("link", { name: "Go to final quiz" })
+    await expect(quizLink).toHaveAttribute("href", /\/quiz\/?/)
+    await quizLink.click()
+    await expect(page).toHaveURL(/\/quiz\/?$/)
+    await expect(page.getByRole("heading", { name: "Final quiz" })).toBeVisible()
+  })
+
+  test("persists, exports and safely clears multiple private reflections", async ({ page }) => {
+    const externalRequests: string[] = []
+    page.on("request", (request) => {
+      if (new URL(request.url()).origin !== "http://127.0.0.1:3100") {
+        externalRequests.push(request.url())
+      }
+    })
+    await page.goto("/modules/topic-2-the-moderator-role?step=5")
+
+    const firstPrompt = "How does this fit with your role as a moderator and understanding of the role?"
+    const secondPrompt = "What experiences do you bring to the role?"
+    const firstReflection = page.getByLabel(firstPrompt)
+    const secondReflection = page.getByLabel(secondPrompt)
+    await firstReflection.fill("<script>Private reflection</script>")
+    await secondReflection.fill("Build a safer and more supportive moderation practice.")
+    await expect(page.getByRole("status")).toContainText("Saved in this browser.")
+    await page.reload()
+    await expect(firstReflection).toHaveValue("<script>Private reflection</script>")
+    await expect(secondReflection).toHaveValue(
+      "Build a safer and more supportive moderation practice."
+    )
+
+    const stored = await page.evaluate((key) => window.localStorage.getItem(key), progressKey)
+    expect(stored).toContain("<script>Private reflection</script>")
+    expect(stored).toContain("Build a safer and more supportive moderation practice.")
+    expect(externalRequests).toEqual([])
+
+    const downloadPromise = page.waitForEvent("download")
+    await page.getByRole("button", { name: "Download answers" }).click()
+    const download = await downloadPromise
+    expect(download.suggestedFilename()).toBe(
+      "topic-2-the-moderator-role-reflection.txt"
+    )
+    const downloadPath = await download.path()
+    expect(downloadPath).not.toBeNull()
+    const downloadedText = await readFile(downloadPath as string, "utf8")
+    expect(downloadedText).toContain("Mental Health Forum Moderator Training Toolkit")
+    expect(downloadedText).toContain("Topic: Topic 2: The Moderator Role")
+    expect(downloadedText).toContain(`Prompt 1\n${firstPrompt}`)
+    expect(downloadedText).toContain("<script>Private reflection</script>")
+    expect(downloadedText).not.toContain("<html")
+
+    await page.getByRole("button", { name: "Clear this answer" }).first().click()
+    const clearOneDialog = page.getByRole("dialog", {
+      name: "Clear this reflection answer?",
+    })
+    await expect(clearOneDialog.getByRole("button", { name: "Cancel" })).toBeFocused()
+    await expectNoAccessibilityViolations(page)
+    await clearOneDialog.getByRole("button", { name: "Cancel" }).click()
+    await expect(firstReflection).toHaveValue("<script>Private reflection</script>")
+
+    await page.getByRole("button", { name: "Clear this answer" }).first().click()
+    await clearOneDialog.getByRole("button", { name: "Clear answer" }).click()
+    await expect(firstReflection).toHaveValue("")
+    await expect(secondReflection).toHaveValue(
+      "Build a safer and more supportive moderation practice."
+    )
+
+    await page.getByRole("button", { name: "Mark reflection complete" }).click()
+    await page.getByRole("button", { name: "Clear all reflections" }).click()
+    const clearAllDialog = page.getByRole("dialog", {
+      name: "Clear all reflection answers?",
+    })
+    await expect(clearAllDialog).toContainText(
+      "Your course progress and quiz result will not change."
+    )
+    await clearAllDialog.getByRole("button", { name: "Clear all reflections" }).click()
+    await expect(secondReflection).toHaveValue("")
+    await expect
+      .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
+      .toContain('"PG1711021569158"')
+    await expect
+      .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
+      .not.toContain("Build a safer and more supportive moderation practice.")
+  })
+
+  test("completes the ten-question local final quiz with accessible feedback", async ({ page }) => {
+    await page.goto("/quiz")
+    await expectNoAccessibilityViolations(page)
+
+    const correctAnswers = [
+      ["The identification of a hazard, the likelihood of the hazard occurring and the impact."],
+      ["A process which a moderator can follow to help categorise a concern"],
+      ["To ensure that if there was a risk on a forum"],
+      ["An instance where there is difficulty related to unacceptable forum behaviour."],
+      ["To avoid having to be honest about how they feel."],
+      ["Engaging with social media."],
+      ["Feeling what (we imagine) another person feels."],
+      [
+        "Before sending a response, read the text aloud",
+        "Review previous posts by other moderators",
+        "Discuss the post with another moderator",
+      ],
+      [
+        "By recognising the user’s difficulties",
+        "By sharing approved signposting resources",
+        "By replying with a recent article",
+        "By asking other users to share",
+      ],
+    ]
+
+    for (const [questionIndex, answers] of correctAnswers.entries()) {
+      const question = page.locator("fieldset").nth(questionIndex)
+      for (const answer of answers) {
+        await question.getByText(answer, { exact: false }).click()
+      }
+      await question.getByRole("button", { name: "Check answer" }).click()
+      await expect(question.getByRole("status")).toBeFocused()
+      await expect(question.getByRole("heading", { name: "Correct" })).toBeVisible()
+    }
+
+    const matching = page.locator("fieldset").nth(9)
+    const selects = matching.getByRole("combobox")
+    await selects.nth(0).selectOption("PG1723109857354")
+    await selects.nth(1).selectOption("PG1723109913406")
+    await selects.nth(2).selectOption("PG1723110041485")
+    await matching.getByRole("button", { name: "Check matches" }).click()
+
+    const result = page.getByRole("alert").filter({ hasText: "Quiz complete" })
+    await expect(result).toBeFocused()
+    await expect(result).toContainText("You scored 10 out of 10")
+    await expectNoAccessibilityViolations(page)
+    const stored = await page.evaluate((key) => window.localStorage.getItem(key), progressKey)
+    expect(stored).toContain("quizAttempt")
+    expect(stored).not.toContain("PG172312")
+    expect(stored).not.toContain("matchSelections")
+  })
+
+  test("limits the matching question to three attempts and reveals the answers", async ({ page }) => {
+    await page.goto("/quiz")
+
+    const matching = page.locator("fieldset").nth(9)
+    const selects = matching.getByRole("combobox")
+    const wrongOrder = [
+      "PG1723109913406",
+      "PG1723110041485",
+      "PG1723109857354",
+    ]
+
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      for (const [index, optionId] of wrongOrder.entries()) {
+        await selects.nth(index).selectOption(optionId)
+      }
+      await matching.getByRole("button", { name: "Check matches" }).click()
+      await expect(matching.getByText(`Attempt ${attempt} of 3`)).toBeVisible()
+    }
+
+    await expect(matching.getByText("Correct response:", { exact: false })).toHaveCount(3)
+    await expect(matching.getByRole("button", { name: "Retry question 10" })).toBeVisible()
+  })
+
+  test("opens mobile navigation", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "mobile navigation is covered in the mobile project")
+
+    await page.goto("/")
+    const trigger = page.getByRole("button", { name: "Open navigation" })
+    await trigger.click()
+    const dialog = page.getByRole("dialog")
+    await expect(dialog).toBeVisible()
+    await expect(page.getByRole("link", { name: "Resources" })).toBeVisible()
+    await expectNoAccessibilityViolations(page)
+    await expect.poll(() => dialog.evaluate((element) => element.contains(document.activeElement))).toBe(
+      true
+    )
+
+    await page.keyboard.press("Escape")
+    await expect(dialog).toBeHidden()
+    await expect(trigger).toBeFocused()
+
+    await page.goto("/modules/topic-1-overview")
+    const overview = page.getByLabel("Topic overview")
+    await expect(overview).toBeVisible()
+    await overview.selectOption("2")
+    await expect(page).toHaveURL(/topic-1-overview\/?\?step=2$/)
+  })
+
+  test("reflows at 320px, 400% zoom equivalence and 200% text size", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "the viewport matrix runs once in desktop Chromium")
+
+    const routes = [
+      "/",
+      "/modules/topic-1-overview?step=3",
+      "/modules/topic-2-the-moderator-role?step=5",
+      "/resources",
+      "/quiz",
+      "/glossary",
+      "/accessibility",
+    ]
+
+    await page.setViewportSize({ width: 320, height: 900 })
+    for (const route of routes) {
+      await page.goto(route)
+      await expectNoHorizontalOverflow(page)
+    }
+
+    await page.setViewportSize({ width: 1280, height: 900 })
+    for (const route of routes) {
+      await page.goto(route)
+      await page.addStyleTag({
+        content: "html { font-size: 200% !important; }",
+      })
+      await expectNoHorizontalOverflow(page)
+      if (route === "/glossary") {
+        const glossaryRow = page.locator(".glossary-term-row").first()
+        await expect(glossaryRow).toBeVisible()
+        expect(
+          await glossaryRow.evaluate((element) => {
+            const definition = element.querySelector("dd")
+            return definition
+              ? definition.getBoundingClientRect().width /
+                  element.getBoundingClientRect().width
+              : 0
+          })
+        ).toBeGreaterThan(0.8)
+      }
+    }
+  })
+
+  test("keeps core controls large enough for touch", async ({ page }) => {
+    await page.goto("/modules/topic-1-overview?step=3")
+
+    const undersizedControls = await page
+      .locator("button:visible, select:visible, a.inline-flex:visible")
+      .evaluateAll((elements) =>
+        elements
+          .map((element) => {
+            const rect = element.getBoundingClientRect()
+            return {
+              label:
+                element.getAttribute("aria-label") ??
+                element.textContent?.trim() ??
+                element.tagName,
+              width: rect.width,
+              height: rect.height,
+            }
+          })
+          .filter(({ width, height }) => width < 24 || height < 24)
+      )
+
+    expect(undersizedControls).toEqual([])
+  })
+
+  test("respects reduced-motion preferences", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.goto("/quiz")
+
+    await expect
+      .poll(() =>
+        page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior)
+      )
+      .toBe("auto")
+
+    await page.evaluate(() => {
+      const calls: ScrollToOptions[] = []
+      Object.defineProperty(window, "__scrollCalls", {
+        configurable: true,
+        value: calls,
+      })
+      window.scrollTo = ((options: ScrollToOptions) => {
+        calls.push(options)
+      }) as typeof window.scrollTo
+    })
+    await page.getByRole("button", { name: "Restart whole quiz" }).click()
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            (
+              window as typeof window & {
+                __scrollCalls?: ScrollToOptions[]
+              }
+            ).__scrollCalls?.at(-1)?.behavior
+        )
+      )
+      .toBe("auto")
+  })
+})
