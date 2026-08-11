@@ -9,6 +9,7 @@ import {
   HelpCircleIcon,
   HomeIcon,
   InfoIcon,
+  LockKeyholeIcon,
   MenuIcon,
 } from "lucide-react"
 
@@ -44,12 +45,14 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex min-h-full flex-col gap-6 bg-sidebar-blue px-4 py-5 text-white">
       <div className="flex items-start gap-3">
-        <div className="grid size-11 place-items-center rounded-xl bg-white/12 ring-1 ring-white/20">
+        <div className="grid size-11 shrink-0 place-items-center rounded-lg bg-white/12 ring-1 ring-white/20">
           <BookOpenIcon aria-hidden="true" />
         </div>
         <div>
           <p className="text-lg font-semibold leading-6">Moderator training</p>
-          <p className="mt-1 text-sm text-white/90">Mental health forums</p>
+          <p className="mt-1 text-xs font-medium tracking-wide text-white/80 uppercase">
+            Mental health forums
+          </p>
         </div>
       </div>
 
@@ -113,7 +116,11 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         </div>
       </div>
 
-      <div className="mt-auto">
+      <div className="mt-auto border-t border-white/18 pt-4">
+        <div className="mb-4 flex gap-2.5 px-2 text-xs leading-5 text-white/80">
+          <LockKeyholeIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          <p>Progress and reflections stay on this device.</p>
+        </div>
         <ResetProgressDialog sidebar />
       </div>
     </div>
@@ -139,9 +146,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <SidebarContent />
       </aside>
 
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-background/95 px-4 backdrop-blur lg:hidden">
-        <Link href="/" className="font-semibold text-foreground">
-          Moderator training
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-card/95 px-4 backdrop-blur lg:hidden">
+        <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
+          <span className="grid size-8 place-items-center rounded-md bg-primary text-primary-foreground">
+            <BookOpenIcon aria-hidden="true" className="size-4" />
+          </span>
+          <span>Moderator training</span>
         </Link>
         <Sheet open={navigationOpen} onOpenChange={setNavigationOpen}>
           <SheetTrigger render={<Button variant="outline" size="icon" />}>

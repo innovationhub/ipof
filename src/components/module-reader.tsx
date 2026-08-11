@@ -22,6 +22,22 @@ import { completedStepSet, modulePercent } from "@/lib/progress"
 import { glossaryHref } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 
+function stepNavigationTitle(stepTitle: string, moduleTitle: string) {
+  if (stepTitle === moduleTitle) return "Overview"
+
+  const withoutModule = stepTitle.startsWith(moduleTitle)
+    ? stepTitle.slice(moduleTitle.length).replace(/^\s*[-–—:]\s*/, "")
+    : stepTitle
+  const withoutSummaryPrefix = withoutModule.replace(
+    /^Summary\s*[-–—:]\s*Topic \d+\s*:\s*.+$/i,
+    "Summary"
+  )
+  const withoutTopicPrefix = withoutSummaryPrefix.replace(/^Topic \d+\s*:\s*/i, "")
+  const conciseTitle = withoutTopicPrefix.replace(/^End of Topic \d+$/i, "End of topic")
+
+  return conciseTitle || stepTitle
+}
+
 export function ModuleReader({ module }: { module: CourseModule }) {
   const router = useRouter()
   const params = useSearchParams()
@@ -34,6 +50,7 @@ export function ModuleReader({ module }: { module: CourseModule }) {
   const completed = completedStepSet(progress, module.slug)
   const previousModule = getPreviousModule(module.slug)
   const nextModule = getNextModule(module.slug)
+  const topicLabel = module.menuTitle.match(/^Topic \d+/)?.[0] ?? module.menuTitle
   const stepHeadingRef = React.useRef<HTMLHeadingElement>(null)
   const previousStepIdRef = React.useRef(step.id)
 
@@ -113,7 +130,10 @@ export function ModuleReader({ module }: { module: CourseModule }) {
                         {done ? <CheckIcon aria-hidden="true" /> : index + 1}
                       </span>
                       <span>
-                        <span className="block font-medium">{moduleStep.title}</span>
+                        <span className="sr-only">{moduleStep.title}. </span>
+                        <span aria-hidden="true" className="block font-medium">
+                          {stepNavigationTitle(moduleStep.title, module.title)}
+                        </span>
                         <span className="sr-only">
                           {done ? "Completed" : active ? "Current step" : "Not completed"}
                         </span>
@@ -169,7 +189,10 @@ export function ModuleReader({ module }: { module: CourseModule }) {
 
           <div className="module-layout-grid gap-8">
             <article className="min-w-0">
-              <p className="text-sm font-semibold text-primary">Step {stepIndex + 1}</p>
+              <p className="text-sm font-semibold text-primary">
+                {topicLabel} <span aria-hidden="true">·</span>{" "}
+                <span className="whitespace-nowrap">Step {stepIndex + 1} of {module.steps.length}</span>
+              </p>
               <h1
                 ref={stepHeadingRef}
                 tabIndex={-1}
@@ -181,10 +204,18 @@ export function ModuleReader({ module }: { module: CourseModule }) {
               <StepRenderer moduleSlug={module.slug} step={step} />
             </article>
 
-            <aside aria-label="Learning tools" className="border-y py-5">
-              <h2 className="text-base font-semibold">Learning tools</h2>
+            <aside
+              aria-label="Learning tools"
+              className="self-start rounded-xl border border-primary/15 bg-card p-5"
+            >
+              <div className="flex items-center gap-2">
+                <span className="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary">
+                  <BookOpenIcon aria-hidden="true" className="size-4" />
+                </span>
+                <h2 className="text-base font-semibold">Learning tools</h2>
+              </div>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Your place and completed steps are saved in this browser.
+                Your place and completed steps are saved on this device.
               </p>
               <div className="mt-4 flex flex-col gap-2">
                 <Link

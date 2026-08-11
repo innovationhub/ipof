@@ -31,9 +31,12 @@ export function ModuleCard({
   const actionHref = `/modules/${module.slug}${resumeStep ? `?step=${resumeStep.order}` : ""}`
 
   return (
-    <article className="grid gap-4 border-b border-border px-4 py-5 last:border-b-0 sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:items-center sm:px-5">
+    <article
+      className="grid gap-4 border-b border-s-4 border-border px-4 py-5 last:border-b-0 sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:items-center sm:px-5"
+      style={{ borderInlineStartColor: module.colour }}
+    >
       <div
-        className="flex h-20 items-center justify-center overflow-hidden rounded-lg"
+        className="flex h-18 items-center justify-center overflow-hidden rounded-lg"
         style={{ backgroundColor: `${module.colour}18` }}
         aria-hidden="true"
       >
@@ -41,10 +44,10 @@ export function ModuleCard({
           <Image
             src={withToolkitBasePath(module.illustrationUrl)}
             alt=""
-            width={144}
-            height={88}
+            width={120}
+            height={80}
             className="h-full w-full object-contain p-2"
-            sizes="112px"
+            sizes="96px"
             unoptimized
           />
         ) : null}
@@ -83,7 +86,7 @@ export function ModuleCard({
       </div>
       <Link
         href={actionHref}
-        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium text-primary hover:bg-primary/8 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:justify-start"
+        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/20 bg-primary/5 px-3 text-sm font-medium text-primary hover:border-primary/40 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:border-transparent sm:bg-transparent sm:justify-start"
         aria-label={`${action} ${module.title}`}
       >
         {action}

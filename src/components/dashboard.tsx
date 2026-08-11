@@ -3,9 +3,12 @@
 import {
   ArrowRightIcon,
   BookOpenIcon,
+  Clock3Icon,
   FileCheck2Icon,
   FileQuestionIcon,
   FileTextIcon,
+  HardDriveIcon,
+  ListChecksIcon,
   QuoteIcon,
 } from "lucide-react"
 import Link from "next/link"
@@ -161,8 +164,11 @@ export function Dashboard() {
   return (
     <div className="min-h-dvh bg-background">
       <header className="border-b bg-card">
-        <div className="mx-auto max-w-7xl px-5 py-8 lg:px-10">
-          <h1 className="max-w-4xl text-4xl font-bold leading-tight text-foreground">
+        <div className="mx-auto max-w-7xl px-5 py-8 lg:px-10 lg:py-10">
+          <p className="mb-3 text-sm font-semibold tracking-wide text-primary uppercase">
+            Self-paced learning toolkit
+          </p>
+          <h1 className="max-w-4xl text-3xl font-bold leading-tight text-foreground sm:text-4xl">
             Mental Health Forum Moderator Training
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-7 text-muted-foreground">
@@ -181,6 +187,20 @@ export function Dashboard() {
               View all topics
             </a>
           </div>
+          <ul className="mt-7 flex flex-col gap-2 border-t pt-5 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:gap-x-7 sm:gap-y-3">
+            <li className="flex items-center gap-2">
+              <ListChecksIcon aria-hidden="true" className="size-4 text-primary" />
+              Nine learning topics
+            </li>
+            <li className="flex items-center gap-2">
+              <Clock3Icon aria-hidden="true" className="size-4 text-primary" />
+              About 15 minutes each
+            </li>
+            <li className="flex items-center gap-2">
+              <HardDriveIcon aria-hidden="true" className="size-4 text-primary" />
+              Saves on this device
+            </li>
+          </ul>
         </div>
       </header>
 
@@ -220,37 +240,52 @@ export function Dashboard() {
           </div>
 
           <aside aria-label="Course progress" className="lg:sticky lg:top-6 lg:self-start">
-            <div className="rounded-xl border bg-card p-5">
-              <h2 className="text-lg font-semibold">Your progress</h2>
-              <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                {summary.complete} of {summary.total} topics complete
-              </p>
-              <Progress value={summary.average} className="mt-4" aria-label="Overall progress">
-                <ProgressTrack className="h-2">
-                  <ProgressIndicator />
-                </ProgressTrack>
-              </Progress>
-              <p className="mt-3 text-sm text-muted-foreground">
-                {summary.percentage}% of topics complete
-              </p>
-              <div className="mt-5 border-t pt-5">
-                <p className="font-medium">Saved on this device</p>
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                  Progress and reflections stay in this browser. They do not follow you to
-                  another device.
+            <div className="overflow-hidden rounded-xl border bg-card">
+              <div className="border-b border-primary/15 bg-primary/5 p-5">
+                <p className="text-sm font-semibold text-primary">Overall progress</p>
+                <div className="mt-1 flex items-end justify-between gap-4">
+                  <h2 className="text-3xl font-bold tabular-nums">
+                    {Math.round(summary.average)}%
+                  </h2>
+                  <p className="pb-1 text-sm text-muted-foreground">
+                    {summary.complete} of {summary.total} topics complete
+                    <span className="sr-only">
+                      {summary.percentage}% of topics complete.
+                    </span>
+                  </p>
+                </div>
+              </div>
+              <div className="p-5">
+                <Progress value={summary.average} className="mt-4" aria-label="Overall progress">
+                  <ProgressTrack className="h-2">
+                    <ProgressIndicator />
+                  </ProgressTrack>
+                </Progress>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                  Based on the steps you have completed across all topics.
                 </p>
-                {savedModule ? (
-                  <Link
-                    href={primaryHref}
-                    className={cn(
-                      buttonVariants({ variant: "outline" }),
-                      "mt-4 w-full"
-                    )}
-                  >
-                    Resume learning
-                    <ArrowRightIcon data-icon="inline-end" />
-                  </Link>
-                ) : null}
+                <div className="mt-5 border-t pt-5">
+                  <p className="flex items-center gap-2 font-medium">
+                    <HardDriveIcon aria-hidden="true" className="size-4 text-primary" />
+                    Saved on this device
+                  </p>
+                  <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                    Progress and reflections stay in this browser. They do not follow you to
+                    another device.
+                  </p>
+                  {savedModule ? (
+                    <Link
+                      href={primaryHref}
+                      className={cn(
+                        buttonVariants({ variant: "outline" }),
+                        "mt-4 w-full"
+                      )}
+                    >
+                      Resume learning
+                      <ArrowRightIcon data-icon="inline-end" />
+                    </Link>
+                  ) : null}
+                </div>
               </div>
             </div>
           </aside>
