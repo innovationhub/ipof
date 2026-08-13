@@ -17,6 +17,16 @@ describe("final quiz", () => {
     expect(finalQuizMatches).toHaveLength(3)
   })
 
+  it("keeps feedback for every multiple-choice option", () => {
+    const emptyFeedback = finalQuizQuestions.flatMap((question) =>
+      question.options
+        .filter((option) => option.feedback.trim().length === 0)
+        .map((option) => `${question.id}:${option.id}`)
+    )
+
+    expect(emptyFeedback).toEqual([])
+  })
+
   it("checks single and multiple answers as complete sets", () => {
     const single = finalQuizQuestions[0]
     const multiple = finalQuizQuestions[7]
