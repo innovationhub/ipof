@@ -1100,6 +1100,196 @@ test.describe("moderator toolkit", () => {
     await expect(page).toHaveURL(/topic-1-overview\/?\?step=2$/)
   })
 
+  test("integrates trailing course images with nearby text across modules", async ({
+    page,
+  }) => {
+    const integratedImagePages = [
+      {
+        route: "/modules/topic-3-moderator-support?step=2",
+        text: "The moderator role can be rewarding",
+        imageSrc: "/course-assets/topic3-intro.png",
+      },
+      {
+        route: "/modules/topic-4-mental-health-on-online-forums?step=5",
+        text: "Sometimes the five ways to wellbeing are not enough",
+        imageSrc: "/course-assets/topic4-extra-help.png",
+      },
+      {
+        route: "/modules/topic-6-managing-risk?step=2",
+        text: "As a moderator, it is important to review forum activity",
+        imageSrc: "/course-assets/2yellowhands.svg",
+      },
+      {
+        route: "/modules/topic-7-managing-challenging-situations?step=2",
+        text: "Understanding what challenges may occur on forums",
+        imageSrc: "/course-assets/process.png",
+      },
+      {
+        route: "/modules/topic-9-ongoing-learning?step=2",
+        text: "The online world moves quickly",
+        imageSrc: "/course-assets/ongoing-learning-overview-page.png",
+      },
+    ]
+
+    await page.setViewportSize({ width: 1280, height: 900 })
+    for (const { route, text, imageSrc } of integratedImagePages) {
+      await page.goto(route)
+
+      const integratedContent = page
+        .locator(".course-prose-with-aside-image")
+        .filter({ has: page.locator(`img[src="${imageSrc}"]`) })
+        .first()
+      const copy = integratedContent.locator(".course-prose-copy")
+      const image = integratedContent.locator(`img[src="${imageSrc}"]`)
+
+      await expect(integratedContent).toBeVisible()
+      await expect(copy).toContainText(text)
+      await expect(image).toBeVisible()
+      await expect
+        .poll(() =>
+          integratedContent.evaluate(
+            (element) => getComputedStyle(element).gridTemplateColumns.split(" ").length
+          )
+        )
+        .toBeGreaterThan(1)
+
+      const desktopLayout = await integratedContent.evaluate((element) => {
+        const copyElement = element.querySelector(".course-prose-copy")
+        const imageElement = element.querySelector("img")
+        if (!copyElement || !imageElement) return null
+        const copyBox = copyElement.getBoundingClientRect()
+        const imageBox = imageElement.getBoundingClientRect()
+        return {
+          copyCenter: copyBox.top + copyBox.height / 2,
+          imageCenter: imageBox.top + imageBox.height / 2,
+          imageLeft: imageBox.left,
+          copyRight: copyBox.right,
+        }
+      })
+      expect(desktopLayout).not.toBeNull()
+      if (!desktopLayout) throw new Error(`Integrated desktop layout was not measured for ${route}`)
+      expect(Math.abs(desktopLayout.imageCenter - desktopLayout.copyCenter)).toBeLessThan(80)
+      expect(desktopLayout.imageLeft).toBeGreaterThan(desktopLayout.copyRight)
+    }
+
+    await page.setViewportSize({ width: 390, height: 900 })
+    await page.goto("/modules/topic-3-moderator-support?step=2")
+    const mobileContent = page.locator(".course-prose-with-aside-image").first()
+    await expect(mobileContent.locator('img[src="/course-assets/topic3-intro.png"]')).toBeVisible()
+
+    const mobileLayout = await mobileContent.evaluate((element) => {
+      const copyElement = element.querySelector(".course-prose-copy")
+      const imageElement = element.querySelector("img")
+      if (!copyElement || !imageElement) return null
+      return {
+        copyTop: copyElement.getBoundingClientRect().top,
+        imageTop: imageElement.getBoundingClientRect().top,
+      }
+    })
+    expect(mobileLayout).not.toBeNull()
+    if (!mobileLayout) throw new Error("Integrated mobile layout was not measured")
+    expect(mobileLayout.imageTop).toBeLessThan(mobileLayout.copyTop)
+  })
+
+  test("centres and enlarges module title images", async ({ page }) => {
+    const titleImagePages = [
+      {
+        route: "/modules/welcome",
+        imageSrc: "/course-assets/main-image.svg",
+        sourceWidth: 390,
+      },
+      {
+        route: "/modules/topic-1-overview",
+        imageSrc: "/course-assets/topic1-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-2-the-moderator-role",
+        imageSrc: "/course-assets/topic2-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-3-moderator-support",
+        imageSrc: "/course-assets/topic3-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-4-mental-health-on-online-forums",
+        imageSrc: "/course-assets/topic4-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-5-expressing-empathy-through-language",
+        imageSrc: "/course-assets/topic5-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-6-managing-risk",
+        imageSrc: "/course-assets/topic6-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-7-managing-challenging-situations",
+        imageSrc: "/course-assets/topic7-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-8-encouraging-activity",
+        imageSrc: "/course-assets/topic8-edit.png",
+        sourceWidth: 575,
+      },
+      {
+        route: "/modules/topic-9-ongoing-learning",
+        imageSrc: "/course-assets/topic9-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-10-course-summary",
+        imageSrc: "/course-assets/course-summary.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/quiz-and-final-self-reflection",
+        imageSrc: "/course-assets/quiz-edit.png",
+        sourceWidth: 1000,
+      },
+    ]
+
+    await page.setViewportSize({ width: 1280, height: 900 })
+    for (const { route, imageSrc, sourceWidth } of titleImagePages) {
+      await page.goto(route)
+
+      const imageBlock = page.locator(".course-title-image").first()
+      const image = imageBlock.locator(`img[src="${imageSrc}"]`)
+      await expect(imageBlock).toBeVisible()
+      await expect(image).toBeVisible()
+
+      const layout = await imageBlock.evaluate((element) => {
+        const imageElement = element.querySelector("img")
+        const moduleGrid = element.closest(".module-layout-grid")
+        const separator = moduleGrid?.querySelector('[data-orientation="horizontal"]')
+        if (!imageElement) return null
+        if (!moduleGrid) return null
+        if (!separator) return null
+        const gridBox = moduleGrid.getBoundingClientRect()
+        const imageBox = imageElement.getBoundingClientRect()
+        const separatorBox = separator.getBoundingClientRect()
+        return {
+          gridCenter: gridBox.left + gridBox.width / 2,
+          imageCenter: imageBox.left + imageBox.width / 2,
+          imageTop: imageBox.top,
+          separatorBottom: separatorBox.bottom,
+          imageWidth: imageBox.width,
+        }
+      })
+      expect(layout).not.toBeNull()
+      if (!layout) throw new Error(`Title image layout was not measured for ${route}`)
+      expect(Math.abs(layout.imageCenter - layout.gridCenter)).toBeLessThan(2)
+      expect(layout.imageTop - layout.separatorBottom).toBeLessThan(80)
+      if (sourceWidth <= 600) expect(layout.imageWidth).toBeGreaterThan(sourceWidth)
+    }
+  })
+
   test("reflows at 320px, 400% zoom equivalence and 200% text size", async ({
     page,
     isMobile,
@@ -1110,6 +1300,7 @@ test.describe("moderator toolkit", () => {
       "/",
       "/modules/topic-1-overview?step=3",
       "/modules/topic-2-the-moderator-role?step=5",
+      "/modules/topic-3-moderator-support?step=2",
       "/modules/topic-4-mental-health-on-online-forums?step=12",
       "/modules/topic-4-mental-health-on-online-forums?step=14",
       "/modules/topic-10-course-summary?step=5",
