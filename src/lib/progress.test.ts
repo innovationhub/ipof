@@ -18,6 +18,7 @@ import {
   serializeProgress,
   setLastStep,
   setReflectionDraft,
+  uncompleteStep,
   writeStoredProgress,
   type ProgressStorage,
 } from "@/lib/progress"
@@ -50,6 +51,29 @@ describe("progress model", () => {
     expect(modulePercent(courseModule, twice)).toBeGreaterThan(0)
     expect(modulePercent(courseModule, twice)).toBeLessThan(100)
     expect(moduleStatus(courseModule, twice)).toBe("in-progress")
+  })
+
+  it("marks completed steps incomplete again", () => {
+    const completed = completeStep(createEmptyProgress(), courseModule, firstStep.id)
+    const incomplete = uncompleteStep(completed, courseModule, firstStep.id)
+
+    expect(incomplete.completedStepIds[courseModule.slug]).toBeUndefined()
+    expect(modulePercent(courseModule, incomplete)).toBe(0)
+    expect(moduleStatus(courseModule, incomplete)).toBe("in-progress")
+    expect(incomplete.lastLocation).toEqual({
+      moduleSlug: courseModule.slug,
+      stepId: firstStep.id,
+    })
+  })
+
+  it("removes topic completion when its endpoint is marked incomplete", () => {
+    const completed = completeStep(createEmptyProgress(), courseModule, endpoint.id)
+    const incomplete = uncompleteStep(completed, courseModule, endpoint.id)
+
+    expect(incomplete.completedStepIds[courseModule.slug]).toBeUndefined()
+    expect(incomplete.completedTopicIds).toEqual([])
+    expect(modulePercent(courseModule, incomplete)).toBe(0)
+    expect(moduleStatus(courseModule, incomplete)).toBe("in-progress")
   })
 
   it("completes a topic when its end screen is reached", () => {

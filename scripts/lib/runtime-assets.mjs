@@ -48,7 +48,8 @@ export function loadRuntimeAssetPolicy(root) {
     !Array.isArray(policy.removedAssets) ||
     !Array.isArray(policy.downloads) ||
     !Array.isArray(policy.externalLinks) ||
-    !Array.isArray(policy.stepHtmlOverrides)
+    !Array.isArray(policy.stepHtmlOverrides) ||
+    !Array.isArray(policy.itemHtmlOverrides ?? [])
   ) {
     throw new Error("Unsupported runtime asset policy schema")
   }
@@ -74,12 +75,16 @@ export function buildRuntimeAssetResolver(policy) {
   const stepHtmlOverrides = new Map(
     policy.stepHtmlOverrides.map((override) => [override.stepId, override])
   )
+  const itemHtmlOverrides = new Map(
+    (policy.itemHtmlOverrides ?? []).map((override) => [override.itemId, override])
+  )
 
   if (
     removed.size !== policy.removedAssets.length ||
     downloadsBySource.size !== policy.downloads.length ||
     linksByMatch.size !== policy.externalLinks.length ||
-    stepHtmlOverrides.size !== policy.stepHtmlOverrides.length
+    stepHtmlOverrides.size !== policy.stepHtmlOverrides.length ||
+    itemHtmlOverrides.size !== (policy.itemHtmlOverrides ?? []).length
   ) {
     throw new Error("Duplicate runtime asset policy entry")
   }
@@ -213,6 +218,7 @@ export function buildRuntimeAssetResolver(policy) {
     resolveResourceUrl,
     resolveRetiredAsset,
     rewriteHtml,
+    itemHtmlOverrides,
     stepHtmlOverrides,
   }
 }

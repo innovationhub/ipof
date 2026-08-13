@@ -24,6 +24,21 @@ type PendingClear =
   | { type: "all" }
   | null
 
+const REFLECTION_MAX_CHARACTERS = 2000
+const REFLECTION_MAX_LINES = 25
+
+function reflectionLineCount(value: string) {
+  return value ? value.split(/\r\n?|\n/).length : 0
+}
+
+function limitReflectionText(value: string) {
+  return value
+    .split(/\r\n?|\n/)
+    .slice(0, REFLECTION_MAX_LINES)
+    .join("\n")
+    .slice(0, REFLECTION_MAX_CHARACTERS)
+}
+
 function downloadText(filename: string, text: string) {
   const blob = new Blob([text], { type: "text/plain;charset=utf-8" })
   const url = URL.createObjectURL(blob)
@@ -48,7 +63,6 @@ export function ReflectionBox({
     saveReflection,
     clearReflection,
     clearAllReflections,
-    markStepComplete,
   } = useCourseProgress()
   const [pendingClear, setPendingClear] = React.useState<PendingClear>(null)
   const [saveMessage, setSaveMessage] = React.useState("Answers save automatically.")
@@ -70,7 +84,7 @@ export function ReflectionBox({
   const moduleTitle = courseModule.title
 
   function handleChange(key: string, value: string) {
-    saveReflection(key, value)
+    saveReflection(key, limitReflectionText(value))
     setSaveMessage("Saving…")
     if (saveTimer.current) clearTimeout(saveTimer.current)
     saveTimer.current = setTimeout(() => {
@@ -149,10 +163,14 @@ export function ReflectionBox({
       <div className="mt-6 space-y-8">
         {prompts.map((prompt, index) => {
           const key = reflectionKey(moduleSlug, step.id, prompt.id)
-          const value = progress.reflectionDrafts[key] ?? ""
+          const value = limitReflectionText(progress.reflectionDrafts[key] ?? "")
           const fieldId = `reflection-${step.id}-${prompt.id}`
           const promptHelpId = prompt.html ? `${fieldId}-help` : undefined
-          const describedBy = [promptHelpId, privacyId, statusId].filter(Boolean).join(" ")
+          const limitId = `${fieldId}-limit`
+          const describedBy = [promptHelpId, privacyId, limitId, statusId]
+            .filter(Boolean)
+            .join(" ")
+          const lineCount = reflectionLineCount(value)
 
           return (
             <div key={prompt.id}>
@@ -171,12 +189,18 @@ export function ReflectionBox({
                 autoComplete="off"
                 className="mt-3 min-h-40 resize-y bg-background"
                 value={value}
+                maxLength={REFLECTION_MAX_CHARACTERS}
+                rows={8}
                 placeholder="Write your reflection here…"
                 spellCheck
                 aria-describedby={describedBy}
                 onChange={(event) => handleChange(key, event.target.value)}
               />
-              <div className="mt-2 flex justify-end">
+              <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <p id={limitId} className="text-sm text-muted-foreground">
+                  {value.length} of {REFLECTION_MAX_CHARACTERS} characters, {lineCount} of{" "}
+                  {REFLECTION_MAX_LINES} lines
+                </p>
                 <Button
                   type="button"
                   variant="ghost"
@@ -205,10 +229,6 @@ export function ReflectionBox({
       </p>
 
       <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-        <Button type="button" onClick={() => markStepComplete(moduleSlug, step.id)}>
-          <SaveIcon data-icon="inline-start" />
-          Mark reflection complete
-        </Button>
         <Button type="button" variant="outline" onClick={downloadAnswers}>
           <DownloadIcon data-icon="inline-start" />
           Download answers

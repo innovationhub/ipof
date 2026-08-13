@@ -18,6 +18,7 @@ import {
   setLastStep,
   setQuizAttempt,
   setReflectionDraft,
+  uncompleteStep,
   writeStoredProgress,
   type ProgressState,
   type QuizAttempt,
@@ -31,6 +32,7 @@ type CourseProgressContextValue = {
   storageStatus: StorageStatus
   storageMessage?: string
   markStepComplete: (moduleSlug: string, stepId: string) => void
+  markStepIncomplete: (moduleSlug: string, stepId: string) => void
   markLastStep: (moduleSlug: string, stepId: string) => void
   saveReflection: (key: string, value: string) => void
   clearReflection: (key: string) => void
@@ -171,6 +173,12 @@ export function CourseProgressProvider({ children }: { children: React.ReactNode
     updateProgress((current) => completeStep(current, courseModule, stepId))
   }, [updateProgress])
 
+  const markStepIncomplete = React.useCallback((moduleSlug: string, stepId: string) => {
+    const courseModule = getModule(moduleSlug)
+    if (!courseModule) return
+    updateProgress((current) => uncompleteStep(current, courseModule, stepId))
+  }, [updateProgress])
+
   const markLastStep = React.useCallback((moduleSlug: string, stepId: string) => {
     const courseModule = getModule(moduleSlug)
     if (!courseModule) return
@@ -210,6 +218,7 @@ export function CourseProgressProvider({ children }: { children: React.ReactNode
       storageStatus: storageError ? "unavailable" : "available",
       storageMessage: storageError ?? storageNotice,
       markStepComplete,
+      markStepIncomplete,
       markLastStep,
       saveReflection,
       clearReflection,
@@ -223,6 +232,7 @@ export function CourseProgressProvider({ children }: { children: React.ReactNode
       storageError,
       storageNotice,
       markStepComplete,
+      markStepIncomplete,
       markLastStep,
       saveReflection,
       clearReflection,

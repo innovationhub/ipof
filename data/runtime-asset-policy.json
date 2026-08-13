@@ -33,6 +33,14 @@
       "html": "<p>Moderators are vital to ensuring that forum users feel supported and can access the information they need.</p><p>Open each section below for practical tips on talking to people online.</p>"
     }
   ],
+  "itemHtmlOverrides": [
+    {
+      "itemId": "PG1696322836905",
+      "reviewStatus": "replacement-navigation-copy-pending-content-owner",
+      "rationale": "Replace a reference to an obsolete glossary player button with a direct link to the application's glossary page.",
+      "html": "<p>All of the topics have been co-created by a team of moderators, forum users, peer facilitators, clinicians and academics as part of an NHS funded research programme. Information on this can be viewed on the <a href=\"https://www.lancaster.ac.uk/health-and-medicine/research/spectrum/research/ipof/\" target=\"_blank\" rel=\"noopener noreferrer\">project website</a>.</p><p>We have created a glossary of useful terms which the co-design team felt would be helpful. You can <a href=\"/glossary\">view the glossary of terms</a>.</p><p>On completion of the topics you can choose to complete the quiz.</p>"
+    }
+  ],
   "removedAssets": [
     {
       "sourcePath": "media/Forum_moderation/Access black.png",

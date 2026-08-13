@@ -28,7 +28,7 @@ export default function ResourcesPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 py-8 lg:px-10">
       <div className="mb-8 max-w-3xl">
-        <h1 className="text-4xl font-bold leading-tight">Resources</h1>
+        <h1 className="text-3xl font-bold leading-tight sm:text-4xl">Resources</h1>
         <p className="mt-3 leading-7 text-muted-foreground">
           Download course documents or open further reading. External links open in a new tab.
         </p>
@@ -107,7 +107,7 @@ function ResourceList({
               <AnalyticsResourceLink
                 className={buttonVariants({
                   variant: "outline",
-                  className: "justify-self-start sm:justify-self-end",
+                  className: "w-full justify-self-start sm:w-auto sm:justify-self-end",
                 })}
                 href={withToolkitBasePath(resource.url)}
                 download={isDownload || undefined}
