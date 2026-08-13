@@ -897,6 +897,9 @@ test.describe("moderator toolkit", () => {
     expect(stored).toContain("Build a safer and more supportive moderation practice.")
     expect(externalRequests).toEqual([])
 
+    const formatSelect = page.getByLabel("Download format")
+    await expect(formatSelect.locator("option")).toHaveCount(2)
+
     const downloadPromise = page.waitForEvent("download")
     await page.getByRole("button", { name: "Download answers" }).click()
     const download = await downloadPromise
@@ -911,6 +914,20 @@ test.describe("moderator toolkit", () => {
     expect(downloadedText).toContain(`Prompt 1\n${firstPrompt}`)
     expect(downloadedText).toContain("<script>Private reflection</script>")
     expect(downloadedText).not.toContain("<html")
+
+    await formatSelect.selectOption("pdf")
+    const pdfDownloadPromise = page.waitForEvent("download")
+    await page.getByRole("button", { name: "Download answers" }).click()
+    const pdfDownload = await pdfDownloadPromise
+    expect(pdfDownload.suggestedFilename()).toBe(
+      "topic-2-the-moderator-role-reflection.pdf"
+    )
+    const pdfPath = await pdfDownload.path()
+    expect(pdfPath).not.toBeNull()
+    const downloadedPdf = await readFile(pdfPath as string, "latin1")
+    expect(downloadedPdf).toContain("%PDF-1.4")
+    expect(downloadedPdf).toContain("Mental Health Forum Moderator Training Toolkit")
+    expect(downloadedPdf).toContain("<script>Private reflection</script>")
 
     await page.getByRole("button", { name: "Clear this answer" }).first().click()
     const clearOneDialog = page.getByRole("dialog", {
@@ -1288,6 +1305,67 @@ test.describe("moderator toolkit", () => {
       expect(layout.imageTop - layout.separatorBottom).toBeLessThan(80)
       if (sourceWidth <= 600) expect(layout.imageWidth).toBeGreaterThan(sourceWidth)
     }
+  })
+
+  test("uses compact line spacing for course text", async ({ page }) => {
+    await page.goto("/modules/topic-6-managing-risk?step=4")
+
+    const firstParagraph = page.getByText("A risk can be defined as:")
+    await expect(firstParagraph).toBeVisible()
+    await expect(page.getByRole("listitem").filter({ hasText: "The impact" })).toBeVisible()
+
+    const openAccordion = page.getByRole("region").filter({
+      hasText: "This could present in different ways",
+    })
+    await expect(openAccordion).toBeVisible()
+    await expect(openAccordion.locator("br")).toHaveCount(0)
+
+    const spacing = await firstParagraph.evaluate((element) => {
+      const style = getComputedStyle(element)
+      return {
+        lineHeight: Number.parseFloat(style.lineHeight),
+        marginTop: Number.parseFloat(style.marginTop),
+      }
+    })
+    expect(spacing.lineHeight).toBeLessThanOrEqual(24)
+    expect(spacing.marginTop).toBeLessThanOrEqual(12)
+
+    const accordionSpacing = await openAccordion.locator(".course-prose p").first().evaluate((element) => {
+      const style = getComputedStyle(element)
+      return {
+        lineHeight: Number.parseFloat(style.lineHeight),
+        marginTop: Number.parseFloat(style.marginTop),
+      }
+    })
+    expect(accordionSpacing.lineHeight).toBeLessThanOrEqual(24)
+    expect(accordionSpacing.marginTop).toBeLessThanOrEqual(12)
+
+    await page.getByRole("button", { name: "Triggering language/images" }).click()
+    const imageAccordion = page.getByRole("region").filter({
+      hasText: "Language and images are inappropriate",
+    })
+    await expect(imageAccordion).toBeVisible()
+    await expect(imageAccordion.locator("br")).toHaveCount(0)
+
+    const imageAccordionLayout = await imageAccordion.evaluate((element) => {
+      const paragraph = element.querySelector(".course-prose-copy p")
+      const image = element.querySelector("img")
+      if (!paragraph || !image) return null
+      const paragraphBox = paragraph.getBoundingClientRect()
+      const imageBox = image.getBoundingClientRect()
+      const panelBox = element.getBoundingClientRect()
+      return {
+        paragraphTopGap: paragraphBox.top - panelBox.top,
+        imageTop: imageBox.top,
+        paragraphTop: paragraphBox.top,
+      }
+    })
+    expect(imageAccordionLayout).not.toBeNull()
+    if (!imageAccordionLayout) {
+      throw new Error("Triggering language accordion layout was not measured")
+    }
+    expect(imageAccordionLayout.paragraphTopGap).toBeLessThan(40)
+    expect(Math.abs(imageAccordionLayout.imageTop - imageAccordionLayout.paragraphTop)).toBeLessThan(24)
   })
 
   test("reflows at 320px, 400% zoom equivalence and 200% text size", async ({
