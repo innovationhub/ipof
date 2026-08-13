@@ -35,15 +35,16 @@ export function ResetProgressDialog({
             type="button"
             variant={sidebar ? "ghost" : "outline"}
             className={cn(
+              "items-center gap-2 text-left",
               sidebar &&
-                "w-full min-w-0 justify-start whitespace-normal text-left text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground",
+                "h-auto min-h-11 w-full min-w-0 justify-start gap-3 whitespace-normal px-3 py-2 leading-5 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground",
               className
             )}
           />
         }
       >
-        <RotateCcwIcon data-icon="inline-start" />
-        Reset course progress
+        <RotateCcwIcon data-icon="inline-start" className="shrink-0" />
+        <span className="min-w-0">Reset course progress</span>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>

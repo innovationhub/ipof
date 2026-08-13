@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CheckCircle2Icon, RotateCcwIcon, XCircleIcon } from "lucide-react"
+import { AlertTriangleIcon, CheckCircle2Icon, RotateCcwIcon, XCircleIcon } from "lucide-react"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -52,6 +52,7 @@ export function FinalQuiz() {
   )
   const [lastMatchingCorrect, setLastMatchingCorrect] = React.useState(0)
   const [dismissSavedCertificate, setDismissSavedCertificate] = React.useState(false)
+  const [reviewingCompletedAnswers, setReviewingCompletedAnswers] = React.useState(false)
   const feedbackRefs = React.useRef<Record<string, HTMLDivElement | null>>({})
   const resultRef = React.useRef<HTMLDivElement>(null)
   const certificateRef = React.useRef<HTMLElement>(null)
@@ -138,6 +139,7 @@ export function FinalQuiz() {
     setLastMatchingCorrect(0)
     setMatchingFinished(false)
     setDismissSavedCertificate(true)
+    setReviewingCompletedAnswers(false)
     setOptionOrder(
       Object.fromEntries(
         finalQuizQuestions.map((question) => [question.id, shuffled(question.options)])
@@ -152,6 +154,7 @@ export function FinalQuiz() {
 
   const passingAttempt =
     isLoaded &&
+    !reviewingCompletedAnswers &&
     (complete || !dismissSavedCertificate) &&
     progress.quizAttempt &&
     isPassingQuizScore(progress.quizAttempt.score, progress.quizAttempt.total)
@@ -169,6 +172,14 @@ export function FinalQuiz() {
         ref={certificateRef}
         attempt={passingAttempt}
         onRetake={restartQuiz}
+        onReviewAnswers={
+          complete
+            ? () => {
+                setReviewingCompletedAnswers(true)
+                focusAfterUpdate(() => resultRef.current)
+              }
+            : undefined
+        }
       />
     )
   }
@@ -385,8 +396,20 @@ export function FinalQuiz() {
         </div>
 
         {complete ? (
-          <Alert ref={resultRef} tabIndex={-1} className="mt-6 border-amber-300 bg-amber-50 text-amber-950">
-            <XCircleIcon aria-hidden="true" />
+          <Alert
+            ref={resultRef}
+            tabIndex={-1}
+            className={`mt-6 ${
+              isPassingQuizScore(score, 10)
+                ? "border-green-200 bg-green-50 text-green-950"
+                : "border-amber-300 bg-amber-50 text-amber-950"
+            }`}
+          >
+            {isPassingQuizScore(score, 10) ? (
+              <CheckCircle2Icon aria-hidden="true" />
+            ) : (
+              <AlertTriangleIcon aria-hidden="true" />
+            )}
             <AlertTitle>Quiz complete</AlertTitle>
             <AlertDescription>
               You scored {formatQuizScore(score)} out of 10. A score of{" "}

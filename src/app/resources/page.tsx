@@ -20,6 +20,12 @@ function formatFileSize(sizeBytes?: number) {
   return `${Math.ceil(sizeBytes / 1024)} KB`
 }
 
+function resourceSourceHref(resource: ListedResource) {
+  const step = resource.sourceStepOrder ? `?step=${resource.sourceStepOrder}` : ""
+  const anchor = resource.sourceResourceId ? `#resource-${resource.sourceResourceId}` : ""
+  return `/modules/${resource.moduleSlug}${step}${anchor}`
+}
+
 export default function ResourcesPage() {
   const resources = allResources()
   const downloads = resources.filter((resource) => resource.kind === "local-download")
@@ -30,7 +36,8 @@ export default function ResourcesPage() {
       <div className="mb-8 max-w-3xl">
         <h1 className="text-3xl font-bold leading-tight sm:text-4xl">Resources</h1>
         <p className="mt-3 leading-7 text-muted-foreground">
-          Download course documents or open further reading. External links open in a new tab.
+          Download course documents or open further reading below. External links open in a
+          new tab.
         </p>
       </div>
 
@@ -59,10 +66,12 @@ function ResourceList({
   description: string
   resources: ListedResource[]
 }) {
+  const headingId = `${heading.toLowerCase().replaceAll(" ", "-")}-heading`
+
   return (
-    <section aria-labelledby={`${heading.toLowerCase().replaceAll(" ", "-")}-heading`}>
+    <section id={headingId.replace("-heading", "")} aria-labelledby={headingId}>
       <h2
-        id={`${heading.toLowerCase().replaceAll(" ", "-")}-heading`}
+        id={headingId}
         className="text-2xl font-bold"
       >
         {heading}
@@ -93,7 +102,7 @@ function ResourceList({
                   {" · In "}
                   <Link
                     className="text-primary-text underline underline-offset-2"
-                    href={`/modules/${resource.moduleSlug}`}
+                    href={resourceSourceHref(resource)}
                   >
                     {resource.moduleTitle}
                   </Link>
