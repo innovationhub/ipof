@@ -1,9 +1,17 @@
 import AxeBuilder from "@axe-core/playwright"
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 import { readFile } from "node:fs/promises"
 
 const progressKey = "ipof:moderator-toolkit:v1"
 const legacyProgressKey = "moderator-toolkit:v1:progress"
+const q10ResponseTextById: Record<string, string> = {
+  PG1723109857354:
+    "Move, edit, or delete the content if it presents a risk of harm to the wider community",
+  PG1723109913406:
+    "Provide information on correct use. If this ignored, considering restricting the account’s access to the forum.",
+  PG1723110041485:
+    "Closely follow the thread to ensure posts remain within forum rules. Take action to prevent escalation if necessary, such as reminding users of forum rules.",
+}
 
 async function clearProgress(page: Page) {
   await page.goto("/")
@@ -49,6 +57,13 @@ async function followMainNavigation(page: Page, name: string) {
     }
   }
   throw new Error(`Visible ${name} navigation link was not found`)
+}
+
+async function chooseQ10Match(matching: Locator, situationIndex: number, answerId: string) {
+  await matching
+    .locator(`[data-testid="match-situation-${situationIndex + 1}"]`)
+    .getByRole("radio", { name: q10ResponseTextById[answerId] })
+    .check()
 }
 
 test.describe("moderator toolkit", () => {
@@ -997,13 +1012,17 @@ test.describe("moderator toolkit", () => {
       await question.getByRole("button", { name: "Check answer" }).click()
       await expect(question.getByRole("status")).toBeFocused()
       await expect(question.getByRole("heading", { name: "Correct" })).toBeVisible()
+      await expect(page.getByText(`${questionIndex + 1} out of 10 questions checked`)).toBeVisible()
     }
 
+    await expect(page.getByText("Question 10:")).toHaveCount(0)
+
     const matching = page.locator("fieldset").nth(9)
-    const selects = matching.getByRole("combobox")
-    await selects.nth(0).selectOption("PG1723109857354")
-    await selects.nth(1).selectOption("PG1723109913406")
-    await selects.nth(2).selectOption("PG1723110041485")
+    await expect(matching.getByRole("combobox")).toHaveCount(0)
+    await expectNoHorizontalOverflow(page)
+    await chooseQ10Match(matching, 0, "PG1723109857354")
+    await chooseQ10Match(matching, 1, "PG1723109913406")
+    await chooseQ10Match(matching, 2, "PG1723110041485")
     await matching.getByRole("button", { name: "Check matches" }).click()
 
     const certificate = page.getByRole("region", {
@@ -1069,11 +1088,58 @@ test.describe("moderator toolkit", () => {
     await expect(page.locator("fieldset")).toHaveCount(10)
   })
 
+  test("explains an incomplete answer on final quiz question 9", async ({ page }) => {
+    await page.goto("/quiz")
+
+    const questionNine = page.locator("fieldset").nth(8)
+    await questionNine
+      .getByText("By recognising the user’s difficulties", { exact: false })
+      .click()
+    await questionNine.getByRole("button", { name: "Check answer" }).click()
+
+    const feedback = questionNine.getByRole("status")
+    await expect(feedback).toBeFocused()
+    await expect(feedback.getByRole("heading", { name: "Not quite" })).toBeVisible()
+    await expect(feedback).toContainText(
+      "Recognising the user's difficulties can validate their experience"
+    )
+    await expect(feedback).toContainText(
+      "This question needs every appropriate response. You missed 3 correct options."
+    )
+  })
+
+  test("moves Q10 response cards between situations without manual deselection", async ({
+    page,
+  }) => {
+    await page.goto("/quiz")
+
+    const matching = page.locator("fieldset").nth(9)
+    await chooseQ10Match(matching, 0, "PG1723109857354")
+    await expect(
+      matching
+        .locator('[data-testid="match-situation-1"]')
+        .getByRole("radio", { name: q10ResponseTextById.PG1723109857354 })
+    ).toBeChecked()
+
+    await chooseQ10Match(matching, 1, "PG1723109857354")
+
+    await expect(
+      matching
+        .locator('[data-testid="match-situation-1"]')
+        .getByRole("radio", { name: q10ResponseTextById.PG1723109857354 })
+    ).not.toBeChecked()
+    await expect(
+      matching
+        .locator('[data-testid="match-situation-2"]')
+        .getByRole("radio", { name: q10ResponseTextById.PG1723109857354 })
+    ).toBeChecked()
+    await expect(matching.getByRole("button", { name: "Check matches" })).toBeDisabled()
+  })
+
   test("limits the matching question to three attempts and reveals the answers", async ({ page }) => {
     await page.goto("/quiz")
 
     const matching = page.locator("fieldset").nth(9)
-    const selects = matching.getByRole("combobox")
     const wrongOrder = [
       "PG1723109913406",
       "PG1723110041485",
@@ -1082,7 +1148,7 @@ test.describe("moderator toolkit", () => {
 
     for (let attempt = 1; attempt <= 3; attempt += 1) {
       for (const [index, optionId] of wrongOrder.entries()) {
-        await selects.nth(index).selectOption(optionId)
+        await chooseQ10Match(matching, index, optionId)
       }
       await matching.getByRole("button", { name: "Check matches" }).click()
       await expect(matching.getByText(`Attempt ${attempt} of 3`)).toBeVisible()
