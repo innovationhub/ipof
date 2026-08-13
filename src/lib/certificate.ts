@@ -54,11 +54,11 @@ export function certificateDownloadHtml(details: CertificateDetails) {
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; padding: 32px; background: #f6f8f5; color: #18252f; font: 16px/1.6 Arial, Helvetica, sans-serif; }
-    main { max-width: 960px; margin: 0 auto; border: 3px solid #006879; background: #fff; padding: 12px; }
+    main { max-width: 960px; margin: 0 auto; border: 3px solid #004b93; background: #fff; padding: 12px; }
     section { min-height: 600px; border: 1px solid #d9e1dd; padding: 64px; text-align: center; display: grid; align-content: center; }
-    .mark { width: 64px; height: 64px; margin: 0 auto 28px; border-radius: 50%; background: #00afcf; color: #18252f; display: grid; place-items: center; font-size: 32px; }
+    .mark { width: 64px; height: 64px; margin: 0 auto 28px; border-radius: 50%; background: #005eb8; color: #fff; display: grid; place-items: center; font-size: 32px; }
     .illustration { width: 186px; height: auto; margin: 0 auto 24px; }
-    .eyebrow { margin: 0 0 12px; color: #006879; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .eyebrow { margin: 0 0 12px; color: #005eb8; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
     h1 { max-width: 760px; margin: 0 auto; font-size: 40px; line-height: 1.2; }
     .recognition { margin: 24px 0 0; font-size: 20px; }
     dl { margin: 36px auto 0; padding: 24px 0; max-width: 620px; border-block: 1px solid #d9e1dd; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }

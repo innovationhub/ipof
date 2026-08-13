@@ -12,15 +12,14 @@ The client wants the content preserved but moved into a more professional interf
 
 Adopt a clean product UI direction:
 
-- Cyan persistent sidebar for orientation, with dark ink text for accessible contrast.
+- NHS blue persistent sidebar for orientation, with white text for accessible contrast.
 - Paper-white main reading surfaces.
 - Module dashboard with clear status and percentage progress.
 - Module reader with step rail, focused content, reflection panel, and sticky previous/next navigation.
 - Glossary and resources available from the side menu.
 - Sparse illustration use based on the supplied Grace Images palette.
 - Accessible, restrained typography using Inter.
-- Deep cyan for link text, focus indicators and boundaries where bright cyan does not provide
-  enough contrast against white.
+- NHS blue for link text and focus indicators, with deep NHS blue for stronger boundaries.
 
 Concept references:
 

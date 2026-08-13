@@ -73,9 +73,9 @@ test.describe("moderator toolkit", () => {
         })
       )
       .toEqual({
-        primary: "#00afcf",
-        primaryDeep: "#006879",
-        primaryForeground: "#18252f",
+        primary: "#005eb8",
+        primaryDeep: "#004b93",
+        primaryForeground: "#fff",
       })
 
     await expect(
