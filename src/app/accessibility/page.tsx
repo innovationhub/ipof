@@ -9,7 +9,9 @@ export const metadata: Metadata = {
 export default function AccessibilityPage() {
   return (
     <div className="mx-auto max-w-3xl px-5 py-8 lg:px-10">
-      <h1 className="text-4xl font-bold leading-tight">Accessibility statement</h1>
+      <h1 className="text-3xl font-bold leading-tight sm:text-4xl">
+        Accessibility statement
+      </h1>
       <div className="course-prose mt-6 max-w-[72ch]">
         <p>
           This statement applies to Mental Health Forum Moderator Training. This service is run

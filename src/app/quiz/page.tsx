@@ -11,7 +11,7 @@ export default function QuizPage() {
   return (
     <div className="quiz-layout-container mx-auto max-w-7xl px-5 py-8 lg:px-10">
       <div className="quiz-page-heading mb-8 max-w-3xl">
-        <h1 className="text-4xl font-bold leading-tight">Final quiz</h1>
+        <h1 className="text-3xl font-bold leading-tight sm:text-4xl">Final quiz</h1>
         <p className="mt-3 leading-7 text-muted-foreground">
           Answer ten questions to check your understanding. Score 80% or higher to receive
           a downloadable certificate of recognition.

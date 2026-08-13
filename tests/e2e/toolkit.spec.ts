@@ -273,6 +273,76 @@ test.describe("moderator toolkit", () => {
     ).toHaveAttribute("href", /topic-1-overview\/?\?step=2/)
   })
 
+  test("allows a completed step to be marked incomplete again", async ({ page }) => {
+    const firstStepId = "PG1696930888397"
+
+    await page.goto("/modules/topic-1-overview")
+    await page.getByRole("button", { name: "Mark this step complete" }).click()
+    await expect(page.getByRole("button", { name: "Mark this step incomplete" })).toBeVisible()
+    await expect
+      .poll(() =>
+        page.evaluate(
+          ([key, stepId]) => {
+            const stored = JSON.parse(window.localStorage.getItem(key) ?? "{}")
+            return stored.completedStepIds?.["topic-1-overview"]?.includes(stepId) ?? false
+          },
+          [progressKey, firstStepId]
+        )
+      )
+      .toBe(true)
+
+    await page.getByRole("button", { name: "Mark this step incomplete" }).click()
+    await expect(page.getByRole("button", { name: "Mark this step complete" })).toBeVisible()
+    await expect
+      .poll(() =>
+        page.evaluate(
+          ([key, stepId]) => {
+            const stored = JSON.parse(window.localStorage.getItem(key) ?? "{}")
+            return stored.completedStepIds?.["topic-1-overview"]?.includes(stepId) ?? false
+          },
+          [progressKey, firstStepId]
+        )
+      )
+      .toBe(false)
+  })
+
+  test("shows completed steps in compact module navigation", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 })
+    await page.goto("/modules/topic-2-the-moderator-role")
+
+    const overview = page.getByLabel("Topic overview")
+    const compactStatus = page.getByRole("list", {
+      name: "Topic 2: The Moderator Role step completion status",
+    })
+    await expect(compactStatus).toBeVisible()
+    await expect(overview.locator("option").nth(0)).toHaveText(
+      "1. Topic 2: The Moderator Role"
+    )
+
+    await page.getByRole("button", { name: "Mark this step complete" }).click()
+    await expect(overview.locator("option").nth(0)).toHaveText(
+      "✓ 1. Topic 2: The Moderator Role"
+    )
+    await expect(
+      compactStatus.getByRole("button", {
+        name: /Topic 2: The Moderator Role\..*Completed/,
+      })
+    ).toBeVisible()
+
+    await overview.selectOption("3")
+    await expect(page).toHaveURL(/topic-2-the-moderator-role\/?\?step=3$/)
+    await expect(
+      compactStatus.getByRole("button", {
+        name: /Topic 2: The Moderator Role\..*Completed/,
+      })
+    ).toBeVisible()
+    await expect(
+      compactStatus.getByRole("button", {
+        name: /Topic 2: The Moderator Role - Key aspects\..*Current step/,
+      })
+    ).toBeVisible()
+  })
+
   test("recovers an invalid step query at the first learning step", async ({ page }) => {
     await page.goto("/modules/topic-1-overview?step=invalid")
 
@@ -717,6 +787,13 @@ test.describe("moderator toolkit", () => {
     await expect(accordionTrigger).toHaveAttribute("aria-expanded", "true")
     await expect(page.getByText(/Moderators play a crucial role/)).toBeVisible()
 
+    const contentTrigger = page.getByRole("button", { name: "The content" })
+    await contentTrigger.click()
+    const glossaryLink = page.getByRole("link", { name: "view the glossary of terms" })
+    await expect(glossaryLink).toHaveAttribute("href", "/glossary")
+    await glossaryLink.click()
+    await expect(page).toHaveURL(/\/glossary\/?$/)
+
     await page.goto("/modules/topic-8-encouraging-activity?step=3")
     await expect(page.getByText("Open each section below for ideas")).toBeVisible()
     await expect(page.getByText(/window on the right/i)).toHaveCount(0)
@@ -770,6 +847,27 @@ test.describe("moderator toolkit", () => {
     await quizLink.click()
     await expect(page).toHaveURL(/\/quiz\/?$/)
     await expect(page.getByRole("heading", { name: "Final quiz" })).toBeVisible()
+  })
+
+  test("limits private reflection answers by characters and lines", async ({ page }) => {
+    await page.goto("/modules/topic-2-the-moderator-role?step=5")
+
+    const firstPrompt = "How does this fit with your role as a moderator and understanding of the role?"
+    const firstReflection = page.getByLabel(firstPrompt)
+    await expect(firstReflection).toHaveAttribute("maxlength", "2000")
+    await expect(firstReflection).toHaveAttribute("rows", "8")
+    await expect(page.getByText("0 of 2000 characters, 0 of 25 lines").first()).toBeVisible()
+
+    await firstReflection.fill("a".repeat(2050))
+    await expect(firstReflection).toHaveValue("a".repeat(2000))
+    await expect(page.getByText("2000 of 2000 characters, 1 of 25 lines")).toBeVisible()
+
+    const tooManyLines = Array.from({ length: 30 }, (_, index) => `Line ${index + 1}`).join("\n")
+    await firstReflection.fill(tooManyLines)
+    await expect(firstReflection).toHaveValue(
+      Array.from({ length: 25 }, (_, index) => `Line ${index + 1}`).join("\n")
+    )
+    await expect(page.getByText("190 of 2000 characters, 25 of 25 lines")).toBeVisible()
   })
 
   test("persists, exports and safely clears multiple private reflections", async ({ page }) => {
@@ -830,7 +928,8 @@ test.describe("moderator toolkit", () => {
       "Build a safer and more supportive moderation practice."
     )
 
-    await page.getByRole("button", { name: "Mark reflection complete" }).click()
+    await expect(page.getByRole("button", { name: "Mark reflection complete" })).toHaveCount(0)
+    await page.getByRole("button", { name: "Mark this step complete" }).click()
     await page.getByRole("button", { name: "Clear all reflections" }).click()
     const clearAllDialog = page.getByRole("dialog", {
       name: "Clear all reflection answers?",
@@ -1011,16 +1110,29 @@ test.describe("moderator toolkit", () => {
       "/",
       "/modules/topic-1-overview?step=3",
       "/modules/topic-2-the-moderator-role?step=5",
+      "/modules/topic-4-mental-health-on-online-forums?step=12",
+      "/modules/topic-4-mental-health-on-online-forums?step=14",
+      "/modules/topic-10-course-summary?step=5",
+      "/modules/quiz-and-final-self-reflection?step=14",
       "/resources",
       "/quiz",
       "/glossary",
       "/accessibility",
     ]
+    const viewports = [
+      { width: 320, height: 900 },
+      { width: 390, height: 900 },
+      { width: 768, height: 900 },
+      { width: 1024, height: 900 },
+      { width: 1440, height: 900 },
+    ]
 
-    await page.setViewportSize({ width: 320, height: 900 })
-    for (const route of routes) {
-      await page.goto(route)
-      await expectNoHorizontalOverflow(page)
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport)
+      for (const route of routes) {
+        await page.goto(route)
+        await expectNoHorizontalOverflow(page)
+      }
     }
 
     await page.setViewportSize({ width: 1280, height: 900 })

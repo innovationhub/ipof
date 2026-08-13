@@ -580,10 +580,13 @@ function applyRuntimeAssetPolicy(modules, policy) {
         ...step,
         html: resolver.rewriteHtml(htmlOverride?.html ?? step.html),
         transcript: resolver.rewriteHtml(step.transcript),
-        items: step.items?.map((item) => ({
-          ...item,
-          html: resolver.rewriteHtml(item.html),
-        })),
+        items: step.items?.map((item) => {
+          const itemOverride = resolver.itemHtmlOverrides.get(item.id)
+          return {
+            ...item,
+            html: resolver.rewriteHtml(itemOverride?.html ?? item.html),
+          }
+        }),
         prompts: step.prompts?.map((prompt) => ({
           ...prompt,
           html: resolver.rewriteHtml(prompt.html),
