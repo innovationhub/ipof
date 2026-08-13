@@ -241,8 +241,13 @@ export function ModuleReader({ module }: { module: CourseModule }) {
             </ol>
           </div>
 
-          <div className="module-layout-grid gap-8">
-            <article className="min-w-0">
+          <div
+            className={cn(
+              "module-layout-grid gap-8",
+              step.kind === "title" && "module-layout-grid-title"
+            )}
+          >
+            <article className="module-step-heading min-w-0">
               <p className="text-sm font-semibold text-primary-text">
                 {topicLabel} <span aria-hidden="true">·</span>{" "}
                 <span className="whitespace-nowrap">Step {stepIndex + 1} of {module.steps.length}</span>
@@ -260,7 +265,7 @@ export function ModuleReader({ module }: { module: CourseModule }) {
 
             <aside
               aria-label="Learning tools"
-              className="self-start rounded-xl border border-primary/15 bg-card p-5"
+              className="module-learning-tools self-start rounded-xl border border-primary/15 bg-card p-5"
             >
               <div className="flex items-center gap-2">
                 <span className="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary-text">

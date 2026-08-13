@@ -181,6 +181,12 @@ export function StepRenderer({
     )
   }
 
+  if (step.kind === "title") {
+    return withSupportingResources(
+      <SafeHtml html={step.html} className="course-title-image" />
+    )
+  }
+
   if (step.kind === "accordion" || step.kind === "slides") {
     return withSupportingResources(
       <div className="flex flex-col gap-5">

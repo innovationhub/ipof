@@ -199,6 +199,40 @@
     @apply my-5 max-w-full rounded-lg border bg-white;
   }
 
+  .course-prose-with-aside-image {
+    @apply grid gap-5;
+  }
+
+  .course-prose-copy,
+  .course-prose-aside-image {
+    @apply min-w-0;
+  }
+
+  .course-prose-aside-image {
+    @apply order-first;
+  }
+
+  .course-prose-aside-image p,
+  .course-prose-aside-image img {
+    @apply my-0;
+  }
+
+  .course-prose-aside-image img {
+    @apply mx-auto w-full max-w-sm;
+  }
+
+  .course-title-image {
+    @apply mx-auto max-w-4xl;
+  }
+
+  .course-title-image p {
+    @apply my-0;
+  }
+
+  .course-title-image img {
+    @apply mx-auto my-0 w-full max-w-3xl;
+  }
+
   .course-prose iframe {
     @apply aspect-video w-full rounded-lg border;
   }
@@ -242,6 +276,17 @@
   }
 }
 
+@media (min-width: 48rem) {
+  .course-prose-with-aside-image {
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 18rem);
+    @apply items-center gap-7;
+  }
+
+  .course-prose-aside-image {
+    @apply order-none;
+  }
+}
+
 @container (min-width: 48rem) {
   .dashboard-layout-grid,
   .quiz-layout-grid {
@@ -252,6 +297,11 @@
 @container (min-width: 60rem) {
   .module-layout-grid {
     grid-template-columns: minmax(0, 1fr) 304px;
+  }
+
+  .module-layout-grid-title .module-step-heading,
+  .module-layout-grid-title .module-learning-tools {
+    grid-column: 1 / -1;
   }
 }
 
