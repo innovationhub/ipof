@@ -39,6 +39,8 @@
   --color-secondary: var(--ipof-secondary);
   --color-primary-foreground: var(--ipof-primary-foreground);
   --color-primary: var(--ipof-primary);
+  --color-primary-deep: var(--ipof-primary-deep);
+  --color-primary-text: var(--ipof-primary-text);
   --color-popover-foreground: var(--ipof-popover-foreground);
   --color-popover: var(--ipof-popover);
   --color-card-foreground: var(--ipof-card-foreground);
@@ -59,8 +61,10 @@
   --ipof-card-foreground: #18252f;
   --ipof-popover: #ffffff;
   --ipof-popover-foreground: #18252f;
-  --ipof-primary: #005eb8;
-  --ipof-primary-foreground: #ffffff;
+  --ipof-primary: #00afcf;
+  --ipof-primary-deep: #006879;
+  --ipof-primary-text: #006879;
+  --ipof-primary-foreground: #18252f;
   --ipof-secondary: #e7f3f1;
   --ipof-secondary-foreground: #143a37;
   --ipof-muted: #eef2ef;
@@ -70,22 +74,22 @@
   --ipof-destructive: #b42318;
   --ipof-border: #d9e1dd;
   --ipof-input: #cbd8d3;
-  --ipof-ring: #005eb8;
-  --ipof-chart-1: #005eb8;
+  --ipof-ring: #006879;
+  --ipof-chart-1: #00afcf;
   --ipof-chart-2: #007f7a;
   --ipof-chart-3: #f6c443;
   --ipof-chart-4: #de7d31;
   --ipof-chart-5: #7469b6;
   --ipof-radius: 0.5rem;
-  --ipof-sidebar: #005eb8;
-  --ipof-sidebar-blue: #005eb8;
-  --ipof-sidebar-foreground: #ffffff;
-  --ipof-sidebar-primary: #ffffff;
-  --ipof-sidebar-primary-foreground: #005eb8;
-  --ipof-sidebar-accent: rgb(255 255 255 / 0.12);
-  --ipof-sidebar-accent-foreground: #ffffff;
-  --ipof-sidebar-border: rgb(255 255 255 / 0.18);
-  --ipof-sidebar-ring: rgb(255 255 255 / 0.48);
+  --ipof-sidebar: #00afcf;
+  --ipof-sidebar-blue: #00afcf;
+  --ipof-sidebar-foreground: #18252f;
+  --ipof-sidebar-primary: #18252f;
+  --ipof-sidebar-primary-foreground: #00afcf;
+  --ipof-sidebar-accent: rgb(24 37 47 / 0.1);
+  --ipof-sidebar-accent-foreground: #18252f;
+  --ipof-sidebar-border: rgb(24 37 47 / 0.38);
+  --ipof-sidebar-ring: #18252f;
   --ipof-lavender-soft: #f0edfb;
   --ipof-teal-soft: #e7f3f1;
   --ipof-amber-soft: #fff1bf;
@@ -175,7 +179,7 @@
   }
 
   .course-prose a {
-    @apply font-medium text-primary underline;
+    @apply font-medium text-primary-text underline;
   }
 
   .course-prose table {
@@ -263,5 +267,43 @@
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 12mm;
+  }
+
+  body {
+    min-width: 0;
+    background: #ffffff;
+  }
+
+  .app-primary-sidebar,
+  .app-mobile-header,
+  .certificate-actions,
+  .quiz-page-heading {
+    display: none !important;
+  }
+
+  #main-content {
+    padding: 0 !important;
+  }
+
+  .certificate-page {
+    margin: 0;
+  }
+
+  .quiz-layout-container {
+    max-width: none;
+    padding: 0;
+  }
+
+  .completion-certificate {
+    break-inside: avoid;
+    border-color: #006879;
+    box-shadow: none;
   }
 }

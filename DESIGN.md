@@ -12,7 +12,7 @@ A forum moderator works through a 15-minute learning module on a laptop between 
 
 Use a professional learning workspace:
 
-- A strong blue left rail anchors navigation.
+- A strong cyan left rail anchors navigation.
 - Main content sits on a paper-white/tinted neutral surface.
 - Module rows and reader panels use quiet borders, not heavy card stacks.
 - Illustration motifs from the supplied Grace Images library add warmth, but only where they support orientation or completion.
@@ -38,8 +38,9 @@ Use this document for visual sign-off. It includes an interactive primary-colour
 
 Primary palette from Xerte and supplied illustration assets:
 
-- NHS blue: `#005EB8`, primary action and active navigation
-- Teal: `#00AFCF`, secondary progress and supportive accents
+- Cyan: `#00AFCF`, primary action and active navigation
+- Deep cyan: `#006879`, accessible link text, borders and keyboard focus
+- NHS blue: `#005EB8`, supporting brand colour where explicitly required
 - Coral: `#DD5A38`, caution and topic identity
 - Amber: `#F0C06E`, review and reflective prompts
 - Green: `#1A4B24`, completion and safety

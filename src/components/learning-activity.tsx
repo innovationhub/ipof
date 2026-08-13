@@ -95,7 +95,7 @@ function OpinionActivity({ step }: { step: CourseStep }) {
         </div>
         <Button
           type="button"
-          className="mt-5 bg-[#005eb8] hover:bg-[#004f9e]"
+          className="mt-5 bg-primary text-primary-foreground hover:bg-primary/85"
           disabled={!selected}
           onClick={showNextStep}
         >

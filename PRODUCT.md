@@ -27,6 +27,7 @@ Users may arrive between other tasks, on laptops or tablets, with limited time a
 - Search or browse glossary terms.
 - Access resources and further reading.
 - Complete a final quiz and self-reflection.
+- Download or print a local certificate of recognition after passing the final quiz.
 
 ## Success Criteria
 
@@ -35,6 +36,8 @@ Users may arrive between other tasks, on laptops or tablets, with limited time a
 - Module pages keep focus on one learning task at a time.
 - Glossary and resources are easy to access without interrupting the learning flow.
 - Reflection storage is explicitly local-only.
+- A passing quiz result produces a printable, downloadable certificate containing the course
+  name, score and local completion date without collecting a learner name.
 - The app passes build, unit, e2e, and accessibility-oriented checks.
 - The design feels more professional than Xerte while preserving the original training content.
 

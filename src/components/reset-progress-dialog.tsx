@@ -35,7 +35,8 @@ export function ResetProgressDialog({
             type="button"
             variant={sidebar ? "ghost" : "outline"}
             className={cn(
-              sidebar && "justify-start text-white hover:bg-white/10 hover:text-white",
+              sidebar &&
+                "justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-foreground",
               className
             )}
           />

@@ -43,14 +43,14 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const { progress } = useCourseProgress()
 
   return (
-    <div className="flex min-h-full flex-col gap-6 bg-sidebar-blue px-4 py-5 text-white">
+    <div className="flex min-h-full flex-col gap-6 bg-sidebar-blue px-4 py-5 text-sidebar-foreground">
       <div className="flex items-start gap-3">
-        <div className="grid size-11 shrink-0 place-items-center rounded-lg bg-white/12 ring-1 ring-white/20">
+        <div className="grid size-11 shrink-0 place-items-center rounded-lg bg-sidebar-accent ring-1 ring-sidebar-border">
           <BookOpenIcon aria-hidden="true" />
         </div>
         <div>
           <p className="text-lg font-semibold leading-6">Moderator training</p>
-          <p className="mt-1 text-xs font-medium tracking-wide text-white/80 uppercase">
+          <p className="mt-1 text-xs font-medium tracking-wide text-sidebar-foreground uppercase">
             Mental health forums
           </p>
         </div>
@@ -72,8 +72,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
               href={item.href}
               onClick={onNavigate}
               className={cn(
-                "flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-white/95 transition hover:bg-black/10 hover:text-white focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white/40",
-                active && "bg-black/12 text-white ring-1 ring-white/30"
+                "flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-sidebar-foreground transition hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring/60",
+                active && "bg-sidebar-accent ring-1 ring-sidebar-border"
               )}
               aria-current={active ? "page" : undefined}
             >
@@ -84,10 +84,10 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         })}
       </nav>
 
-      <Separator className="bg-white/18" />
+      <Separator className="bg-sidebar-border" />
 
       <div className="flex flex-col gap-3">
-        <p className="text-sm font-semibold text-white">Your topics</p>
+        <p className="text-sm font-semibold text-sidebar-foreground">Your topics</p>
         <div className="flex flex-col gap-2">
           {topicModules.map((module) => {
             const percent = modulePercent(module, progress)
@@ -98,15 +98,15 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                 key={module.slug}
                 onClick={onNavigate}
                 className={cn(
-                  "group rounded-lg px-2 py-1.5 text-sm text-white/95 hover:bg-black/10 hover:text-white focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-white/40",
-                  active && "bg-black/12 text-white ring-1 ring-white/30"
+                  "group rounded-lg px-2 py-1.5 text-sm text-sidebar-foreground hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring/60",
+                  active && "bg-sidebar-accent ring-1 ring-sidebar-border"
                 )}
                 aria-current={active ? "page" : undefined}
               >
                 <span className="line-clamp-1">{module.title.replace(/^Topic \d+:\s*/, "")}</span>
-                <span className="mt-1 block h-1 rounded-full bg-white/16">
+                <span className="mt-1 block h-1 rounded-full bg-sidebar-accent">
                   <span
-                    className="block h-1 rounded-full bg-white"
+                    className="block h-1 rounded-full bg-sidebar-foreground"
                     style={{ width: `${percent}%` }}
                   />
                 </span>
@@ -116,8 +116,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         </div>
       </div>
 
-      <div className="mt-auto border-t border-white/18 pt-4">
-        <div className="mb-4 flex gap-2.5 px-2 text-xs leading-5 text-white/80">
+      <div className="mt-auto border-t border-sidebar-border pt-4">
+        <div className="mb-4 flex gap-2.5 px-2 text-xs leading-5 text-sidebar-foreground">
           <LockKeyholeIcon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
           <p>Progress and reflections stay on this device.</p>
         </div>
@@ -141,12 +141,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </a>
       <aside
         aria-label="Primary navigation"
-        className="fixed inset-y-0 left-0 hidden w-[280px] overflow-y-auto lg:block"
+        className="app-primary-sidebar fixed inset-y-0 left-0 hidden w-[280px] overflow-y-auto lg:block"
       >
         <SidebarContent />
       </aside>
 
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-card/95 px-4 backdrop-blur lg:hidden">
+      <header className="app-mobile-header sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-card/95 px-4 backdrop-blur lg:hidden">
         <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
           <span className="grid size-8 place-items-center rounded-md bg-primary text-primary-foreground">
             <BookOpenIcon aria-hidden="true" className="size-4" />

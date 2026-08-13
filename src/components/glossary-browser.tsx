@@ -40,7 +40,7 @@ export function GlossaryBrowser() {
       {returnPath ? (
         <Link
           href={returnPath}
-          className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="mb-5 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-medium text-primary-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <ArrowLeftIcon aria-hidden="true" className="size-4" />
           Back to {returnModule?.menuTitle ?? "learning"}
@@ -111,7 +111,7 @@ export function GlossaryBrowser() {
                 <a
                   key={key}
                   href={`#${glossarySectionId(key)}`}
-                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 text-sm font-semibold text-primary hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 text-sm font-semibold text-primary-text hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
                   aria-label={`Go to ${label} glossary terms`}
                 >
                   {key === "symbols" ? "#" : label}
@@ -158,7 +158,7 @@ export function GlossaryBrowser() {
                         key={term.term}
                         className="glossary-term-row border-b py-4"
                       >
-                        <dt className="min-w-0 break-words font-semibold leading-7 text-primary">
+                        <dt className="min-w-0 break-words font-semibold leading-7 text-primary-text">
                           {term.term}
                         </dt>
                         <dd className="min-w-0 max-w-[70ch] break-words leading-7 text-foreground">

@@ -69,7 +69,7 @@ function JourneyLinks({
               href={item.href}
               className="group flex min-h-20 items-center gap-4 px-4 py-4 hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50 sm:px-5"
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted text-primary">
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted text-primary-text">
                 <Icon aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">
@@ -165,7 +165,7 @@ export function Dashboard() {
     <div className="min-h-dvh bg-background">
       <header className="border-b bg-card">
         <div className="mx-auto max-w-7xl px-5 py-8 lg:px-10 lg:py-10">
-          <p className="mb-3 text-sm font-semibold tracking-wide text-primary uppercase">
+          <p className="mb-3 text-sm font-semibold tracking-wide text-primary-text uppercase">
             Self-paced learning toolkit
           </p>
           <h1 className="max-w-4xl text-3xl font-bold leading-tight text-foreground sm:text-4xl">
@@ -189,15 +189,15 @@ export function Dashboard() {
           </div>
           <ul className="mt-7 flex flex-col gap-2 border-t pt-5 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:gap-x-7 sm:gap-y-3">
             <li className="flex items-center gap-2">
-              <ListChecksIcon aria-hidden="true" className="size-4 text-primary" />
+              <ListChecksIcon aria-hidden="true" className="size-4 text-primary-text" />
               Nine learning topics
             </li>
             <li className="flex items-center gap-2">
-              <Clock3Icon aria-hidden="true" className="size-4 text-primary" />
+              <Clock3Icon aria-hidden="true" className="size-4 text-primary-text" />
               About 15 minutes each
             </li>
             <li className="flex items-center gap-2">
-              <HardDriveIcon aria-hidden="true" className="size-4 text-primary" />
+              <HardDriveIcon aria-hidden="true" className="size-4 text-primary-text" />
               Saves on this device
             </li>
           </ul>
@@ -242,7 +242,7 @@ export function Dashboard() {
           <aside aria-label="Course progress" className="lg:sticky lg:top-6 lg:self-start">
             <div className="overflow-hidden rounded-xl border bg-card">
               <div className="border-b border-primary/15 bg-primary/5 p-5">
-                <p className="text-sm font-semibold text-primary">Overall progress</p>
+                <p className="text-sm font-semibold text-primary-text">Overall progress</p>
                 <div className="mt-1 flex items-end justify-between gap-4">
                   <h2 className="text-3xl font-bold tabular-nums">
                     {Math.round(summary.average)}%
@@ -266,7 +266,7 @@ export function Dashboard() {
                 </p>
                 <div className="mt-5 border-t pt-5">
                   <p className="flex items-center gap-2 font-medium">
-                    <HardDriveIcon aria-hidden="true" className="size-4 text-primary" />
+                    <HardDriveIcon aria-hidden="true" className="size-4 text-primary-text" />
                     Saved on this device
                   </p>
                   <p className="mt-1 text-sm leading-6 text-muted-foreground">

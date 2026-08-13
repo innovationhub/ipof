@@ -10,6 +10,10 @@
 
 This specification defines the required learner-facing behaviour and modernisation of the toolkit. It must be read with the [old Xerte site map](old-xerte-site-map.md), [requirements log](project-requirements-log.md), [content issues register](content-issues-register.md) and [test plan](test-plan.md).
 
+Azure DevOps PBI 26935 supersedes the earlier certificate exclusion in this draft. The
+implementation uses an 80% pass threshold pending stakeholder confirmation and describes the
+result as recognition rather than formal accreditation.
+
 ## 2. Product Purpose
 
 The product provides public e-learning for moderators of online mental-health peer-support forums. It must remain useful to both new and experienced moderators, including users outside BHFT. It is an information and reflective-learning toolkit, not a clinical system, assessment service or named learner-management system.
@@ -34,7 +38,7 @@ The product provides public e-learning for moderators of online mental-health pe
 - User accounts, authentication or named learner records.
 - Server-side progress, cross-device synchronisation or learning-management-system integration.
 - A content-management or administration interface.
-- A certificate, mandatory pass mark or formal accreditation record.
+- A formal accreditation record or named learner certificate.
 - Clinical/content rewriting beyond separately approved corrections.
 - New commissioned illustration, animation, video or audio production.
 - Formal accessibility certification or legal sign-off.
@@ -152,11 +156,13 @@ The product provides public e-learning for moderators of online mental-health pe
 - **FR-QUIZ-008:** Question 10 shall allow a maximum of three submitted attempts and shall show the correct matches after success or the final attempt.
 - **FR-QUIZ-009:** Question 10 shall support keyboard and touch operation without requiring drag and drop. Drag and drop may be provided as an additional pointer interaction.
 - **FR-QUIZ-010:** The result shall show an overall score for the ten learner-facing questions. Questions 1-9 each contribute one point; Question 10 contributes one point divided equally between its three matches.
-- **FR-QUIZ-011:** The result shall show that the quiz is complete but shall not declare pass/fail, issue a certificate or collect a learner name.
+- **FR-QUIZ-011:** A result of 80% or higher shall provide a certificate of recognition containing the course name, score and local completion date without collecting a learner name.
 - **FR-QUIZ-012:** Learners shall be able to retry an individual question and restart the whole quiz.
 - **FR-QUIZ-013:** Quiz answers and result may be retained locally for resume/review but shall not be sent as answer-level analytics.
 - **FR-QUIZ-014:** Quiz feedback shall be announced to assistive technologies and focus shall move to an appropriate feedback heading/status after submission.
 - **FR-QUIZ-015:** The legacy statement that the quiz is complete shall not be presented as accredited or employment-related completion.
+- **FR-QUIZ-016:** The certificate shall use the approved toolkit palette and illustration language, support printing or saving as PDF, and be downloadable as a standalone local file.
+- **FR-QUIZ-017:** The certificate shall state that it recognises toolkit completion and is not a formal qualification or accreditation.
 
 ### 5.9 Media and Downloads
 

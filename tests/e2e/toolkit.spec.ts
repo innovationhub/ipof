@@ -59,6 +59,25 @@ test.describe("moderator toolkit", () => {
   test("loads the dashboard with modules and passes axe", async ({ page }) => {
     await page.goto("/")
 
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const styles = getComputedStyle(document.documentElement)
+          return {
+            primary: styles.getPropertyValue("--ipof-primary").trim(),
+            primaryDeep: styles.getPropertyValue("--ipof-primary-deep").trim(),
+            primaryForeground: styles
+              .getPropertyValue("--ipof-primary-foreground")
+              .trim(),
+          }
+        })
+      )
+      .toEqual({
+        primary: "#00afcf",
+        primaryDeep: "#006879",
+        primaryForeground: "#18252f",
+      })
+
     await expect(
       page.getByRole("heading", { name: "Mental Health Forum Moderator Training" })
     ).toBeVisible()
@@ -871,14 +890,67 @@ test.describe("moderator toolkit", () => {
     await selects.nth(2).selectOption("PG1723110041485")
     await matching.getByRole("button", { name: "Check matches" }).click()
 
-    const result = page.getByRole("alert").filter({ hasText: "Quiz complete" })
-    await expect(result).toBeFocused()
-    await expect(result).toContainText("You scored 10 out of 10")
+    const certificate = page.getByRole("region", {
+      name: "Mental Health Forum Moderator Training",
+    })
+    await expect(certificate).toBeFocused()
+    await expect(certificate).toContainText("Certificate of recognition")
+    await expect(certificate).toContainText("10 out of 10")
+    await expect(certificate).toContainText(
+      await page.evaluate(() =>
+        new Intl.DateTimeFormat("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        }).format(new Date())
+      )
+    )
+    await expect(certificate.locator("img")).toHaveAttribute(
+      "src",
+      "/illustrations/2yellowhands.svg"
+    )
+
+    const downloadPromise = page.waitForEvent("download")
+    await page.getByRole("button", { name: "Download certificate" }).click()
+    const download = await downloadPromise
+    expect(download.suggestedFilename()).toBe(
+      "mental-health-forum-moderator-training-certificate.html"
+    )
+    const downloadedCertificatePath = await download.path()
+    expect(downloadedCertificatePath).not.toBeNull()
+    const downloadedCertificate = await readFile(downloadedCertificatePath!, "utf8")
+    expect(downloadedCertificate).toContain("Mental Health Forum Moderator Training")
+    expect(downloadedCertificate).toContain("10 out of 10")
+    expect(downloadedCertificate).toContain("data:image/svg+xml;base64")
+
+    await page.evaluate(() => {
+      const testWindow = window as Window & { certificatePrintCalled?: boolean }
+      testWindow.certificatePrintCalled = false
+      window.print = () => {
+        testWindow.certificatePrintCalled = true
+      }
+    })
+    await page.getByRole("button", { name: "Print or save as PDF" }).click()
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            (window as Window & { certificatePrintCalled?: boolean })
+              .certificatePrintCalled
+        )
+      )
+      .toBe(true)
+
     await expectNoAccessibilityViolations(page)
     const stored = await page.evaluate((key) => window.localStorage.getItem(key), progressKey)
     expect(stored).toContain("quizAttempt")
     expect(stored).not.toContain("PG172312")
     expect(stored).not.toContain("matchSelections")
+
+    await page.reload()
+    await expect(certificate).toBeVisible()
+    await page.getByRole("button", { name: "Retake quiz" }).click()
+    await expect(page.locator("fieldset")).toHaveCount(10)
   })
 
   test("limits the matching question to three attempts and reveals the answers", async ({ page }) => {

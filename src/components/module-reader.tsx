@@ -90,7 +90,7 @@ export function ModuleReader({ module }: { module: CourseModule }) {
       <aside aria-label={`${module.title} step navigation`} className="hidden border-r bg-card xl:block">
         <div className="sticky top-0 flex max-h-dvh flex-col">
           <div className="border-b p-5">
-            <Link href="/" className="text-sm font-medium text-primary hover:underline">
+            <Link href="/" className="text-sm font-medium text-primary-text hover:underline">
               Training home
             </Link>
             <p className="mt-4 text-xl font-bold leading-7">{module.title}</p>
@@ -117,14 +117,15 @@ export function ModuleReader({ module }: { module: CourseModule }) {
                       aria-current={active ? "step" : undefined}
                       className={cn(
                         "grid w-full grid-cols-[2rem_1fr] gap-3 rounded-lg px-3 py-3 text-left text-sm transition hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                        active && "bg-primary/10 text-primary"
+                        active && "bg-primary/10 text-primary-text"
                       )}
                     >
                       <span
                         className={cn(
                           "grid size-7 place-items-center rounded-full border text-xs font-semibold",
                           done && "border-green-600 bg-green-600 text-white",
-                          active && !done && "border-primary bg-primary text-primary-foreground"
+                          active && !done &&
+                            "border-primary-deep bg-primary text-primary-foreground"
                         )}
                       >
                         {done ? <CheckIcon aria-hidden="true" /> : index + 1}
@@ -152,12 +153,12 @@ export function ModuleReader({ module }: { module: CourseModule }) {
           <div className="mb-6 rounded-xl border bg-card p-4 xl:hidden">
             <Link
               href="/"
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary-text hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               <HomeIcon aria-hidden="true" className="size-4" />
               Training home
             </Link>
-            <p className="mt-2 text-sm font-medium text-primary">{module.title}</p>
+            <p className="mt-2 text-sm font-medium text-primary-text">{module.title}</p>
             <Progress value={percent} className="mt-3" aria-label={`${module.title} progress`}>
               <ProgressTrack className="h-2">
                 <ProgressIndicator style={{ backgroundColor: module.colour }} />
@@ -189,7 +190,7 @@ export function ModuleReader({ module }: { module: CourseModule }) {
 
           <div className="module-layout-grid gap-8">
             <article className="min-w-0">
-              <p className="text-sm font-semibold text-primary">
+              <p className="text-sm font-semibold text-primary-text">
                 {topicLabel} <span aria-hidden="true">·</span>{" "}
                 <span className="whitespace-nowrap">Step {stepIndex + 1} of {module.steps.length}</span>
               </p>
@@ -209,7 +210,7 @@ export function ModuleReader({ module }: { module: CourseModule }) {
               className="self-start rounded-xl border border-primary/15 bg-card p-5"
             >
               <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary">
+                <span className="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary-text">
                   <BookOpenIcon aria-hidden="true" className="size-4" />
                 </span>
                 <h2 className="text-base font-semibold">Learning tools</h2>
@@ -222,7 +223,7 @@ export function ModuleReader({ module }: { module: CourseModule }) {
                   className={buttonVariants({
                     variant: "outline",
                     className:
-                      "w-full border-primary/50! bg-background text-primary hover:border-primary! hover:bg-primary/5",
+                      "w-full border-primary-deep/50! bg-background text-primary-text hover:border-primary-deep! hover:bg-primary/5",
                   })}
                   href={glossaryHref(
                     `/modules/${module.slug}?step=${stepIndex + 1}`

@@ -86,7 +86,7 @@ export function ModuleCard({
       </div>
       <Link
         href={actionHref}
-        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/20 bg-primary/5 px-3 text-sm font-medium text-primary hover:border-primary/40 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:border-transparent sm:bg-transparent sm:justify-start"
+        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary-deep/20 bg-primary/5 px-3 text-sm font-medium text-primary-text hover:border-primary-deep/40 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:border-transparent sm:bg-transparent sm:justify-start"
         aria-label={`${action} ${module.title}`}
       >
         {action}

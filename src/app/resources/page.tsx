@@ -80,7 +80,7 @@ function ResourceList({
                 <h3 className="flex items-start gap-2 font-semibold">
                   <FileTextIcon
                     aria-hidden="true"
-                    className="mt-0.5 size-5 shrink-0 text-primary"
+                    className="mt-0.5 size-5 shrink-0 text-primary-text"
                   />
                   <span className="break-words">{resource.title}</span>
                 </h3>
@@ -92,7 +92,7 @@ function ResourceList({
                     : "External link"}
                   {" · In "}
                   <Link
-                    className="text-primary underline underline-offset-2"
+                    className="text-primary-text underline underline-offset-2"
                     href={`/modules/${resource.moduleSlug}`}
                   >
                     {resource.moduleTitle}

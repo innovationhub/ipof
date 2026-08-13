@@ -5,6 +5,8 @@ import { CheckCircle2Icon, RotateCcwIcon, XCircleIcon } from "lucide-react"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
+import { CompletionCertificate } from "@/components/completion-certificate"
+import { CERTIFICATE_PASS_PERCENTAGE, isPassingQuizScore } from "@/lib/certificate"
 import {
   finalQuizMatches,
   finalQuizMatchingMaxAttempts,
@@ -30,7 +32,7 @@ function prefersReducedMotion() {
 }
 
 export function FinalQuiz() {
-  const { progress, saveQuizAttempt } = useCourseProgress()
+  const { progress, isLoaded, saveQuizAttempt } = useCourseProgress()
   const quizSeed = React.useId()
   const [answers, setAnswers] = React.useState<Answers>({})
   const [submitted, setSubmitted] = React.useState<Set<string>>(() => new Set())
@@ -49,8 +51,10 @@ export function FinalQuiz() {
     shuffled(finalQuizMatches, seededRandom(`${quizSeed}:matches`))
   )
   const [lastMatchingCorrect, setLastMatchingCorrect] = React.useState(0)
+  const [dismissSavedCertificate, setDismissSavedCertificate] = React.useState(false)
   const feedbackRefs = React.useRef<Record<string, HTMLDivElement | null>>({})
   const resultRef = React.useRef<HTMLDivElement>(null)
+  const certificateRef = React.useRef<HTMLElement>(null)
   const matchingFeedbackRef = React.useRef<HTMLDivElement>(null)
 
   const allMultipleChoiceSubmitted = finalQuizQuestions.every((question) =>
@@ -67,12 +71,15 @@ export function FinalQuiz() {
 
   React.useEffect(() => {
     if (!complete) return
-    saveQuizAttempt({
+    const attempt = {
       score,
       total: 10,
       completedAt: new Date().toISOString(),
-    })
-    focusAfterUpdate(() => resultRef.current)
+    }
+    saveQuizAttempt(attempt)
+    if (!isPassingQuizScore(attempt.score, attempt.total)) {
+      focusAfterUpdate(() => resultRef.current)
+    }
   }, [complete, saveQuizAttempt, score])
 
   function updateAnswer(questionId: string, optionId: string, multiple: boolean) {
@@ -128,6 +135,7 @@ export function FinalQuiz() {
     setMatchingAttempts(0)
     setLastMatchingCorrect(0)
     setMatchingFinished(false)
+    setDismissSavedCertificate(true)
     setOptionOrder(
       Object.fromEntries(
         finalQuizQuestions.map((question) => [question.id, shuffled(question.options)])
@@ -138,6 +146,29 @@ export function FinalQuiz() {
       top: 0,
       behavior: prefersReducedMotion() ? "auto" : "smooth",
     })
+  }
+
+  const passingAttempt =
+    isLoaded &&
+    (complete || !dismissSavedCertificate) &&
+    progress.quizAttempt &&
+    isPassingQuizScore(progress.quizAttempt.score, progress.quizAttempt.total)
+      ? progress.quizAttempt
+      : undefined
+
+  React.useEffect(() => {
+    if (!passingAttempt) return
+    focusAfterUpdate(() => certificateRef.current)
+  }, [passingAttempt])
+
+  if (passingAttempt) {
+    return (
+      <CompletionCertificate
+        ref={certificateRef}
+        attempt={passingAttempt}
+        onRetake={restartQuiz}
+      />
+    )
   }
 
   return (
@@ -319,12 +350,13 @@ export function FinalQuiz() {
         </div>
 
         {complete ? (
-          <Alert ref={resultRef} tabIndex={-1} className="mt-6 border-green-200 bg-green-50 text-green-950">
-            <CheckCircle2Icon aria-hidden="true" />
+          <Alert ref={resultRef} tabIndex={-1} className="mt-6 border-amber-300 bg-amber-50 text-amber-950">
+            <XCircleIcon aria-hidden="true" />
             <AlertTitle>Quiz complete</AlertTitle>
             <AlertDescription>
-              You scored {formatQuizScore(score)} out of 10. There is no pass or fail. This
-              result is stored locally in this browser.
+              You scored {formatQuizScore(score)} out of 10. A score of{" "}
+              {CERTIFICATE_PASS_PERCENTAGE}% is needed for a certificate of recognition.
+              Your result is stored locally in this browser, and you can retake the quiz.
             </AlertDescription>
           </Alert>
         ) : null}
