@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest"
 
-import { formatReflectionDownload, reflectionKey } from "@/lib/reflections"
+import {
+  formatReflectionDownload,
+  formatReflectionFile,
+  reflectionKey,
+} from "@/lib/reflections"
 
 describe("reflection helpers", () => {
   it("uses the source prompt identifier in a stable namespaced key", () => {
@@ -29,5 +33,24 @@ describe("reflection helpers", () => {
     expect(output).toContain("<script>alert('private')</script>")
     expect(output).toContain("Prompt 2\nWhat will you do next?\n\nNot answered")
     expect(output).not.toContain("<html")
+  })
+
+  it("formats learner text as a local PDF document", () => {
+    const key = reflectionKey("topic-2", "step-4", "prompt-3")
+    const options = {
+      moduleTitle: "Topic 2: The Moderator Role",
+      stepTitle: "Self-reflection",
+      moduleSlug: "topic-2",
+      stepId: "step-4",
+      prompts: [{ id: "prompt-3", prompt: "What support would help?", html: "" }],
+      reflectionDrafts: { [key]: "<script>alert('private')</script>" },
+    }
+
+    const pdf = formatReflectionFile(options, "pdf")
+    expect(pdf).toMatch(/^%PDF-1\.4/)
+    expect(pdf).toContain("Mental Health Forum Moderator Training Toolkit")
+    expect(pdf).toContain("What support would help?")
+    expect(pdf).toContain("<script>alert\\('private'\\)</script>")
+    expect(pdf).toContain("%%EOF")
   })
 })

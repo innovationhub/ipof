@@ -196,7 +196,7 @@ export function StepRenderer({
             <AccordionItem key={item.id} value={item.id}>
               <AccordionTrigger className="text-base">{item.title}</AccordionTrigger>
               <AccordionContent>
-                <SafeHtml html={item.html} />
+                <SafeHtml html={item.html} className="course-prose-accordion" />
               </AccordionContent>
             </AccordionItem>
           ))}
