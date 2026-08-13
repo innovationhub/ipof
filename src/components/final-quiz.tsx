@@ -61,6 +61,8 @@ export function FinalQuiz() {
     submitted.has(question.id)
   )
   const complete = allMultipleChoiceSubmitted && matchingFinished
+  const checkedQuestionCount = submitted.size + (matchingAttempts > 0 ? 1 : 0)
+  const totalQuestionCount = finalQuizQuestions.length + 1
   const score = quizScore(
     finalQuizQuestions,
     answers,
@@ -180,6 +182,12 @@ export function FinalQuiz() {
             const isSubmitted = submitted.has(question.id)
             const correct = isQuestionCorrect(question, selectedIds)
             const multiple = question.mode === "multiple"
+            const missedCorrectOptions =
+              multiple && !correct
+                ? question.options.filter(
+                    (option) => option.correct && !selectedIds.includes(option.id)
+                  )
+                : []
 
             return (
               <fieldset
@@ -252,6 +260,15 @@ export function FinalQuiz() {
                         <p key={optionId} className="mt-2 text-sm">{option.feedback}</p>
                       ) : null
                     })}
+                    {missedCorrectOptions.length > 0 ? (
+                      <p className="mt-2 text-sm">
+                        This question needs every appropriate response. You missed{" "}
+                        {missedCorrectOptions.length === 1
+                          ? "one correct option"
+                          : `${missedCorrectOptions.length} correct options`}
+                        .
+                      </p>
+                    ) : null}
                     <Button
                       type="button"
                       variant="outline"
@@ -276,39 +293,57 @@ export function FinalQuiz() {
             </p>
             <div className="mt-4 grid gap-5">
               {finalQuizMatches.map((match, index) => (
-                <label key={match.id} className="grid gap-2 text-sm font-medium">
-                  <span>{String.fromCharCode(97 + index)}. {match.prompt}</span>
-                  <select
-                    value={matchSelections[match.id] ?? ""}
-                    disabled={matchingFinished}
-                    onChange={(event) =>
-                      setMatchSelections((current) => ({
-                        ...current,
-                        [match.id]: event.target.value,
-                      }))
-                    }
-                    className="min-h-11 w-full rounded-lg border bg-card px-3 py-2 font-normal outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                <div
+                  key={match.id}
+                  className="grid gap-3"
+                  data-testid={`match-situation-${index + 1}`}
+                >
+                  <h2 id={`${match.id}-label`} className="text-sm font-semibold">
+                    {String.fromCharCode(97 + index)}. {match.prompt}
+                  </h2>
+                  <div
+                    role="radiogroup"
+                    aria-labelledby={`${match.id}-label`}
+                    className="grid gap-2"
                   >
-                    <option value="">Choose a response</option>
                     {matchAnswerOrder.map((answer) => (
-                      <option
+                      <label
                         key={answer.id}
-                        value={answer.id}
-                        disabled={
-                          matchSelections[match.id] !== answer.id &&
-                          Object.values(matchSelections).includes(answer.id)
-                        }
+                        className={`flex cursor-pointer items-start gap-3 rounded-lg border bg-card p-3 text-sm leading-6 transition-colors ${
+                          matchSelections[match.id] === answer.id
+                            ? "border-primary bg-primary/8"
+                            : "hover:bg-muted/70"
+                        } has-disabled:cursor-not-allowed has-disabled:opacity-55`}
                       >
-                        {answer.answer}
-                      </option>
+                        <input
+                          type="radio"
+                          name={`match-${match.id}`}
+                          value={answer.id}
+                          checked={matchSelections[match.id] === answer.id}
+                          disabled={matchingFinished}
+                          onChange={() =>
+                            setMatchSelections((current) => ({
+                              ...Object.fromEntries(
+                                Object.entries(current).filter(
+                                  ([situationId, selectedAnswerId]) =>
+                                    situationId === match.id || selectedAnswerId !== answer.id
+                                )
+                              ),
+                              [match.id]: answer.id,
+                            }))
+                          }
+                          className="mt-1 size-4 shrink-0 accent-primary"
+                        />
+                        <span className="min-w-0">{answer.answer}</span>
+                      </label>
                     ))}
-                  </select>
+                  </div>
                   {matchingFinished ? (
                     <span className="rounded-md bg-muted px-3 py-2 font-normal">
                       Correct response: {match.answer}
                     </span>
                   ) : null}
-                </label>
+                </div>
               ))}
             </div>
 
@@ -371,10 +406,7 @@ export function FinalQuiz() {
         <div>
           <h2 className="font-semibold">Progress</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            {submitted.size} of 9 multiple-choice questions checked
-          </p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Question 10: {matchingFinished ? "complete" : "not complete"}
+            {checkedQuestionCount} out of {totalQuestionCount} questions checked
           </p>
         </div>
 
