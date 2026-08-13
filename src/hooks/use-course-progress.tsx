@@ -7,6 +7,8 @@ import { getModule, topicModules } from "@/content/course"
 import { quizScoreBand } from "@/lib/analytics"
 import {
   PROGRESS_STORAGE_KEY,
+  QuizInProgress,
+  beginQuizAttempt,
   clearAllReflectionDrafts,
   clearReflectionDraft,
   completeStep,
@@ -15,6 +17,7 @@ import {
   parseProgress,
   readStoredProgress,
   resetCourseProgress,
+  saveQuizInProgress,
   setLastStep,
   setQuizAttempt,
   setReflectionDraft,
@@ -210,6 +213,14 @@ export function CourseProgressProvider({ children }: { children: React.ReactNode
     )
     updateProgress((current) => resetCourseProgress(current))
   }, [progress.completedTopicIds, track, updateProgress])
+
+  const beginQuizRetake = React.useCallback((seed: string) => {
+    updateProgress((current) => beginQuizAttempt(current, seed, new Date().toISOString()))
+  }, [updateProgress])
+
+  const saveQuizState = React.useCallback((patch: Partial<QuizInProgress>) => {
+    updateProgress((current) => saveQuizInProgress(current, patch))
+  }, [updateProgress])
 
   const value = React.useMemo<CourseProgressContextValue>(
     () => ({

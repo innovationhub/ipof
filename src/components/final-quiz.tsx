@@ -19,6 +19,7 @@ import {
   shuffled,
 } from "@/lib/final-quiz"
 import { useCourseProgress } from "@/hooks/use-course-progress"
+import { hasOpenQuizAttempt } from "@/lib/progress"
 
 type Answers = Record<string, string[]>
 type MatchSelections = Record<string, string>
@@ -32,25 +33,37 @@ function prefersReducedMotion() {
 }
 
 export function FinalQuiz() {
-  const { progress, isLoaded, saveQuizAttempt } = useCourseProgress()
-  const quizSeed = React.useId()
-  const [answers, setAnswers] = React.useState<Answers>({})
-  const [submitted, setSubmitted] = React.useState<Set<string>>(() => new Set())
-  const [matchSelections, setMatchSelections] = React.useState<MatchSelections>({})
-  const [matchingAttempts, setMatchingAttempts] = React.useState(0)
-  const [matchingFinished, setMatchingFinished] = React.useState(false)
-  const [optionOrder, setOptionOrder] = React.useState(() =>
-    Object.fromEntries(
+  const { isLoaded } = useCourseProgress()
+  if (!isLoaded) return <div className="min-h-[24rem]" aria-busy="true" />
+  return <FinalQuizContent />
+}
+
+export function FinalQuizContent() {
+  const { progress, beginQuizRetake, saveQuizState, saveQuizAttempt } = useCourseProgress()
+  const saved = progress.quizInProgress
+  const quizSeed = saved?.seed ?? ""
+  const [answers, setAnswers] = React.useState<Answers>(() => saved?.answers ?? {})
+  const [submitted, setSubmitted] = React.useState<Set<string>>(() => new Set(saved?.submittedQuestionIds ?? []))
+  const [matchSelections, setMatchSelections] = React.useState<MatchSelections>(() => saved?.matchSelections ?? {})
+  const [matchingAttempts, setMatchingAttempts] = React.useState(saved?.matchingAttempts ?? 0)
+  const [matchingFinished, setMatchingFinished] = React.useState(saved?.matchingFinished ?? false)
+  const [lastMatchingCorrect, setLastMatchingCorrect] = React.useState(saved?.lastMatchingCorrect ?? 0)
+  
+  const optionOrder = React.useMemo(
+    () => Object.fromEntries(
       finalQuizQuestions.map((question) => [
         question.id,
         shuffled(question.options, seededRandom(`${quizSeed}:${question.id}`)),
       ])
-    )
+    ),
+    [quizSeed]
   )
-  const [matchAnswerOrder, setMatchAnswerOrder] = React.useState(() =>
-    shuffled(finalQuizMatches, seededRandom(`${quizSeed}:matches`))
+
+  const matchAnswerOrder = React.useMemo(
+    () => shuffled(finalQuizMatches, seededRandom(`${quizSeed}:matches`)),
+    [quizSeed]
   )
-  const [lastMatchingCorrect, setLastMatchingCorrect] = React.useState(0)
+
   const [dismissSavedCertificate, setDismissSavedCertificate] = React.useState(false)
   const feedbackRefs = React.useRef<Record<string, HTMLDivElement | null>>({})
   const resultRef = React.useRef<HTMLDivElement>(null)
@@ -72,7 +85,7 @@ export function FinalQuiz() {
   )
 
   React.useEffect(() => {
-    if (!complete) return
+    if (!complete || progress.quizInProgress?.savedAttemptAt) return
     const attempt = {
       score,
       total: 10,
@@ -82,7 +95,23 @@ export function FinalQuiz() {
     if (!isPassingQuizScore(attempt.score, attempt.total)) {
       focusAfterUpdate(() => resultRef.current)
     }
-  }, [complete, saveQuizAttempt, score])
+  }, [complete, progress.quizInProgress?.savedAttemptAt, saveQuizAttempt, score])
+
+    React.useEffect(() => {
+      saveQuizState({
+        answers,
+        submittedQuestionIds: Array.from(submitted),
+        matchSelections,
+        matchingAttempts,
+        matchingFinished,
+        lastMatchingCorrect,
+      })
+    }, [
+      answers, submitted, matchSelections, matchingAttempts,
+      matchingFinished, lastMatchingCorrect, saveQuizState,
+    ])
+  
+
 
   function updateAnswer(questionId: string, optionId: string, multiple: boolean) {
     setAnswers((current) => {
@@ -138,21 +167,10 @@ export function FinalQuiz() {
     setLastMatchingCorrect(0)
     setMatchingFinished(false)
     setDismissSavedCertificate(true)
-    setOptionOrder(
-      Object.fromEntries(
-        finalQuizQuestions.map((question) => [question.id, shuffled(question.options)])
-      )
-    )
-    setMatchAnswerOrder(shuffled(finalQuizMatches))
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
-    })
   }
 
   const passingAttempt =
-    isLoaded &&
-    (complete || !dismissSavedCertificate) &&
+    !hasOpenQuizAttempt(progress) &&
     progress.quizAttempt &&
     isPassingQuizScore(progress.quizAttempt.score, progress.quizAttempt.total)
       ? progress.quizAttempt
@@ -162,6 +180,11 @@ export function FinalQuiz() {
     if (!passingAttempt) return
     focusAfterUpdate(() => certificateRef.current)
   }, [passingAttempt])
+
+  React.useEffect(() => {
+    if (progress.quizInProgress || passingAttempt) return
+    beginQuizRetake(crypto.randomUUID())
+  }, [progress.quizInProgress, passingAttempt, beginQuizRetake])
 
   if (passingAttempt) {
     return (
