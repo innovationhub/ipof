@@ -9,6 +9,7 @@ import {
   BookOpenIcon,
   CheckIcon,
   HomeIcon,
+  Undo2Icon,
 } from "lucide-react"
 
 import { StepRenderer } from "@/components/step-renderer"
@@ -41,13 +42,14 @@ function stepNavigationTitle(stepTitle: string, moduleTitle: string) {
 export function ModuleReader({ module }: { module: CourseModule }) {
   const router = useRouter()
   const params = useSearchParams()
-  const { progress, markStepComplete, markLastStep } = useCourseProgress()
+  const { progress, markStepComplete, markStepIncomplete, markLastStep } = useCourseProgress()
   const parsedStep = Number(params.get("step") ?? "1")
   const requestedStep = Number.isInteger(parsedStep) ? parsedStep : 1
   const stepIndex = Math.min(Math.max(requestedStep - 1, 0), module.steps.length - 1)
   const step = module.steps[stepIndex]
   const percent = modulePercent(module, progress)
   const completed = completedStepSet(progress, module.slug)
+  const stepCompleted = completed.has(step.id)
   const previousModule = getPreviousModule(module.slug)
   const nextModule = getNextModule(module.slug)
   const topicLabel = module.menuTitle.match(/^Topic \d+/)?.[0] ?? module.menuTitle
@@ -85,9 +87,17 @@ export function ModuleReader({ module }: { module: CourseModule }) {
     router.push("/")
   }
 
+  function toggleStepComplete() {
+    if (stepCompleted) {
+      markStepIncomplete(module.slug, step.id)
+      return
+    }
+    markStepComplete(module.slug, step.id)
+  }
+
   return (
-    <div className="grid min-h-dvh bg-background xl:grid-cols-[320px_minmax(0,1fr)]">
-      <aside aria-label={`${module.title} step navigation`} className="hidden border-r bg-card xl:block">
+    <div className="grid min-h-dvh bg-background 2xl:grid-cols-[320px_minmax(0,1fr)]">
+      <aside aria-label={`${module.title} step navigation`} className="hidden border-r bg-card 2xl:block">
         <div className="sticky top-0 flex max-h-dvh flex-col">
           <div className="border-b p-5">
             <Link href="/" className="text-sm font-medium text-primary-text hover:underline">
@@ -150,7 +160,7 @@ export function ModuleReader({ module }: { module: CourseModule }) {
 
       <section className="min-w-0">
         <div className="module-layout-container mx-auto max-w-6xl px-5 pt-8 pb-28 lg:px-10">
-          <div className="mb-6 rounded-xl border bg-card p-4 xl:hidden">
+          <div className="mb-6 rounded-xl border bg-card p-4 2xl:hidden">
             <Link
               href="/"
               className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary-text hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -182,14 +192,62 @@ export function ModuleReader({ module }: { module: CourseModule }) {
             >
               {module.steps.map((moduleStep, index) => (
                 <option key={moduleStep.id} value={index + 1}>
+                  {completed.has(moduleStep.id) ? "✓ " : ""}
                   {index + 1}. {moduleStep.title}
                 </option>
               ))}
             </select>
+            <ol
+              aria-label={`${module.title} step completion status`}
+              className="mt-3 max-h-72 overflow-y-auto rounded-lg border bg-background p-2"
+            >
+              {module.steps.map((moduleStep, index) => {
+                const active = index === stepIndex
+                const done = completed.has(moduleStep.id)
+                return (
+                  <li key={moduleStep.id}>
+                    <button
+                      type="button"
+                      onClick={() => setStep(index)}
+                      aria-current={active ? "step" : undefined}
+                      className={cn(
+                        "grid min-h-11 w-full grid-cols-[2rem_1fr] items-center gap-3 rounded-md px-2 py-2 text-left text-sm transition hover:bg-muted focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                        active && "bg-primary/10 text-primary-text"
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "grid size-7 place-items-center rounded-full border text-xs font-semibold",
+                          done && "border-green-600 bg-green-600 text-white",
+                          active && !done &&
+                            "border-primary-deep bg-primary text-primary-foreground"
+                        )}
+                      >
+                        {done ? <CheckIcon aria-hidden="true" /> : index + 1}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="sr-only">{moduleStep.title}. </span>
+                        <span aria-hidden="true" className="block break-words font-medium">
+                          {stepNavigationTitle(moduleStep.title, module.title)}
+                        </span>
+                        <span className="sr-only">
+                          {done ? "Completed" : active ? "Current step" : "Not completed"}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
           </div>
 
-          <div className="module-layout-grid gap-8">
-            <article className="min-w-0">
+          <div
+            className={cn(
+              "module-layout-grid gap-8",
+              step.kind === "title" && "module-layout-grid-title"
+            )}
+          >
+            <article className="module-step-heading min-w-0">
               <p className="text-sm font-semibold text-primary-text">
                 {topicLabel} <span aria-hidden="true">·</span>{" "}
                 <span className="whitespace-nowrap">Step {stepIndex + 1} of {module.steps.length}</span>
@@ -207,7 +265,7 @@ export function ModuleReader({ module }: { module: CourseModule }) {
 
             <aside
               aria-label="Learning tools"
-              className="self-start rounded-xl border border-primary/15 bg-card p-5"
+              className="module-learning-tools self-start rounded-xl border border-primary/15 bg-card p-5"
             >
               <div className="flex items-center gap-2">
                 <span className="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary-text">
@@ -234,11 +292,16 @@ export function ModuleReader({ module }: { module: CourseModule }) {
                 </Link>
                 <Button
                   type="button"
+                  variant={stepCompleted ? "outline" : "default"}
                   className="w-full"
-                  onClick={() => markStepComplete(module.slug, step.id)}
+                  onClick={toggleStepComplete}
                 >
-                  <CheckIcon data-icon="inline-start" />
-                  Mark this step complete
+                  {stepCompleted ? (
+                    <Undo2Icon data-icon="inline-start" />
+                  ) : (
+                    <CheckIcon data-icon="inline-start" />
+                  )}
+                  {stepCompleted ? "Mark this step incomplete" : "Mark this step complete"}
                 </Button>
               </div>
             </aside>
@@ -246,27 +309,41 @@ export function ModuleReader({ module }: { module: CourseModule }) {
         </div>
 
         <div className="sticky bottom-0 border-t bg-background/95 px-5 py-4 backdrop-blur lg:px-10">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+          <div className="mx-auto flex max-w-6xl flex-col gap-3 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between">
             {stepIndex > 0 ? (
-              <Button type="button" variant="outline" onClick={() => setStep(stepIndex - 1)}>
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full min-[480px]:w-auto"
+                onClick={() => setStep(stepIndex - 1)}
+              >
                 <ArrowLeftIcon data-icon="inline-start" />
                 Previous
               </Button>
             ) : previousModule ? (
               <Link
-                className={buttonVariants({ variant: "outline" })}
+                className={buttonVariants({
+                  variant: "outline",
+                  className: "w-full min-[480px]:w-auto",
+                })}
                 href={`/modules/${previousModule.slug}`}
               >
                 <ArrowLeftIcon data-icon="inline-start" />
                 Previous module
               </Link>
             ) : (
-              <Link className={buttonVariants({ variant: "outline" })} href="/">
+              <Link
+                className={buttonVariants({
+                  variant: "outline",
+                  className: "w-full min-[480px]:w-auto",
+                })}
+                href="/"
+              >
                 <HomeIcon data-icon="inline-start" />
                 Training home
               </Link>
             )}
-            <Button type="button" onClick={goNext}>
+            <Button type="button" className="w-full min-[480px]:w-auto" onClick={goNext}>
               {stepIndex < module.steps.length - 1
                 ? "Next"
                 : nextModule

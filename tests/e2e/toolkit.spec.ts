@@ -273,6 +273,76 @@ test.describe("moderator toolkit", () => {
     ).toHaveAttribute("href", /topic-1-overview\/?\?step=2/)
   })
 
+  test("allows a completed step to be marked incomplete again", async ({ page }) => {
+    const firstStepId = "PG1696930888397"
+
+    await page.goto("/modules/topic-1-overview")
+    await page.getByRole("button", { name: "Mark this step complete" }).click()
+    await expect(page.getByRole("button", { name: "Mark this step incomplete" })).toBeVisible()
+    await expect
+      .poll(() =>
+        page.evaluate(
+          ([key, stepId]) => {
+            const stored = JSON.parse(window.localStorage.getItem(key) ?? "{}")
+            return stored.completedStepIds?.["topic-1-overview"]?.includes(stepId) ?? false
+          },
+          [progressKey, firstStepId]
+        )
+      )
+      .toBe(true)
+
+    await page.getByRole("button", { name: "Mark this step incomplete" }).click()
+    await expect(page.getByRole("button", { name: "Mark this step complete" })).toBeVisible()
+    await expect
+      .poll(() =>
+        page.evaluate(
+          ([key, stepId]) => {
+            const stored = JSON.parse(window.localStorage.getItem(key) ?? "{}")
+            return stored.completedStepIds?.["topic-1-overview"]?.includes(stepId) ?? false
+          },
+          [progressKey, firstStepId]
+        )
+      )
+      .toBe(false)
+  })
+
+  test("shows completed steps in compact module navigation", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 900 })
+    await page.goto("/modules/topic-2-the-moderator-role")
+
+    const overview = page.getByLabel("Topic overview")
+    const compactStatus = page.getByRole("list", {
+      name: "Topic 2: The Moderator Role step completion status",
+    })
+    await expect(compactStatus).toBeVisible()
+    await expect(overview.locator("option").nth(0)).toHaveText(
+      "1. Topic 2: The Moderator Role"
+    )
+
+    await page.getByRole("button", { name: "Mark this step complete" }).click()
+    await expect(overview.locator("option").nth(0)).toHaveText(
+      "✓ 1. Topic 2: The Moderator Role"
+    )
+    await expect(
+      compactStatus.getByRole("button", {
+        name: /Topic 2: The Moderator Role\..*Completed/,
+      })
+    ).toBeVisible()
+
+    await overview.selectOption("3")
+    await expect(page).toHaveURL(/topic-2-the-moderator-role\/?\?step=3$/)
+    await expect(
+      compactStatus.getByRole("button", {
+        name: /Topic 2: The Moderator Role\..*Completed/,
+      })
+    ).toBeVisible()
+    await expect(
+      compactStatus.getByRole("button", {
+        name: /Topic 2: The Moderator Role - Key aspects\..*Current step/,
+      })
+    ).toBeVisible()
+  })
+
   test("recovers an invalid step query at the first learning step", async ({ page }) => {
     await page.goto("/modules/topic-1-overview?step=invalid")
 
@@ -717,6 +787,13 @@ test.describe("moderator toolkit", () => {
     await expect(accordionTrigger).toHaveAttribute("aria-expanded", "true")
     await expect(page.getByText(/Moderators play a crucial role/)).toBeVisible()
 
+    const contentTrigger = page.getByRole("button", { name: "The content" })
+    await contentTrigger.click()
+    const glossaryLink = page.getByRole("link", { name: "view the glossary of terms" })
+    await expect(glossaryLink).toHaveAttribute("href", "/glossary")
+    await glossaryLink.click()
+    await expect(page).toHaveURL(/\/glossary\/?$/)
+
     await page.goto("/modules/topic-8-encouraging-activity?step=3")
     await expect(page.getByText("Open each section below for ideas")).toBeVisible()
     await expect(page.getByText(/window on the right/i)).toHaveCount(0)
@@ -772,6 +849,27 @@ test.describe("moderator toolkit", () => {
     await expect(page.getByRole("heading", { name: "Final quiz" })).toBeVisible()
   })
 
+  test("limits private reflection answers by characters and lines", async ({ page }) => {
+    await page.goto("/modules/topic-2-the-moderator-role?step=5")
+
+    const firstPrompt = "How does this fit with your role as a moderator and understanding of the role?"
+    const firstReflection = page.getByLabel(firstPrompt)
+    await expect(firstReflection).toHaveAttribute("maxlength", "2000")
+    await expect(firstReflection).toHaveAttribute("rows", "8")
+    await expect(page.getByText("0 of 2000 characters, 0 of 25 lines").first()).toBeVisible()
+
+    await firstReflection.fill("a".repeat(2050))
+    await expect(firstReflection).toHaveValue("a".repeat(2000))
+    await expect(page.getByText("2000 of 2000 characters, 1 of 25 lines")).toBeVisible()
+
+    const tooManyLines = Array.from({ length: 30 }, (_, index) => `Line ${index + 1}`).join("\n")
+    await firstReflection.fill(tooManyLines)
+    await expect(firstReflection).toHaveValue(
+      Array.from({ length: 25 }, (_, index) => `Line ${index + 1}`).join("\n")
+    )
+    await expect(page.getByText("190 of 2000 characters, 25 of 25 lines")).toBeVisible()
+  })
+
   test("persists, exports and safely clears multiple private reflections", async ({ page }) => {
     const externalRequests: string[] = []
     page.on("request", (request) => {
@@ -799,6 +897,9 @@ test.describe("moderator toolkit", () => {
     expect(stored).toContain("Build a safer and more supportive moderation practice.")
     expect(externalRequests).toEqual([])
 
+    const formatSelect = page.getByLabel("Download format")
+    await expect(formatSelect.locator("option")).toHaveCount(2)
+
     const downloadPromise = page.waitForEvent("download")
     await page.getByRole("button", { name: "Download answers" }).click()
     const download = await downloadPromise
@@ -813,6 +914,20 @@ test.describe("moderator toolkit", () => {
     expect(downloadedText).toContain(`Prompt 1\n${firstPrompt}`)
     expect(downloadedText).toContain("<script>Private reflection</script>")
     expect(downloadedText).not.toContain("<html")
+
+    await formatSelect.selectOption("pdf")
+    const pdfDownloadPromise = page.waitForEvent("download")
+    await page.getByRole("button", { name: "Download answers" }).click()
+    const pdfDownload = await pdfDownloadPromise
+    expect(pdfDownload.suggestedFilename()).toBe(
+      "topic-2-the-moderator-role-reflection.pdf"
+    )
+    const pdfPath = await pdfDownload.path()
+    expect(pdfPath).not.toBeNull()
+    const downloadedPdf = await readFile(pdfPath as string, "latin1")
+    expect(downloadedPdf).toContain("%PDF-1.4")
+    expect(downloadedPdf).toContain("Mental Health Forum Moderator Training Toolkit")
+    expect(downloadedPdf).toContain("<script>Private reflection</script>")
 
     await page.getByRole("button", { name: "Clear this answer" }).first().click()
     const clearOneDialog = page.getByRole("dialog", {
@@ -830,7 +945,8 @@ test.describe("moderator toolkit", () => {
       "Build a safer and more supportive moderation practice."
     )
 
-    await page.getByRole("button", { name: "Mark reflection complete" }).click()
+    await expect(page.getByRole("button", { name: "Mark reflection complete" })).toHaveCount(0)
+    await page.getByRole("button", { name: "Mark this step complete" }).click()
     await page.getByRole("button", { name: "Clear all reflections" }).click()
     const clearAllDialog = page.getByRole("dialog", {
       name: "Clear all reflection answers?",
@@ -1001,6 +1117,257 @@ test.describe("moderator toolkit", () => {
     await expect(page).toHaveURL(/topic-1-overview\/?\?step=2$/)
   })
 
+  test("integrates trailing course images with nearby text across modules", async ({
+    page,
+  }) => {
+    const integratedImagePages = [
+      {
+        route: "/modules/topic-3-moderator-support?step=2",
+        text: "The moderator role can be rewarding",
+        imageSrc: "/course-assets/topic3-intro.png",
+      },
+      {
+        route: "/modules/topic-4-mental-health-on-online-forums?step=5",
+        text: "Sometimes the five ways to wellbeing are not enough",
+        imageSrc: "/course-assets/topic4-extra-help.png",
+      },
+      {
+        route: "/modules/topic-6-managing-risk?step=2",
+        text: "As a moderator, it is important to review forum activity",
+        imageSrc: "/course-assets/2yellowhands.svg",
+      },
+      {
+        route: "/modules/topic-7-managing-challenging-situations?step=2",
+        text: "Understanding what challenges may occur on forums",
+        imageSrc: "/course-assets/process.png",
+      },
+      {
+        route: "/modules/topic-9-ongoing-learning?step=2",
+        text: "The online world moves quickly",
+        imageSrc: "/course-assets/ongoing-learning-overview-page.png",
+      },
+    ]
+
+    await page.setViewportSize({ width: 1280, height: 900 })
+    for (const { route, text, imageSrc } of integratedImagePages) {
+      await page.goto(route)
+
+      const integratedContent = page
+        .locator(".course-prose-with-aside-image")
+        .filter({ has: page.locator(`img[src="${imageSrc}"]`) })
+        .first()
+      const copy = integratedContent.locator(".course-prose-copy")
+      const image = integratedContent.locator(`img[src="${imageSrc}"]`)
+
+      await expect(integratedContent).toBeVisible()
+      await expect(copy).toContainText(text)
+      await expect(image).toBeVisible()
+      await expect
+        .poll(() =>
+          integratedContent.evaluate(
+            (element) => getComputedStyle(element).gridTemplateColumns.split(" ").length
+          )
+        )
+        .toBeGreaterThan(1)
+
+      const desktopLayout = await integratedContent.evaluate((element) => {
+        const copyElement = element.querySelector(".course-prose-copy")
+        const imageElement = element.querySelector("img")
+        if (!copyElement || !imageElement) return null
+        const copyBox = copyElement.getBoundingClientRect()
+        const imageBox = imageElement.getBoundingClientRect()
+        return {
+          copyCenter: copyBox.top + copyBox.height / 2,
+          imageCenter: imageBox.top + imageBox.height / 2,
+          imageLeft: imageBox.left,
+          copyRight: copyBox.right,
+        }
+      })
+      expect(desktopLayout).not.toBeNull()
+      if (!desktopLayout) throw new Error(`Integrated desktop layout was not measured for ${route}`)
+      expect(Math.abs(desktopLayout.imageCenter - desktopLayout.copyCenter)).toBeLessThan(80)
+      expect(desktopLayout.imageLeft).toBeGreaterThan(desktopLayout.copyRight)
+    }
+
+    await page.setViewportSize({ width: 390, height: 900 })
+    await page.goto("/modules/topic-3-moderator-support?step=2")
+    const mobileContent = page.locator(".course-prose-with-aside-image").first()
+    await expect(mobileContent.locator('img[src="/course-assets/topic3-intro.png"]')).toBeVisible()
+
+    const mobileLayout = await mobileContent.evaluate((element) => {
+      const copyElement = element.querySelector(".course-prose-copy")
+      const imageElement = element.querySelector("img")
+      if (!copyElement || !imageElement) return null
+      return {
+        copyTop: copyElement.getBoundingClientRect().top,
+        imageTop: imageElement.getBoundingClientRect().top,
+      }
+    })
+    expect(mobileLayout).not.toBeNull()
+    if (!mobileLayout) throw new Error("Integrated mobile layout was not measured")
+    expect(mobileLayout.imageTop).toBeLessThan(mobileLayout.copyTop)
+  })
+
+  test("centres and enlarges module title images", async ({ page }) => {
+    const titleImagePages = [
+      {
+        route: "/modules/welcome",
+        imageSrc: "/course-assets/main-image.svg",
+        sourceWidth: 390,
+      },
+      {
+        route: "/modules/topic-1-overview",
+        imageSrc: "/course-assets/topic1-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-2-the-moderator-role",
+        imageSrc: "/course-assets/topic2-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-3-moderator-support",
+        imageSrc: "/course-assets/topic3-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-4-mental-health-on-online-forums",
+        imageSrc: "/course-assets/topic4-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-5-expressing-empathy-through-language",
+        imageSrc: "/course-assets/topic5-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-6-managing-risk",
+        imageSrc: "/course-assets/topic6-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-7-managing-challenging-situations",
+        imageSrc: "/course-assets/topic7-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-8-encouraging-activity",
+        imageSrc: "/course-assets/topic8-edit.png",
+        sourceWidth: 575,
+      },
+      {
+        route: "/modules/topic-9-ongoing-learning",
+        imageSrc: "/course-assets/topic9-edit.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/topic-10-course-summary",
+        imageSrc: "/course-assets/course-summary.png",
+        sourceWidth: 600,
+      },
+      {
+        route: "/modules/quiz-and-final-self-reflection",
+        imageSrc: "/course-assets/quiz-edit.png",
+        sourceWidth: 1000,
+      },
+    ]
+
+    await page.setViewportSize({ width: 1280, height: 900 })
+    for (const { route, imageSrc, sourceWidth } of titleImagePages) {
+      await page.goto(route)
+
+      const imageBlock = page.locator(".course-title-image").first()
+      const image = imageBlock.locator(`img[src="${imageSrc}"]`)
+      await expect(imageBlock).toBeVisible()
+      await expect(image).toBeVisible()
+
+      const layout = await imageBlock.evaluate((element) => {
+        const imageElement = element.querySelector("img")
+        const moduleGrid = element.closest(".module-layout-grid")
+        const separator = moduleGrid?.querySelector('[data-orientation="horizontal"]')
+        if (!imageElement) return null
+        if (!moduleGrid) return null
+        if (!separator) return null
+        const gridBox = moduleGrid.getBoundingClientRect()
+        const imageBox = imageElement.getBoundingClientRect()
+        const separatorBox = separator.getBoundingClientRect()
+        return {
+          gridCenter: gridBox.left + gridBox.width / 2,
+          imageCenter: imageBox.left + imageBox.width / 2,
+          imageTop: imageBox.top,
+          separatorBottom: separatorBox.bottom,
+          imageWidth: imageBox.width,
+        }
+      })
+      expect(layout).not.toBeNull()
+      if (!layout) throw new Error(`Title image layout was not measured for ${route}`)
+      expect(Math.abs(layout.imageCenter - layout.gridCenter)).toBeLessThan(2)
+      expect(layout.imageTop - layout.separatorBottom).toBeLessThan(80)
+      if (sourceWidth <= 600) expect(layout.imageWidth).toBeGreaterThan(sourceWidth)
+    }
+  })
+
+  test("uses compact line spacing for course text", async ({ page }) => {
+    await page.goto("/modules/topic-6-managing-risk?step=4")
+
+    const firstParagraph = page.getByText("A risk can be defined as:")
+    await expect(firstParagraph).toBeVisible()
+    await expect(page.getByRole("listitem").filter({ hasText: "The impact" })).toBeVisible()
+
+    const openAccordion = page.getByRole("region").filter({
+      hasText: "This could present in different ways",
+    })
+    await expect(openAccordion).toBeVisible()
+    await expect(openAccordion.locator("br")).toHaveCount(0)
+
+    const spacing = await firstParagraph.evaluate((element) => {
+      const style = getComputedStyle(element)
+      return {
+        lineHeight: Number.parseFloat(style.lineHeight),
+        marginTop: Number.parseFloat(style.marginTop),
+      }
+    })
+    expect(spacing.lineHeight).toBeLessThanOrEqual(24)
+    expect(spacing.marginTop).toBeLessThanOrEqual(12)
+
+    const accordionSpacing = await openAccordion.locator(".course-prose p").first().evaluate((element) => {
+      const style = getComputedStyle(element)
+      return {
+        lineHeight: Number.parseFloat(style.lineHeight),
+        marginTop: Number.parseFloat(style.marginTop),
+      }
+    })
+    expect(accordionSpacing.lineHeight).toBeLessThanOrEqual(24)
+    expect(accordionSpacing.marginTop).toBeLessThanOrEqual(12)
+
+    await page.getByRole("button", { name: "Triggering language/images" }).click()
+    const imageAccordion = page.getByRole("region").filter({
+      hasText: "Language and images are inappropriate",
+    })
+    await expect(imageAccordion).toBeVisible()
+    await expect(imageAccordion.locator("br")).toHaveCount(0)
+
+    const imageAccordionLayout = await imageAccordion.evaluate((element) => {
+      const paragraph = element.querySelector(".course-prose-copy p")
+      const image = element.querySelector("img")
+      if (!paragraph || !image) return null
+      const paragraphBox = paragraph.getBoundingClientRect()
+      const imageBox = image.getBoundingClientRect()
+      const panelBox = element.getBoundingClientRect()
+      return {
+        paragraphTopGap: paragraphBox.top - panelBox.top,
+        imageTop: imageBox.top,
+        paragraphTop: paragraphBox.top,
+      }
+    })
+    expect(imageAccordionLayout).not.toBeNull()
+    if (!imageAccordionLayout) {
+      throw new Error("Triggering language accordion layout was not measured")
+    }
+    expect(imageAccordionLayout.paragraphTopGap).toBeLessThan(40)
+    expect(Math.abs(imageAccordionLayout.imageTop - imageAccordionLayout.paragraphTop)).toBeLessThan(24)
+  })
+
   test("reflows at 320px, 400% zoom equivalence and 200% text size", async ({
     page,
     isMobile,
@@ -1011,16 +1378,30 @@ test.describe("moderator toolkit", () => {
       "/",
       "/modules/topic-1-overview?step=3",
       "/modules/topic-2-the-moderator-role?step=5",
+      "/modules/topic-3-moderator-support?step=2",
+      "/modules/topic-4-mental-health-on-online-forums?step=12",
+      "/modules/topic-4-mental-health-on-online-forums?step=14",
+      "/modules/topic-10-course-summary?step=5",
+      "/modules/quiz-and-final-self-reflection?step=14",
       "/resources",
       "/quiz",
       "/glossary",
       "/accessibility",
     ]
+    const viewports = [
+      { width: 320, height: 900 },
+      { width: 390, height: 900 },
+      { width: 768, height: 900 },
+      { width: 1024, height: 900 },
+      { width: 1440, height: 900 },
+    ]
 
-    await page.setViewportSize({ width: 320, height: 900 })
-    for (const route of routes) {
-      await page.goto(route)
-      await expectNoHorizontalOverflow(page)
+    for (const viewport of viewports) {
+      await page.setViewportSize(viewport)
+      for (const route of routes) {
+        await page.goto(route)
+        await expectNoHorizontalOverflow(page)
+      }
     }
 
     await page.setViewportSize({ width: 1280, height: 900 })

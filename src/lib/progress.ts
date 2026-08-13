@@ -288,6 +288,40 @@ export function completeStep(
   }
 }
 
+function uncompleteTopicAtEndpoint(
+  progress: ProgressState,
+  module: CourseModule,
+  stepId: string
+) {
+  if (!module.completionStepId || module.completionStepId !== stepId) {
+    return progress.completedTopicIds
+  }
+  return progress.completedTopicIds.filter((moduleSlug) => moduleSlug !== module.slug)
+}
+
+export function uncompleteStep(
+  progress: ProgressState,
+  module: CourseModule,
+  stepId: string
+): ProgressState {
+  const current = new Set(progress.completedStepIds[module.slug] ?? [])
+  current.delete(stepId)
+
+  const completedStepIds = { ...progress.completedStepIds }
+  if (current.size > 0) {
+    completedStepIds[module.slug] = Array.from(current)
+  } else {
+    delete completedStepIds[module.slug]
+  }
+
+  return {
+    ...progress,
+    completedStepIds,
+    completedTopicIds: uncompleteTopicAtEndpoint(progress, module, stepId),
+    lastLocation: { moduleSlug: module.slug, stepId },
+  }
+}
+
 export function setLastStep(
   progress: ProgressState,
   module: CourseModule,

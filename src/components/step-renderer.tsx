@@ -181,6 +181,12 @@ export function StepRenderer({
     )
   }
 
+  if (step.kind === "title") {
+    return withSupportingResources(
+      <SafeHtml html={step.html} className="course-title-image" />
+    )
+  }
+
   if (step.kind === "accordion" || step.kind === "slides") {
     return withSupportingResources(
       <div className="flex flex-col gap-5">
@@ -190,7 +196,7 @@ export function StepRenderer({
             <AccordionItem key={item.id} value={item.id}>
               <AccordionTrigger className="text-base">{item.title}</AccordionTrigger>
               <AccordionContent>
-                <SafeHtml html={item.html} />
+                <SafeHtml html={item.html} className="course-prose-accordion" />
               </AccordionContent>
             </AccordionItem>
           ))}
