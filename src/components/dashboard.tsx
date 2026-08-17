@@ -8,6 +8,7 @@ import {
   FileQuestionIcon,
   FileTextIcon,
   HardDriveIcon,
+  InfoIcon,
   ListChecksIcon,
   QuoteIcon,
 } from "lucide-react"
@@ -158,6 +159,12 @@ export function Dashboard() {
       description: "Open downloads, practical guidance and further reading.",
       href: "/resources",
       icon: FileTextIcon,
+    },
+    {
+      title: "About this toolkit",
+      description: "Who created the training, and how it was funded.",
+      href: "/about",
+      icon: InfoIcon,
     },
   ]
 
