@@ -1,11 +1,16 @@
+import { CERTIFICATE_DOWNLOAD_FILENAME } from './certificate';
+import { withToolkitBasePath } from "./base-path"
+
 export const CERTIFICATE_COURSE_TITLE = "Mental Health Forum Moderator Training"
 export const CERTIFICATE_PASS_PERCENTAGE = 80
+export const CERTIFICATE_AWARDING_BODY = "Improving Peer Online Forums"
 
 export type CertificateDetails = {
   courseTitle: string
   scoreLabel: string
   completedDate: string
-  illustrationSrc?: string
+  ipofLogoSrc?: string
+  lancasterLogoSrc?: string
 }
 
 export function isPassingQuizScore(score: number, total: number) {
@@ -37,13 +42,55 @@ function escapeHtml(value: string) {
   )
 }
 
+const ALLOWED_IMAGE_PREFIXES = ["data:image/svg+xml", "data:image/png;base64,"]
+
+function safeImageSrc(value: string | undefined) {
+  if (!value) return undefined
+  return ALLOWED_IMAGE_PREFIXES.some((prefix) => value.startsWith(prefix))
+    ? escapeHtml(value)
+    : undefined
+}
+
+async function embeddedImage(path: string) {
+  try {
+    const response = await fetch(withToolkitBasePath(path))
+    if (!response.ok) return undefined
+    const blob = await response.blob()
+    return await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(String(reader.result))
+      reader.onerror = () => reject(reader.error)
+      reader.readAsDataURL(blob)
+    })
+  } catch {
+    return undefined
+  }
+}
+
+export async function downloadCertificateFile(
+  details: Omit<CertificateDetails, "ipofLogoSrc" | "lancasterLogoSrc"> 
+) {
+  const [ipofLogoSrc, lancasterLogoSrc] = await Promise.all([
+    embeddedImage("/course-assets/main-image.svg"),
+    embeddedImage("/public/LULogoPositive.png"),
+  ])
+
+  const html = certificateDownloadHtml({ ...details, ipofLogoSrc, lancasterLogoSrc })
+  const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }))
+  const link = document.createElement("a")
+  link.href = url
+  link.download = CERTIFICATE_DOWNLOAD_FILENAME
+  link.click()
+  window.setTimeout(() => URL.revokeObjectURL(url), 0)
+}
+
 export function certificateDownloadHtml(details: CertificateDetails) {
   const courseTitle = escapeHtml(details.courseTitle)
   const scoreLabel = escapeHtml(details.scoreLabel)
   const completedDate = escapeHtml(details.completedDate)
-  const illustrationSrc = details.illustrationSrc?.startsWith("data:image/svg+xml")
-    ? escapeHtml(details.illustrationSrc)
-    : undefined
+  const awardingBody = escapeHtml(CERTIFICATE_AWARDING_BODY)
+  const ipofLogoSrc = safeImageSrc(details.ipofLogoSrc)
+  const lancasterLogoSrc = safeImageSrc(details.lancasterLogoSrc)
 
   return `<!doctype html>
 <html lang="en-GB">
@@ -53,33 +100,60 @@ export function certificateDownloadHtml(details: CertificateDetails) {
   <title>Certificate of recognition — ${courseTitle}</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 32px; background: #f6f8f5; color: #18252f; font: 16px/1.6 Arial, Helvetica, sans-serif; }
-    main { max-width: 960px; margin: 0 auto; border: 3px solid #004b93; background: #fff; padding: 12px; }
-    section { min-height: 600px; border: 1px solid #d9e1dd; padding: 64px; text-align: center; display: grid; align-content: center; }
-    .mark { width: 64px; height: 64px; margin: 0 auto 28px; border-radius: 50%; background: #005eb8; color: #fff; display: grid; place-items: center; font-size: 32px; }
-    .illustration { width: 186px; height: auto; margin: 0 auto 24px; }
-    .eyebrow { margin: 0 0 12px; color: #005eb8; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    h1 { max-width: 760px; margin: 0 auto; font-size: 40px; line-height: 1.2; }
-    .recognition { margin: 24px 0 0; font-size: 20px; }
-    dl { margin: 36px auto 0; padding: 24px 0; max-width: 620px; border-block: 1px solid #d9e1dd; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    dt { color: #52636e; font-size: 14px; }
-    dd { margin: 4px 0 0; font-size: 20px; font-weight: 700; }
-    .note { max-width: 620px; margin: 28px auto 0; color: #52636e; font-size: 14px; }
-    @media print { body { padding: 0; background: #fff; } main { max-width: none; } }
+    @page { size: A4 landscape; margin: 0; }
+    body {
+      margin: 0; padding: 24px; background: #eceff1; color: #18252f;
+      font: 16px/1.5 "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+    main {
+      max-width: 1120px; margin: 0 auto; background: #fff;
+      border: 3px double #18252f; padding: 8px;
+    }
+    section {
+      border: 1px solid #18252f; padding: 48px 56px 36px;
+      text-align: center; display: flex; flex-direction: column;
+      min-height: 660px;
+    }
+    h1 {
+      margin: 0; padding: 14px 0; font-size: 40px; font-weight: 400;
+      letter-spacing: .06em; text-transform: uppercase;
+      border-top: 1px solid #18252f; border-bottom: 1px solid #18252f;
+    }
+    .connective { margin: 22px 0 0; font-size: 18px; font-style: italic; }
+    .statement { margin: 10px 0 0; font-size: 28px; font-weight: 700; line-height: 1.25; }
+    .body-name { margin: 6px 0 0; font-size: 22px; font-weight: 700; }
+    .result { margin: 30px 0 0; font-size: 20px; }
+    .result strong { font-weight: 700; }
+    .date { margin: 6px 0 0; font-size: 18px; font-style: italic; }
+    .logos {
+      margin-top: auto; padding-top: 40px;
+      display: flex; align-items: flex-end; justify-content: center; gap: 72px;
+    }
+    .logos img { height: 64px; width: auto; }
+    .note {
+      max-width: 640px; margin: 28px auto 0; padding-top: 16px;
+      border-top: 1px solid #d9e1dd; color: #52636e; font-size: 13px; line-height: 1.5;
+    }
+    @media print {
+      body { padding: 0; background: #fff; }
+      main { max-width: none; border-width: 2px; }
+    }
   </style>
 </head>
 <body>
   <main>
     <section aria-labelledby="certificate-title">
-      ${illustrationSrc ? `<img class="illustration" src="${illustrationSrc}" alt="">` : ""}
-      <div class="mark" aria-hidden="true">✓</div>
-      <p class="eyebrow">Certificate of recognition</p>
-      <h1 id="certificate-title">${courseTitle}</h1>
-      <p class="recognition">This certificate recognises successful completion of the knowledge check.</p>
-      <dl>
-        <div><dt>Score</dt><dd>${scoreLabel}</dd></div>
-        <div><dt>Date completed</dt><dd>${completedDate}</dd></div>
-      </dl>
+      <h1 id="certificate-title">Certificate of recognition</h1>
+      <p class="connective">for completing the course</p>
+      <p class="statement">${courseTitle}</p>
+      <p class="connective">by</p>
+      <p class="body-name">${awardingBody}</p>
+      <p class="result">Passed with a score of <strong>${scoreLabel}</strong></p>
+      <p class="date">${completedDate}</p>
+      <div class="logos">
+        ${ipofLogoSrc ? `<img src="${ipofLogoSrc}" alt="Improving Peer Online Forums">` : ""}
+        ${lancasterLogoSrc ? `<img src="${lancasterLogoSrc}" alt="Lancaster University">` : ""}
+      </div>
       <p class="note">This certificate recognises completion of the learning toolkit. It is not a formal qualification or accreditation.</p>
     </section>
   </main>
