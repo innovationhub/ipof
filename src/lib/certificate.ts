@@ -1,5 +1,8 @@
+import { withToolkitBasePath } from "./base-path"
+
 export const CERTIFICATE_COURSE_TITLE = "Mental Health Forum Moderator Training"
 export const CERTIFICATE_PASS_PERCENTAGE = 80
+export const CERTIFICATE_DOWNLOAD_FILENAME = "mental-health-forum-moderator-training-certificate.html"
 
 export type CertificateDetails = {
   courseTitle: string
@@ -85,4 +88,32 @@ export function certificateDownloadHtml(details: CertificateDetails) {
   </main>
 </body>
 </html>`
+}
+
+export async function downloadCertificateFile(
+  details: Omit<CertificateDetails, "illustrationSrc">
+) {
+  let illustrationSrc: string | undefined
+  try {
+    const response = await fetch(withToolkitBasePath("/illustrations/2yellowhands.svg"))
+    if (response.ok) {
+      const illustrationBlob = await response.blob()
+      illustrationSrc = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = () => resolve(String(reader.result))
+        reader.onerror = () => reject(reader.error)
+        reader.readAsDataURL(illustrationBlob)
+      })
+    }
+  } catch {
+
+  }
+
+  const html = certificateDownloadHtml({ ...details, illustrationSrc })
+  const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }))
+  const link = document.createElement("a")
+  link.href = url
+  link.download = CERTIFICATE_DOWNLOAD_FILENAME
+  link.click()
+  window.setTimeout(() => URL.revokeObjectURL(url), 0)
 }
