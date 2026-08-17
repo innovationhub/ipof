@@ -1,9 +1,9 @@
-import { CERTIFICATE_DOWNLOAD_FILENAME } from './certificate';
 import { withToolkitBasePath } from "./base-path"
 
 export const CERTIFICATE_COURSE_TITLE = "Mental Health Forum Moderator Training"
 export const CERTIFICATE_PASS_PERCENTAGE = 80
 export const CERTIFICATE_AWARDING_BODY = "Improving Peer Online Forums"
+export const CERTIFICATE_DOWNLOAD_FILENAME = "mental-health-forum-moderator-training-certificate.html"
 
 export type CertificateDetails = {
   courseTitle: string
@@ -72,7 +72,7 @@ export async function downloadCertificateFile(
 ) {
   const [ipofLogoSrc, lancasterLogoSrc] = await Promise.all([
     embeddedImage("/course-assets/main-image.svg"),
-    embeddedImage("/public/LULogoPositive.png"),
+    embeddedImage("/course-assets/LULogoPositive.png"),
   ])
 
   const html = certificateDownloadHtml({ ...details, ipofLogoSrc, lancasterLogoSrc })

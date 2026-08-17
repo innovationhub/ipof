@@ -3,18 +3,16 @@
 import * as React from "react"
 import Image from "next/image"
 import {
-  AwardIcon,
   DownloadIcon,
   PrinterIcon,
   RotateCcwIcon,
-  ShieldCheckIcon,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
   CERTIFICATE_AWARDING_BODY,
   CERTIFICATE_COURSE_TITLE,
-  certificateDownloadHtml,
+  downloadCertificateFile,
   formatCertificateDate,
 } from "@/lib/certificate"
 import { formatQuizScore } from "@/lib/final-quiz"
@@ -32,37 +30,6 @@ export const CompletionCertificate = React.forwardRef<
 >(function CompletionCertificate({ attempt, onRetake }, ref) {
   const completedDate = formatCertificateDate(attempt.completedAt)
   const scoreLabel = `${formatQuizScore(attempt.score)} out of ${attempt.total}`
-
-  async function downloadCertificate() {
-    let illustrationSrc: string | undefined
-    try {
-      const response = await fetch(withToolkitBasePath("/illustrations/2yellowhands.svg"))
-      if (response.ok) {
-        const illustrationBlob = await response.blob()
-        illustrationSrc = await new Promise<string>((resolve, reject) => {
-          const reader = new FileReader()
-          reader.onload = () => resolve(String(reader.result))
-          reader.onerror = () => reject(reader.error)
-          reader.readAsDataURL(illustrationBlob)
-        })
-      }
-    } catch {
-      // The certificate remains usable if the decorative illustration cannot be embedded.
-    }
-
-    const html = certificateDownloadHtml({
-      courseTitle: CERTIFICATE_COURSE_TITLE,
-      scoreLabel,
-      completedDate,
-      illustrationSrc,
-    })
-    const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }))
-    const link = document.createElement("a")
-    link.href = url
-    link.download = "mental-health-forum-moderator-training-certificate.html"
-    link.click()
-    window.setTimeout(() => URL.revokeObjectURL(url), 0)
-  }
 
   return (
     <div className="certificate-page">
@@ -102,7 +69,7 @@ export const CompletionCertificate = React.forwardRef<
               unoptimized
             />
             <Image
-              src={withToolkitBasePath("/course-assets/lancaster-university.svg")}
+              src={withToolkitBasePath("/course-assets/LULogoPositive.png")}
               alt="Lancaster University"
               width={160}
               height={64}
@@ -120,7 +87,7 @@ export const CompletionCertificate = React.forwardRef<
       </section>
 
       <div className="certificate-actions mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
-        <Button type="button" onClick={downloadCertificate}>
+        <Button type="button" onClick={() => downloadCertificateFile({courseTitle: CERTIFICATE_COURSE_TITLE, scoreLabel, completedDate,})}>
           <DownloadIcon data-icon="inline-start" />
           Download certificate
         </Button>
