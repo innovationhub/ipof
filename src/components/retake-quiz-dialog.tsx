@@ -28,7 +28,7 @@ export function RetakeQuizDialog({
 }) {
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent>
+            <DialogContent className="sm:max-w-md">
                 <DialogHeader>
                     <DialogTitle>Retake the quiz?</DialogTitle>
                     <DialogDescription>
@@ -37,7 +37,7 @@ export function RetakeQuizDialog({
                         be able to get this certificate back.
                     </DialogDescription>
                 </DialogHeader>
-                <DialogFooter className="sm:flex-row-reverse">
+                <DialogFooter className="sm:flex-row-reverse sm:flex-wrap">
                     <Button
                         type="button"
                         variant="destructive"
