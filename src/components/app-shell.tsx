@@ -28,6 +28,7 @@ import { topicModules } from "@/content/course"
 import { useCourseProgress } from "@/hooks/use-course-progress"
 import { cn } from "@/lib/utils"
 import { modulePercent } from "@/lib/progress"
+import React from "react"
 
 const navItems = [
   { href: "/", label: "Home", icon: HomeIcon },
@@ -49,6 +50,10 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     window.addEventListener("hashchange", sync)
     return () => window.removeEventListener("hashchange", sync)
   }, [])
+
+  React.useEffect(() => {
+    setHash(window.location.hash)
+  }, [pathname])
 
   const onTopicsAnchor = pathname === "/" && hash === "#topics"
 
@@ -80,7 +85,10 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             <Link
               key={item.href}
               href={item.href}
-              onClick={onNavigate}
+              onClick={() => {
+                setHash(item.href.includes("#") ? item.href.slice(item.href.indexOf("#")) : "")
+                onNavigate?.()
+              }}
               className={cn(
                 "flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-sidebar-foreground transition hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring/60",
                 active && "bg-sidebar-accent ring-1 ring-sidebar-border"

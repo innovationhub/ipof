@@ -8,7 +8,7 @@ import {
 } from "lucide-react"
 
 import { AnalyticsResourceLink } from "@/components/analytics-resource-link"
-import { type ReactNode, useState } from "react"
+import { type ReactNode, useRef, useState } from "react"
 
 import {
   Accordion,
@@ -40,6 +40,15 @@ function ResourcePanel({
   moduleSlug: string
   resource: RenderableResource
 }) {
+  const [openValues, setOpenValues] = useState<string[]>([])
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (window.location.hash !== `#resource-${resource.id}`) return
+    setOpenValues(["accessible-version"])
+    panelRef.current?.scrollIntoView({ block: "start" })
+  }, [resource.id])
+
   const isDownload = resource.resourceKind === "local-download"
   const fileDetails = [
     resource.resourceFormat,
@@ -49,7 +58,7 @@ function ResourcePanel({
     .join(" · ")
 
   return (
-    <Alert id={`resource-${resource.id}`} className="scroll-mt-24">
+    <Alert ref={panelRef} id={`resource-${resource.id}`} className="scroll-mt-24">
       <FileTextIcon aria-hidden="true" />
       <AlertTitle>{resource.title}</AlertTitle>
       <AlertDescription className="mt-3">
@@ -74,7 +83,7 @@ function ResourcePanel({
           {resource.label ?? "Open resource"}
         </AnalyticsResourceLink>
         {resource.accessibleSummaryHtml ? (
-          <Accordion className="mt-4">
+          <Accordion className="mt-4" value={openValues} onValueChange={setOpenValues}>
             <AccordionItem value="accessible-version">
               <AccordionTrigger>Read the accessible version</AccordionTrigger>
               <AccordionContent>
