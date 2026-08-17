@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import {
   BookOpenIcon,
   FileTextIcon,
@@ -41,6 +41,16 @@ const navItems = [
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname()
   const { progress } = useCourseProgress()
+  const [hash, setHash] = useState("")
+
+  useEffect(() => {
+    const sync = () => setHash(window.location.hash)
+    sync()
+    window.addEventListener("hashchange", sync)
+    return () => window.removeEventListener("hashchange", sync)
+  }, [])
+
+  const onTopicsAnchor = pathname === "/" && hash === "#topics"
 
   return (
     <div className="flex min-h-full flex-col gap-6 bg-sidebar-blue px-4 py-5 text-sidebar-foreground">
@@ -61,9 +71,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           const Icon = item.icon
           const active =
             item.href === "/"
-              ? pathname === "/"
+              ? pathname === "/" && !onTopicsAnchor
               : item.activePrefix
-                ? pathname.startsWith(item.activePrefix)
+                ? pathname.startsWith(item.activePrefix) || onTopicsAnchor
                 : pathname.startsWith(item.href)
 
           return (
