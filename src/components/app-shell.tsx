@@ -28,6 +28,8 @@ import { topicModules } from "@/content/course"
 import { useCourseProgress } from "@/hooks/use-course-progress"
 import { cn } from "@/lib/utils"
 import { modulePercent } from "@/lib/progress"
+import Image from "next/image"
+import { withToolkitBasePath } from "@/lib/base-path"
 
 const navItems = [
   { href: "/", label: "Home", icon: HomeIcon },
@@ -42,12 +44,17 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname()
   const { progress } = useCourseProgress()
 
-  return (
+return (
     <div className="flex min-h-full flex-col gap-6 bg-sidebar-blue px-4 py-5 text-sidebar-foreground">
       <div className="flex items-start gap-3">
-        <div className="grid size-11 shrink-0 place-items-center rounded-lg bg-sidebar-accent ring-1 ring-sidebar-border">
-          <BookOpenIcon aria-hidden="true" />
-        </div>
+        <Image
+          src={withToolkitBasePath("/course-assets/main-image.svg")}
+          alt="iPOF"
+          width={44}
+          height={44}
+          className="size-11 shrink-0 object-contain"
+          unoptimized
+        />
         <div>
           <p className="text-lg font-semibold leading-6">Moderator training</p>
           <p className="mt-1 text-xs font-medium tracking-wide text-sidebar-foreground uppercase">
@@ -148,9 +155,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <header className="app-mobile-header sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-card/95 px-4 backdrop-blur lg:hidden">
         <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
-          <span className="grid size-8 place-items-center rounded-md bg-primary text-primary-foreground">
-            <BookOpenIcon aria-hidden="true" className="size-4" />
-          </span>
+          <Image
+            src={withToolkitBasePath("/course-assets/main-image.svg")}
+            alt=""
+            width={32}
+            height={32}
+            className="size-8 shrink-0 object-contain"
+            unoptimized
+          />
           <span>Moderator training</span>
         </Link>
         <Sheet open={navigationOpen} onOpenChange={setNavigationOpen}>
