@@ -6,7 +6,7 @@ import { CheckCircle2Icon, RotateCcwIcon, XCircleIcon } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { CompletionCertificate } from "@/components/completion-certificate"
-import { CERTIFICATE_PASS_PERCENTAGE, isPassingQuizScore } from "@/lib/certificate"
+import { CERTIFICATE_PASS_PERCENTAGE, isPassingQuizScore, formatCertificateDate } from "@/lib/certificate"
 import {
   finalQuizMatches,
   finalQuizMatchingMaxAttempts,
@@ -20,6 +20,7 @@ import {
 } from "@/lib/final-quiz"
 import { useCourseProgress } from "@/hooks/use-course-progress"
 import { hasOpenQuizAttempt } from "@/lib/progress"
+import { RetakeQuizDialog } from "./retake-quiz-dialog"
 
 type Answers = Record<string, string[]>
 type MatchSelections = Record<string, string>
@@ -64,7 +65,11 @@ export function FinalQuizContent() {
     [quizSeed]
   )
 
-  const [dismissSavedCertificate, setDismissSavedCertificate] = React.useState(false)
+  const [retakeDialogOpen, setRetakeDialogOpen] = React.useState(false)
+  const [certificateLabels, setCertificateLabels] = React.useState<{
+    scoreLabel: string
+    completedDate: string
+  }>()
   const feedbackRefs = React.useRef<Record<string, HTMLDivElement | null>>({})
   const resultRef = React.useRef<HTMLDivElement>(null)
   const certificateRef = React.useRef<HTMLElement>(null)
@@ -166,7 +171,11 @@ export function FinalQuizContent() {
     setMatchingAttempts(0)
     setLastMatchingCorrect(0)
     setMatchingFinished(false)
-    setDismissSavedCertificate(true)
+    beginQuizRetake(crypto.randomUUID())
+    window.scrollTo({
+      top: 0,
+      behavior: "auto",
+    })
   }
 
   const passingAttempt =
@@ -175,6 +184,16 @@ export function FinalQuizContent() {
     isPassingQuizScore(progress.quizAttempt.score, progress.quizAttempt.total)
       ? progress.quizAttempt
       : undefined
+  
+  const retakeDialog = (
+    <RetakeQuizDialog
+      open={retakeDialogOpen}
+      onOpenChange={setRetakeDialogOpen}
+      onConfirm={restartQuiz}
+      scoreLabel={certificateLabels?.scoreLabel}
+      completedDate={certificateLabels?.completedDate}
+    />
+  )
 
   React.useEffect(() => {
     if (!passingAttempt) return
@@ -188,11 +207,20 @@ export function FinalQuizContent() {
 
   if (passingAttempt) {
     return (
-      <CompletionCertificate
-        ref={certificateRef}
-        attempt={passingAttempt}
-        onRetake={restartQuiz}
-      />
+      <>
+        <CompletionCertificate
+          ref={certificateRef}
+          attempt={passingAttempt}
+          onRetake={() => {
+            setCertificateLabels({
+              scoreLabel: `${formatQuizScore(passingAttempt.score)} out of ${passingAttempt.total}`,
+              completedDate: formatCertificateDate(passingAttempt.completedAt),
+            })
+            setRetakeDialogOpen(true)
+          }}
+        />
+        {retakeDialog}
+      </>
     )
   }
 
@@ -442,6 +470,7 @@ export function FinalQuizContent() {
           </div>
         ) : null}
       </aside>
+      {retakeDialog}
     </div>
   )
 }

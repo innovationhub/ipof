@@ -7,7 +7,6 @@ import { getModule, topicModules } from "@/content/course"
 import { quizScoreBand } from "@/lib/analytics"
 import {
   PROGRESS_STORAGE_KEY,
-  QuizInProgress,
   beginQuizAttempt,
   clearAllReflectionDrafts,
   clearReflectionDraft,
@@ -25,6 +24,7 @@ import {
   writeStoredProgress,
   type ProgressState,
   type QuizAttempt,
+  type QuizInProgress,
 } from "@/lib/progress"
 
 type StorageStatus = "available" | "unavailable"
@@ -41,6 +41,8 @@ type CourseProgressContextValue = {
   clearReflection: (key: string) => void
   clearAllReflections: () => void
   saveQuizAttempt: (attempt: QuizAttempt) => void
+  beginQuizRetake: (seed: string) => void
+  saveQuizState: (patch: Partial<QuizInProgress>) => void
   resetProgress: () => void
 }
 
@@ -204,6 +206,14 @@ export function CourseProgressProvider({ children }: { children: React.ReactNode
     updateProgress((current) => setQuizAttempt(current, attempt))
   }, [updateProgress])
 
+  const beginQuizRetake = React.useCallback((seed: string) => {
+    updateProgress((current) => beginQuizAttempt(current, seed, new Date().toISOString()))
+  }, [updateProgress])
+
+  const saveQuizState = React.useCallback((patch: Partial<QuizInProgress>) => {
+    updateProgress((current) => saveQuizInProgress(current, patch))
+  }, [updateProgress])
+
   const resetProgress = React.useCallback(() => {
     const completedState = [...progress.completedTopicIds].sort().join(":") || "empty"
     track(
@@ -214,13 +224,6 @@ export function CourseProgressProvider({ children }: { children: React.ReactNode
     updateProgress((current) => resetCourseProgress(current))
   }, [progress.completedTopicIds, track, updateProgress])
 
-  const beginQuizRetake = React.useCallback((seed: string) => {
-    updateProgress((current) => beginQuizAttempt(current, seed, new Date().toISOString()))
-  }, [updateProgress])
-
-  const saveQuizState = React.useCallback((patch: Partial<QuizInProgress>) => {
-    updateProgress((current) => saveQuizInProgress(current, patch))
-  }, [updateProgress])
 
   const value = React.useMemo<CourseProgressContextValue>(
     () => ({
@@ -236,6 +239,8 @@ export function CourseProgressProvider({ children }: { children: React.ReactNode
       clearAllReflections,
       saveQuizAttempt,
       resetProgress,
+      beginQuizRetake,
+      saveQuizState,
     }),
     [
       progress,
@@ -250,6 +255,8 @@ export function CourseProgressProvider({ children }: { children: React.ReactNode
       clearAllReflections,
       saveQuizAttempt,
       resetProgress,
+      beginQuizRetake,
+      saveQuizState,
     ]
   )
 

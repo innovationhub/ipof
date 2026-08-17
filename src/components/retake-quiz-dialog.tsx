@@ -42,8 +42,8 @@ export function RetakeQuizDialog({
                         type="button"
                         variant="destructive"
                         onClick={() => {
+                            onOpenChange(false)
                             onConfirm()
-                            window.setTimeout(() => onOpenChange(false), 0)
                         }}
                     >
                         <RotateCcwIcon data-icon="inline-start" />
