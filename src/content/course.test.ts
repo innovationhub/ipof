@@ -139,6 +139,13 @@ describe("generated course content", () => {
     expect(resources.length).toBeGreaterThan(10)
     expect(resources.every((resource) => resource.moduleSlug && resource.moduleTitle)).toBe(true)
     expect(
+      resources.find((resource) => resource.url === "/downloads/five-ways-to-wellbeing.pdf")
+    ).toMatchObject({
+      moduleSlug: "topic-4-mental-health-on-online-forums",
+      sourceStepOrder: 3,
+      sourceResourceId: "PG1722412595115",
+    })
+    expect(
       resources.every(
         (resource) =>
           /^https:\/\//.test(resource.url) ||

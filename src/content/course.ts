@@ -165,6 +165,12 @@ export type CourseModule = Course["modules"][number]
 export type CourseStep = CourseModule["steps"][number]
 export type GlossaryTerm = Course["glossary"][number]
 export type CourseResource = CourseModule["resources"][number]
+export type ListedCourseResource = CourseResource & {
+  moduleTitle: string
+  moduleSlug: string
+  sourceStepOrder?: number
+  sourceResourceId?: string
+}
 
 export const modules = course.modules
 export const learningModules = course.modules.filter((module) => module.slug !== "welcome")
@@ -186,15 +192,33 @@ export function getPreviousModule(slug: string) {
 }
 
 export function allResources() {
-  const byUrl = new Map<string, CourseResource & { moduleTitle: string; moduleSlug: string }>()
+  const byUrl = new Map<string, ListedCourseResource>()
 
   for (const courseModule of modules) {
     for (const resource of courseModule.resources) {
       if (!resource.url) continue
+      const source = courseModule.steps
+        .map((step) => {
+          const supportingResource = step.supportingResources?.find(
+            (item) => item.url === resource.url
+          )
+          if (supportingResource) {
+            return {
+              stepOrder: step.order,
+              resourceId: supportingResource.id,
+            }
+          }
+          if (step.html?.includes(resource.url)) return { stepOrder: step.order }
+          return null
+        })
+        .find(Boolean)
+
       byUrl.set(`${resource.title}|${resource.url}`, {
         ...resource,
         moduleTitle: courseModule.title,
         moduleSlug: courseModule.slug,
+        sourceStepOrder: source?.stepOrder,
+        sourceResourceId: source?.resourceId,
       })
     }
   }

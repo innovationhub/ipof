@@ -1,8 +1,9 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import {
   BookOpenIcon,
   FileTextIcon,
@@ -26,10 +27,10 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { topicModules } from "@/content/course"
 import { useCourseProgress } from "@/hooks/use-course-progress"
+import { withToolkitBasePath } from "@/lib/base-path"
 import { cn } from "@/lib/utils"
 import { modulePercent } from "@/lib/progress"
-import Image from "next/image"
-import { withToolkitBasePath } from "@/lib/base-path"
+import React from "react"
 
 const navItems = [
   { href: "/", label: "Home", icon: HomeIcon },
@@ -38,13 +39,29 @@ const navItems = [
   { href: "/resources", label: "Resources", icon: FileTextIcon },
   { href: "/quiz", label: "Quiz", icon: HelpCircleIcon },
   { href: "/accessibility", label: "Accessibility", icon: InfoIcon },
+  { href: "/about", label: "About", icon: InfoIcon },
 ]
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname()
   const { progress } = useCourseProgress()
+  const [hash, setHash] = useState("")
 
-return (
+  useEffect(() => {
+    const sync = () => setHash(window.location.hash)
+    sync()
+    window.addEventListener("hashchange", sync)
+    return () => window.removeEventListener("hashchange", sync)
+  }, [])
+
+  React.useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setHash(window.location.hash))
+    return () => window.cancelAnimationFrame(frame)
+  }, [pathname])
+
+  const onTopicsAnchor = pathname === "/" && hash === "#topics"
+
+  return (
     <div className="flex min-h-full flex-col gap-6 bg-sidebar-blue px-4 py-5 text-sidebar-foreground">
       <div className="flex items-start gap-3">
         <Image
@@ -68,16 +85,19 @@ return (
           const Icon = item.icon
           const active =
             item.href === "/"
-              ? pathname === "/"
+              ? pathname === "/" && !onTopicsAnchor
               : item.activePrefix
-                ? pathname.startsWith(item.activePrefix)
+                ? pathname.startsWith(item.activePrefix) || onTopicsAnchor
                 : pathname.startsWith(item.href)
 
           return (
             <Link
               key={item.href}
               href={item.href}
-              onClick={onNavigate}
+              onClick={() => {
+                setHash(item.href.includes("#") ? item.href.slice(item.href.indexOf("#")) : "")
+                onNavigate?.()
+              }}
               className={cn(
                 "flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-sidebar-foreground transition hover:bg-sidebar-accent focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-sidebar-ring/60",
                 active && "bg-sidebar-accent ring-1 ring-sidebar-border"

@@ -8,6 +8,7 @@ import {
   FileQuestionIcon,
   FileTextIcon,
   HardDriveIcon,
+  InfoIcon,
   ListChecksIcon,
   QuoteIcon,
 } from "lucide-react"
@@ -159,6 +160,12 @@ export function Dashboard() {
       href: "/resources",
       icon: FileTextIcon,
     },
+    {
+      title: "About this toolkit",
+      description: "Who created the training, and how it was funded.",
+      href: "/about",
+      icon: InfoIcon,
+    },
   ]
 
   return (
@@ -208,7 +215,7 @@ export function Dashboard() {
         <div className="dashboard-layout-grid mx-auto max-w-7xl gap-10 px-5 py-8 lg:px-10">
           <div className="flex min-w-0 flex-col gap-10">
             <section id="topics" aria-labelledby="topics-heading" className="scroll-mt-5">
-              <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <h2 id="topics-heading" className="text-2xl font-bold">
                     Learning topics
@@ -217,7 +224,7 @@ export function Dashboard() {
                     Each topic takes about 15 minutes. You can complete them in any order.
                   </p>
                 </div>
-                <ResetProgressDialog />
+                <ResetProgressDialog className="self-start sm:self-center" />
               </div>
               <div className="overflow-hidden rounded-xl border bg-card">
                 {topicModules.map((module) => (

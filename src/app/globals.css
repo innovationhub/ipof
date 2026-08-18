@@ -110,6 +110,7 @@
   }
   html {
     @apply font-sans;
+    scrollbar-gutter: stable;
   }
   h1,
   h2,
@@ -129,6 +130,10 @@
 
   ::selection {
     @apply bg-primary/20 text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
 
@@ -326,6 +331,8 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
+    scrollbar-gutter: stable;
+
   }
 
   *,
