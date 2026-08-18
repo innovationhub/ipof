@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CheckCircle2Icon, RotateCcwIcon, XCircleIcon } from "lucide-react"
+import { AlertTriangleIcon, CheckCircle2Icon, RotateCcwIcon, XCircleIcon } from "lucide-react"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -27,10 +27,6 @@ type MatchSelections = Record<string, string>
 
 function focusAfterUpdate(getElement: () => HTMLElement | null) {
   window.requestAnimationFrame(() => getElement()?.focus())
-}
-
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
 }
 
 export function FinalQuiz() {
@@ -64,12 +60,12 @@ export function FinalQuizContent() {
     () => shuffled(finalQuizMatches, seededRandom(`${quizSeed}:matches`)),
     [quizSeed]
   )
-
   const [retakeDialogOpen, setRetakeDialogOpen] = React.useState(false)
   const [certificateLabels, setCertificateLabels] = React.useState<{
     scoreLabel: string
     completedDate: string
   }>()
+  const [reviewingCompletedAnswers, setReviewingCompletedAnswers] = React.useState(false)
   const feedbackRefs = React.useRef<Record<string, HTMLDivElement | null>>({})
   const resultRef = React.useRef<HTMLDivElement>(null)
   const certificateRef = React.useRef<HTMLElement>(null)
@@ -172,6 +168,7 @@ export function FinalQuizContent() {
     setLastMatchingCorrect(0)
     setMatchingFinished(false)
     beginQuizRetake(crypto.randomUUID())
+    setReviewingCompletedAnswers(false)
     window.scrollTo({
       top: 0,
       behavior: "auto",
@@ -179,6 +176,7 @@ export function FinalQuizContent() {
   }
 
   const passingAttempt =
+    !reviewingCompletedAnswers &&
     !hasOpenQuizAttempt(progress) &&
     progress.quizAttempt &&
     isPassingQuizScore(progress.quizAttempt.score, progress.quizAttempt.total)
@@ -218,6 +216,14 @@ export function FinalQuizContent() {
             })
             setRetakeDialogOpen(true)
           }}
+          onReviewAnswers={
+            complete
+              ? () => {
+                  setReviewingCompletedAnswers(true)
+                  focusAfterUpdate(() => resultRef.current)
+                }
+              : undefined
+          }
         />
         {retakeDialog}
       </>
@@ -436,8 +442,20 @@ export function FinalQuizContent() {
         </div>
 
         {complete ? (
-          <Alert ref={resultRef} tabIndex={-1} className="mt-6 border-amber-300 bg-amber-50 text-amber-950">
-            <XCircleIcon aria-hidden="true" />
+          <Alert
+            ref={resultRef}
+            tabIndex={-1}
+            className={`mt-6 ${
+              isPassingQuizScore(score, 10)
+                ? "border-green-200 bg-green-50 text-green-950"
+                : "border-amber-300 bg-amber-50 text-amber-950"
+            }`}
+          >
+            {isPassingQuizScore(score, 10) ? (
+              <CheckCircle2Icon aria-hidden="true" />
+            ) : (
+              <AlertTriangleIcon aria-hidden="true" />
+            )}
             <AlertTitle>Quiz complete</AlertTitle>
             <AlertDescription>
               You scored {formatQuizScore(score)} out of 10. A score of{" "}

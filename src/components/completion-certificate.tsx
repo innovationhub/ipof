@@ -4,6 +4,7 @@ import * as React from "react"
 import Image from "next/image"
 import {
   DownloadIcon,
+  ListChecksIcon,
   PrinterIcon,
   RotateCcwIcon,
 } from "lucide-react"
@@ -22,12 +23,13 @@ import type { QuizAttempt } from "@/lib/progress"
 type CompletionCertificateProps = {
   attempt: QuizAttempt
   onRetake: () => void
+  onReviewAnswers?: () => void
 }
 
 export const CompletionCertificate = React.forwardRef<
   HTMLElement,
   CompletionCertificateProps
->(function CompletionCertificate({ attempt, onRetake }, ref) {
+>(function CompletionCertificate({ attempt, onRetake, onReviewAnswers }, ref) {
   const completedDate = formatCertificateDate(attempt.completedAt)
   const scoreLabel = `${formatQuizScore(attempt.score)} out of ${attempt.total}`
 
@@ -95,6 +97,12 @@ export const CompletionCertificate = React.forwardRef<
           <PrinterIcon data-icon="inline-start" />
           Print or save as PDF
         </Button>
+        {onReviewAnswers ? (
+          <Button type="button" variant="outline" onClick={onReviewAnswers}>
+            <ListChecksIcon data-icon="inline-start" />
+            Review answers
+          </Button>
+        ) : null}
         <Button type="button" variant="ghost" onClick={onRetake}>
           <RotateCcwIcon data-icon="inline-start" />
           Retake quiz

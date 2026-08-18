@@ -593,11 +593,17 @@ test.describe("moderator toolkit", () => {
     await expect(page.getByRole("heading", { name: "Resources", exact: true })).toBeVisible()
     await expect(page.getByRole("heading", { name: "Downloads" })).toBeVisible()
     await expect(page.getByRole("heading", { name: "Further reading" })).toBeVisible()
+    await expect(page.getByRole("navigation", { name: "Page scroller" })).toHaveCount(0)
     await expect(page.getByRole("link", { name: /Topic/ }).first()).toBeVisible()
     const localDownload = page
       .getByRole("listitem")
       .filter({ hasText: "Five Ways to Wellbeing" })
     await expect(localDownload).toContainText("PDF · 367 KB")
+    const sourceTopicLink = localDownload.getByRole("link", { name: /Topic 4/ })
+    await expect(sourceTopicLink).toHaveAttribute(
+      "href",
+      /\/modules\/topic-4-mental-health-on-online-forums\/?\?step=3#resource-PG1722412595115$/
+    )
     await expect(localDownload.getByRole("link", { name: "Download" })).toHaveAttribute(
       "href",
       "/downloads/five-ways-to-wellbeing.pdf"
@@ -1075,6 +1081,17 @@ test.describe("moderator toolkit", () => {
         )
       )
       .toBe(true)
+
+    await page.getByRole("button", { name: "Review answers" }).click()
+    await expect(page.locator("fieldset")).toHaveCount(10)
+    const quizCompleteAlert = page
+      .locator('[data-slot="alert"]')
+      .filter({ hasText: "You scored 10 out of 10" })
+    await expect(quizCompleteAlert).toBeFocused()
+    await expect(quizCompleteAlert).toContainText("You scored 10 out of 10")
+    await expect(page.locator("fieldset").first().getByRole("heading", { name: "Correct" }))
+      .toBeVisible()
+    await expect(certificate).toHaveCount(0)
 
     await expectNoAccessibilityViolations(page)
     const stored = await page.evaluate((key) => window.localStorage.getItem(key), progressKey)
