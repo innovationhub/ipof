@@ -1,0 +1,3 @@
+AuthType Cosign
+CosignProtected On
+require group iss-innovation
