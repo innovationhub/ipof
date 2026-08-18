@@ -37,6 +37,7 @@ const navItems = [
   { href: "/resources", label: "Resources", icon: FileTextIcon },
   { href: "/quiz", label: "Quiz", icon: HelpCircleIcon },
   { href: "/accessibility", label: "Accessibility", icon: InfoIcon },
+  { href: "/about", label: "About", icon: InfoIcon },
 ]
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
