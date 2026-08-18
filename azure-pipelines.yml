@@ -85,4 +85,4 @@ stages:
                     AdminUserName: '$(itpibuild-UserName)'
                     AdminPassword: '$(itpibuild-Password)'
                     SourcePath: '$(Pipeline.Workspace)\ipof'
-                    TargetPath: '\\www\sites\itpi\ipof'
+                    TargetPath: '\\www\iss\sites\itpi\ipof'
