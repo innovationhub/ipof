@@ -53,7 +53,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   }, [])
 
   React.useEffect(() => {
-    setHash(window.location.hash)
+    const frame = window.requestAnimationFrame(() => setHash(window.location.hash))
+    return () => window.cancelAnimationFrame(frame)
   }, [pathname])
 
   const onTopicsAnchor = pathname === "/" && hash === "#topics"

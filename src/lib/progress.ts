@@ -25,6 +25,18 @@ export type QuizAttempt = {
   completedAt: string
 }
 
+export type QuizInProgress = {
+  startedAt: string
+  seed: string
+  answers: Record<string, string[]>
+  submittedQuestionIds: string[]
+  matchSelections: Record<string, string>
+  matchingAttempts: number
+  matchingFinished: boolean
+  lastMatchingCorrect: number
+  savedAttemptAt?: string
+}
+
 export type ProgressState = {
   schemaVersion: typeof PROGRESS_SCHEMA_VERSION
   toolkitVersion: string
@@ -36,6 +48,7 @@ export type ProgressState = {
   }
   reflectionDrafts: Record<string, string>
   quizAttempt?: QuizAttempt
+  quizInProgress?: QuizInProgress
 }
 
 export type StoredProgressResult = {
@@ -83,6 +96,48 @@ function stringArrayRecord(value: unknown): Record<string, string[]> {
         ),
       ])
   )
+}
+
+function stringList(value: unknown): string[] {
+  if (!Array.isArray(value)) return []
+  return Array.from(new Set(value.filter((entry): entry is string => typeof entry === "string")))
+}
+
+function answerRecord(value: unknown): Record<string, string[]> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {}
+  return Object.fromEntries(
+    Object.entries(value)
+      .filter(([, item]) => Array.isArray(item))
+      .map(([key, item]) => [key, stringList(item)])
+  )
+}
+
+function quizInProgress(value: unknown): QuizInProgress | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined
+  const candidate = value as Partial<QuizInProgress>
+  if (
+    typeof candidate.startedAt !== "string" ||
+    typeof candidate.seed !== "string" ||
+    typeof candidate.matchingAttempts !== "number" ||
+    !Number.isFinite(candidate.matchingAttempts) ||
+    typeof candidate.matchingFinished !== "boolean" ||
+    typeof candidate.lastMatchingCorrect !== "number" ||
+    !Number.isFinite(candidate.lastMatchingCorrect)
+  ) {
+    return undefined
+  }
+
+  return {
+    startedAt: candidate.startedAt,
+    seed: candidate.seed,
+    answers: answerRecord(candidate.answers),
+    submittedQuestionIds: stringList(candidate.submittedQuestionIds),
+    matchSelections: stringRecord(candidate.matchSelections),
+    matchingAttempts: candidate.matchingAttempts,
+    matchingFinished: candidate.matchingFinished,
+    lastMatchingCorrect: candidate.lastMatchingCorrect,
+    savedAttemptAt: typeof candidate.savedAttemptAt === "string" ? candidate.savedAttemptAt : undefined,
+  }
 }
 
 function quizAttempt(value: unknown): QuizAttempt | undefined {
@@ -174,6 +229,7 @@ function decodedProgress(value: string | null): StoredProgressResult {
       lastLocation,
       reflectionDrafts: stringRecord(candidate.reflectionDrafts),
       quizAttempt: quizAttempt(candidate.quizAttempt),
+      quizInProgress: quizInProgress(candidate.quizInProgress),
     },
     migrated: legacy,
     notice: legacy ? "Saved progress was updated to the current storage format." : undefined,
@@ -200,6 +256,39 @@ export function readStoredProgress(storage: ProgressStorage): StoredProgressResu
         ? result.notice
         : "Saved progress was updated to the current storage format.",
   }
+}
+
+export function beginQuizAttempt(
+  progress: ProgressState,
+  seed: string,
+  startedAt: string,
+): ProgressState {
+  const { quizAttempt: _discarded, ...rest } = progress
+  return {
+    ...rest,
+    quizInProgress: {
+      startedAt,
+      seed,
+      answers: {},
+      submittedQuestionIds: [],
+      matchSelections: {},
+      matchingAttempts: 0,
+      matchingFinished: false,
+      lastMatchingCorrect: 0,
+    },
+  }
+}
+
+export function saveQuizInProgress(
+  progress: ProgressState,
+  patch: Partial<QuizInProgress>
+): ProgressState {
+  if (!progress.quizInProgress) return progress
+  return { ...progress, quizInProgress: { ...progress.quizInProgress, ...patch } }
+}
+
+export function hasOpenQuizAttempt(progress: ProgressState) {
+  return progress.quizInProgress !== undefined && progress.quizInProgress.savedAttemptAt === undefined
 }
 
 export function writeStoredProgress(
@@ -368,6 +457,7 @@ export function setQuizAttempt(progress: ProgressState, attempt: QuizAttempt): P
   return {
     ...progress,
     quizAttempt: attempt,
+    quizInProgress: progress.quizInProgress ? { ...progress.quizInProgress, savedAttemptAt: attempt.completedAt } : undefined,
   }
 }
 

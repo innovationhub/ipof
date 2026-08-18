@@ -8,7 +8,7 @@ import {
 } from "lucide-react"
 
 import { AnalyticsResourceLink } from "@/components/analytics-resource-link"
-import { type ReactNode, useRef, useState } from "react"
+import { type ReactNode, useEffect, useRef, useState } from "react"
 
 import {
   Accordion,
@@ -45,8 +45,11 @@ function ResourcePanel({
 
   useEffect(() => {
     if (window.location.hash !== `#resource-${resource.id}`) return
-    setOpenValues(["accessible-version"])
-    panelRef.current?.scrollIntoView({ block: "start" })
+    const frame = window.requestAnimationFrame(() => {
+      setOpenValues(["accessible-version"])
+      panelRef.current?.scrollIntoView({ block: "start" })
+    })
+    return () => window.cancelAnimationFrame(frame)
   }, [resource.id])
 
   const isDownload = resource.resourceKind === "local-download"

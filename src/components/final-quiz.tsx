@@ -6,7 +6,7 @@ import { AlertTriangleIcon, CheckCircle2Icon, RotateCcwIcon, XCircleIcon } from 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { CompletionCertificate } from "@/components/completion-certificate"
-import { CERTIFICATE_PASS_PERCENTAGE, isPassingQuizScore } from "@/lib/certificate"
+import { CERTIFICATE_PASS_PERCENTAGE, isPassingQuizScore, formatCertificateDate } from "@/lib/certificate"
 import {
   finalQuizMatches,
   finalQuizMatchingMaxAttempts,
@@ -19,6 +19,8 @@ import {
   shuffled,
 } from "@/lib/final-quiz"
 import { useCourseProgress } from "@/hooks/use-course-progress"
+import { hasOpenQuizAttempt } from "@/lib/progress"
+import { RetakeQuizDialog } from "./retake-quiz-dialog"
 
 type Answers = Record<string, string[]>
 type MatchSelections = Record<string, string>
@@ -27,31 +29,42 @@ function focusAfterUpdate(getElement: () => HTMLElement | null) {
   window.requestAnimationFrame(() => getElement()?.focus())
 }
 
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+export function FinalQuiz() {
+  const { isLoaded } = useCourseProgress()
+  if (!isLoaded) return <div className="min-h-[24rem]" aria-busy="true" />
+  return <FinalQuizContent />
 }
 
-export function FinalQuiz() {
-  const { progress, isLoaded, saveQuizAttempt } = useCourseProgress()
-  const quizSeed = React.useId()
-  const [answers, setAnswers] = React.useState<Answers>({})
-  const [submitted, setSubmitted] = React.useState<Set<string>>(() => new Set())
-  const [matchSelections, setMatchSelections] = React.useState<MatchSelections>({})
-  const [matchingAttempts, setMatchingAttempts] = React.useState(0)
-  const [matchingFinished, setMatchingFinished] = React.useState(false)
-  const [optionOrder, setOptionOrder] = React.useState(() =>
-    Object.fromEntries(
+export function FinalQuizContent() {
+  const { progress, beginQuizRetake, saveQuizState, saveQuizAttempt } = useCourseProgress()
+  const saved = progress.quizInProgress
+  const quizSeed = saved?.seed ?? ""
+  const [answers, setAnswers] = React.useState<Answers>(() => saved?.answers ?? {})
+  const [submitted, setSubmitted] = React.useState<Set<string>>(() => new Set(saved?.submittedQuestionIds ?? []))
+  const [matchSelections, setMatchSelections] = React.useState<MatchSelections>(() => saved?.matchSelections ?? {})
+  const [matchingAttempts, setMatchingAttempts] = React.useState(saved?.matchingAttempts ?? 0)
+  const [matchingFinished, setMatchingFinished] = React.useState(saved?.matchingFinished ?? false)
+  const [lastMatchingCorrect, setLastMatchingCorrect] = React.useState(saved?.lastMatchingCorrect ?? 0)
+  
+  const optionOrder = React.useMemo(
+    () => Object.fromEntries(
       finalQuizQuestions.map((question) => [
         question.id,
         shuffled(question.options, seededRandom(`${quizSeed}:${question.id}`)),
       ])
-    )
+    ),
+    [quizSeed]
   )
-  const [matchAnswerOrder, setMatchAnswerOrder] = React.useState(() =>
-    shuffled(finalQuizMatches, seededRandom(`${quizSeed}:matches`))
+
+  const matchAnswerOrder = React.useMemo(
+    () => shuffled(finalQuizMatches, seededRandom(`${quizSeed}:matches`)),
+    [quizSeed]
   )
-  const [lastMatchingCorrect, setLastMatchingCorrect] = React.useState(0)
-  const [dismissSavedCertificate, setDismissSavedCertificate] = React.useState(false)
+  const [retakeDialogOpen, setRetakeDialogOpen] = React.useState(false)
+  const [certificateLabels, setCertificateLabels] = React.useState<{
+    scoreLabel: string
+    completedDate: string
+  }>()
   const [reviewingCompletedAnswers, setReviewingCompletedAnswers] = React.useState(false)
   const feedbackRefs = React.useRef<Record<string, HTMLDivElement | null>>({})
   const resultRef = React.useRef<HTMLDivElement>(null)
@@ -73,7 +86,7 @@ export function FinalQuiz() {
   )
 
   React.useEffect(() => {
-    if (!complete) return
+    if (!complete || progress.quizInProgress?.savedAttemptAt) return
     const attempt = {
       score,
       total: 10,
@@ -83,7 +96,23 @@ export function FinalQuiz() {
     if (!isPassingQuizScore(attempt.score, attempt.total)) {
       focusAfterUpdate(() => resultRef.current)
     }
-  }, [complete, saveQuizAttempt, score])
+  }, [complete, progress.quizInProgress?.savedAttemptAt, saveQuizAttempt, score])
+
+    React.useEffect(() => {
+      saveQuizState({
+        answers,
+        submittedQuestionIds: Array.from(submitted),
+        matchSelections,
+        matchingAttempts,
+        matchingFinished,
+        lastMatchingCorrect,
+      })
+    }, [
+      answers, submitted, matchSelections, matchingAttempts,
+      matchingFinished, lastMatchingCorrect, saveQuizState,
+    ])
+  
+
 
   function updateAnswer(questionId: string, optionId: string, multiple: boolean) {
     setAnswers((current) => {
@@ -138,49 +167,66 @@ export function FinalQuiz() {
     setMatchingAttempts(0)
     setLastMatchingCorrect(0)
     setMatchingFinished(false)
-    setDismissSavedCertificate(true)
+    beginQuizRetake(crypto.randomUUID())
     setReviewingCompletedAnswers(false)
-    setOptionOrder(
-      Object.fromEntries(
-        finalQuizQuestions.map((question) => [question.id, shuffled(question.options)])
-      )
-    )
-    setMatchAnswerOrder(shuffled(finalQuizMatches))
     window.scrollTo({
       top: 0,
-      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      behavior: "auto",
     })
   }
 
   const passingAttempt =
-    isLoaded &&
     !reviewingCompletedAnswers &&
-    (complete || !dismissSavedCertificate) &&
+    !hasOpenQuizAttempt(progress) &&
     progress.quizAttempt &&
     isPassingQuizScore(progress.quizAttempt.score, progress.quizAttempt.total)
       ? progress.quizAttempt
       : undefined
+  
+  const retakeDialog = (
+    <RetakeQuizDialog
+      open={retakeDialogOpen}
+      onOpenChange={setRetakeDialogOpen}
+      onConfirm={restartQuiz}
+      scoreLabel={certificateLabels?.scoreLabel}
+      completedDate={certificateLabels?.completedDate}
+    />
+  )
 
   React.useEffect(() => {
     if (!passingAttempt) return
     focusAfterUpdate(() => certificateRef.current)
   }, [passingAttempt])
 
+  React.useEffect(() => {
+    if (progress.quizInProgress || passingAttempt) return
+    beginQuizRetake(crypto.randomUUID())
+  }, [progress.quizInProgress, passingAttempt, beginQuizRetake])
+
   if (passingAttempt) {
     return (
-      <CompletionCertificate
-        ref={certificateRef}
-        attempt={passingAttempt}
-        onRetake={restartQuiz}
-        onReviewAnswers={
-          complete
-            ? () => {
-                setReviewingCompletedAnswers(true)
-                focusAfterUpdate(() => resultRef.current)
-              }
-            : undefined
-        }
-      />
+      <>
+        <CompletionCertificate
+          ref={certificateRef}
+          attempt={passingAttempt}
+          onRetake={() => {
+            setCertificateLabels({
+              scoreLabel: `${formatQuizScore(passingAttempt.score)} out of ${passingAttempt.total}`,
+              completedDate: formatCertificateDate(passingAttempt.completedAt),
+            })
+            setRetakeDialogOpen(true)
+          }}
+          onReviewAnswers={
+            complete
+              ? () => {
+                  setReviewingCompletedAnswers(true)
+                  focusAfterUpdate(() => resultRef.current)
+                }
+              : undefined
+          }
+        />
+        {retakeDialog}
+      </>
     )
   }
 
@@ -442,6 +488,7 @@ export function FinalQuiz() {
           </div>
         ) : null}
       </aside>
+      {retakeDialog}
     </div>
   )
 }

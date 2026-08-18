@@ -110,6 +110,7 @@
   }
   html {
     @apply font-sans;
+    scrollbar-gutter: stable;
   }
   h1,
   h2,
@@ -330,6 +331,8 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
+    scrollbar-gutter: stable;
+
   }
 
   *,
