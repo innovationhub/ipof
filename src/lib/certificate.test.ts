@@ -28,6 +28,9 @@ describe("completion certificate", () => {
       completedDate: "11 August 2026",
     })
 
+    expect(html).toContain("Certificate of recognition")
+    expect(html).toContain("Improving Peer Online Forums")
+    expect(html).toContain("Passed with a score of")
     expect(html).toContain("<!doctype html>")
     expect(html).toContain("Course &lt;name&gt;")
     expect(html).not.toContain("Course <name>")
@@ -38,7 +41,7 @@ describe("completion certificate", () => {
         courseTitle: "Course",
         scoreLabel: "8 out of 10",
         completedDate: "11 August 2026",
-        illustrationSrc: "javascript:alert(1)",
+        ipofLogoSrc: "javascript:alert(1)",
       })
     ).not.toContain("javascript:alert")
   })
