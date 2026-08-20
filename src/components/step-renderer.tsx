@@ -8,7 +8,7 @@ import {
 } from "lucide-react"
 
 import { AnalyticsResourceLink } from "@/components/analytics-resource-link"
-import { type ReactNode, useEffect, useRef, useState } from "react"
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react"
 
 import {
   Accordion,
@@ -42,15 +42,45 @@ function ResourcePanel({
 }) {
   const [openValues, setOpenValues] = useState<string[]>([])
   const panelRef = useRef<HTMLDivElement>(null)
+  const resourceHash = `#resource-${resource.id}`
+
+  const openAccessibleVersion = useCallback(
+    ({ updateHash = false }: { updateHash?: boolean } = {}) => {
+      setOpenValues(["accessible-version"])
+      if (updateHash && window.location.hash !== resourceHash) {
+        window.history.pushState(null, "", resourceHash)
+      }
+      window.requestAnimationFrame(() => {
+        panelRef.current?.scrollIntoView({ block: "start" })
+      })
+    },
+    [resourceHash]
+  )
 
   useEffect(() => {
-    if (window.location.hash !== `#resource-${resource.id}`) return
-    const frame = window.requestAnimationFrame(() => {
-      setOpenValues(["accessible-version"])
-      panelRef.current?.scrollIntoView({ block: "start" })
-    })
-    return () => window.cancelAnimationFrame(frame)
-  }, [resource.id])
+    function openFromHash() {
+      if (window.location.hash === resourceHash) openAccessibleVersion()
+    }
+
+    openFromHash()
+    window.addEventListener("hashchange", openFromHash)
+    return () => window.removeEventListener("hashchange", openFromHash)
+  }, [openAccessibleVersion, resourceHash])
+
+  useEffect(() => {
+    function openFromSamePageLink(event: globalThis.MouseEvent) {
+      const target = event.target
+      if (!(target instanceof Element)) return
+      const link = target.closest<HTMLAnchorElement>(`a[href="${resourceHash}"]`)
+      if (!link) return
+
+      event.preventDefault()
+      openAccessibleVersion({ updateHash: true })
+    }
+
+    document.addEventListener("click", openFromSamePageLink)
+    return () => document.removeEventListener("click", openFromSamePageLink)
+  }, [openAccessibleVersion, resourceHash])
 
   const isDownload = resource.resourceKind === "local-download"
   const fileDetails = [

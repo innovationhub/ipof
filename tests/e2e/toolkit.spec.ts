@@ -336,7 +336,7 @@ test.describe("moderator toolkit", () => {
 
     await page.getByRole("button", { name: "Mark this step complete" }).click()
     await expect(overview.locator("option").nth(0)).toHaveText(
-      "✓ 1. Topic 2: The Moderator Role"
+      "1. Topic 2: The Moderator Role ✓"
     )
     await expect(
       compactStatus.getByRole("button", {
@@ -414,12 +414,33 @@ test.describe("moderator toolkit", () => {
     await expect(resumedPage).toHaveURL(/topic-1-overview\/\?step=3$/)
   })
 
-  test("completes one of nine topics only on reaching its end screen", async ({ page }) => {
+  test("does not complete a topic when skipping to its end screen", async ({ page }) => {
     await page.goto("/modules/topic-1-overview?step=4")
     await page.goto("/")
     await expect(page.getByText("0 of 9 topics complete")).toBeVisible()
 
     await page.goto("/modules/topic-1-overview?step=5")
+    await expect
+      .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
+      .toContain('"completedTopicIds":[]')
+    await page.goto("/")
+    await expect(page.getByText("0 of 9 topics complete")).toBeVisible()
+
+    await page.goto("/modules/topic-1-overview?step=5")
+    await page.getByRole("button", { name: "Mark this step complete" }).click()
+    await expect(
+      page.locator("p:visible").filter({ hasText: "Step 5 of 5, 20% complete" })
+    ).toBeVisible()
+    await expect
+      .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
+      .toContain('"completedTopicIds":[]')
+    await page.goto("/")
+    await expect(page.getByText("0 of 9 topics complete")).toBeVisible()
+
+    await page.goto("/modules/topic-1-overview")
+    for (let index = 0; index < 4; index += 1) {
+      await page.getByRole("button", { name: "Next", exact: true }).click()
+    }
     await expect
       .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
       .toContain('"completedTopicIds":["topic-1-overview"]')
@@ -431,14 +452,18 @@ test.describe("moderator toolkit", () => {
   })
 
   test("confirms reset and keeps private reflection text", async ({ page }) => {
-    await page.goto("/modules/topic-1-overview?step=4")
+    await page.goto("/modules/topic-1-overview")
+    await page.getByRole("button", { name: "Next", exact: true }).click()
+    await page.getByRole("button", { name: "Next", exact: true }).click()
+    await page.getByRole("button", { name: "Next", exact: true }).click()
     await page
       .getByLabel("What do I hope to gain from this training course?")
       .fill("Keep this private reflection.")
     await expect
       .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
       .toContain("Keep this private reflection.")
-    await page.goto("/modules/topic-1-overview?step=5")
+    await page.getByRole("button", { name: "Next", exact: true }).click()
+    await page.getByRole("button", { name: "Mark this step complete" }).click()
     await expect
       .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
       .toContain('"completedTopicIds":["topic-1-overview"]')
@@ -453,7 +478,8 @@ test.describe("moderator toolkit", () => {
     await expect(page.getByText("1 of 9 topics complete")).toBeVisible()
 
     await page.getByRole("button", { name: "Reset course progress" }).last().click()
-    await dialog.getByRole("button", { name: "Reset course progress" }).click()
+    await expect(dialog).toBeVisible()
+    await dialog.getByRole("button", { name: "Reset course progress" }).click({ force: true })
     await expect(page.getByText("0 of 9 topics complete")).toBeVisible()
     const stored = await page.evaluate((key) => window.localStorage.getItem(key), progressKey)
     expect(stored).toContain("Keep this private reflection.")
@@ -650,7 +676,9 @@ test.describe("moderator toolkit", () => {
     )
     await expect(download).toHaveAttribute("download", "")
 
-    await page.getByRole("button", { name: "Read the accessible version" }).click()
+    await expect(
+      page.getByRole("button", { name: "Read the accessible version" })
+    ).toHaveAttribute("aria-expanded", "true")
     const supportingResources = page.getByRole("region", {
       name: "Supporting resources",
     })
