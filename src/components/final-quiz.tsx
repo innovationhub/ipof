@@ -1,7 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { AlertTriangleIcon, CheckCircle2Icon, RotateCcwIcon, XCircleIcon } from "lucide-react"
+import {
+  AlertTriangleIcon,
+  AwardIcon,
+  CheckCircle2Icon,
+  RotateCcwIcon,
+  XCircleIcon,
+} from "lucide-react"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -27,6 +33,16 @@ type MatchSelections = Record<string, string>
 
 function focusAfterUpdate(getElement: () => HTMLElement | null) {
   window.requestAnimationFrame(() => getElement()?.focus())
+}
+
+function focusQuizTopAfterUpdate() {
+  window.requestAnimationFrame(() => {
+    document.getElementById("final-quiz-title")?.focus({ preventScroll: true })
+    window.scrollTo({
+      top: 0,
+      behavior: "auto",
+    })
+  })
 }
 
 export function FinalQuiz() {
@@ -175,13 +191,13 @@ export function FinalQuizContent() {
     })
   }
 
-  const passingAttempt =
-    !reviewingCompletedAnswers &&
+  const savedPassingAttempt =
     !hasOpenQuizAttempt(progress) &&
     progress.quizAttempt &&
     isPassingQuizScore(progress.quizAttempt.score, progress.quizAttempt.total)
       ? progress.quizAttempt
       : undefined
+  const passingAttempt = !reviewingCompletedAnswers ? savedPassingAttempt : undefined
   
   const retakeDialog = (
     <RetakeQuizDialog
@@ -220,7 +236,7 @@ export function FinalQuizContent() {
             complete
               ? () => {
                   setReviewingCompletedAnswers(true)
-                  focusAfterUpdate(() => resultRef.current)
+                  focusQuizTopAfterUpdate()
                 }
               : undefined
           }
@@ -485,6 +501,17 @@ export function FinalQuizContent() {
             <p className="mt-2 text-sm text-muted-foreground">
               {formatQuizScore(progress.quizAttempt.score)} of {progress.quizAttempt.total}
             </p>
+            {reviewingCompletedAnswers && savedPassingAttempt ? (
+              <Button
+                type="button"
+                variant="outline"
+                className="mt-3 w-full justify-start"
+                onClick={() => setReviewingCompletedAnswers(false)}
+              >
+                <AwardIcon aria-hidden="true" data-icon="inline-start" />
+                View certificate
+              </Button>
+            ) : null}
           </div>
         ) : null}
       </aside>

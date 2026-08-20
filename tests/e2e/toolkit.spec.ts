@@ -1128,14 +1128,19 @@ test.describe("moderator toolkit", () => {
 
     await page.getByRole("button", { name: "Review answers" }).click()
     await expect(page.locator("fieldset")).toHaveCount(10)
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Final quiz" })
+    ).toBeFocused()
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
     const quizCompleteAlert = page
       .locator('[data-slot="alert"]')
       .filter({ hasText: "You scored 10 out of 10" })
-    await expect(quizCompleteAlert).toBeFocused()
     await expect(quizCompleteAlert).toContainText("You scored 10 out of 10")
     await expect(page.locator("fieldset").first().getByRole("heading", { name: "Correct" }))
       .toBeVisible()
     await expect(certificate).toHaveCount(0)
+    await page.getByRole("button", { name: "View certificate" }).click()
+    await expect(certificate).toBeFocused()
 
     await expectNoAccessibilityViolations(page)
     const stored = await page.evaluate((key) => window.localStorage.getItem(key), progressKey)
