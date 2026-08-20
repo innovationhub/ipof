@@ -181,7 +181,7 @@ export type ListedCourseResource = CourseResource & {
 export const modules = course.modules
 export const finalQuiz = course.finalQuiz
 export const learningModules = course.modules.filter((module) => module.slug !== "welcome")
-export const topicModules = course.modules.filter((module) => /^topic-[1-9]-/.test(module.slug))
+export const topicModules = course.modules.filter((module) => /^topic-(?:[1-9]|10)-/.test(module.slug))
 export const glossary = course.glossary
 
 export function getModule(slug: string) {

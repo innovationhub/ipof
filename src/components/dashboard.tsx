@@ -4,8 +4,6 @@ import {
   ArrowRightIcon,
   BookOpenIcon,
   Clock3Icon,
-  FileCheck2Icon,
-  FileQuestionIcon,
   FileTextIcon,
   HardDriveIcon,
   InfoIcon,
@@ -23,11 +21,6 @@ import { useCourseProgress } from "@/hooks/use-course-progress"
 import { progressSummary } from "@/lib/progress"
 import { cn } from "@/lib/utils"
 
-const courseSummary = modules.find((module) => module.slug === "topic-10-course-summary")
-const finalModule = modules.find(
-  (module) => module.slug === "quiz-and-final-self-reflection"
-)
-const finalReflection = finalModule?.steps.find((step) => step.kind === "reflection")
 const references = modules
   .find((module) => module.slug === "topic-9-ongoing-learning")
   ?.steps.find((step) => step.title === "References")
@@ -108,35 +101,6 @@ export function Dashboard() {
     ? `Resume ${savedModule.menuTitle.replace(/^Topic \d+:\s*/, "")}`
     : "Start Topic 1"
 
-  const afterTopicLinks: JourneyLink[] = [
-    ...(courseSummary
-      ? [
-          {
-            title: "Course Summary",
-            description: "Review the main points from all nine topics.",
-            href: `/modules/${courseSummary.slug}`,
-            icon: FileCheck2Icon,
-          },
-        ]
-      : []),
-    ...(finalModule && finalReflection
-      ? [
-          {
-            title: "Final self-reflection",
-            description: "Record what you will take forward from the training.",
-            href: `/modules/${finalModule.slug}?step=${finalReflection.order}`,
-            icon: FileTextIcon,
-          },
-        ]
-      : []),
-    {
-      title: "Final quiz",
-      description: "Check your understanding with ten questions.",
-      href: "/quiz",
-      icon: FileQuestionIcon,
-    },
-  ]
-
   const supportingLinks: JourneyLink[] = [
     {
       title: "Glossary",
@@ -179,8 +143,8 @@ export function Dashboard() {
             Mental Health Forum Moderator Training
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-7 text-muted-foreground">
-            Work through nine short topics, then use the course summary, final
-            self-reflection and quiz.
+            Work through ten short topics, including the course summary and final
+            self-reflection, then choose whether to complete the quiz.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link className={buttonVariants({ size: "lg" })} href={primaryHref}>
@@ -197,7 +161,7 @@ export function Dashboard() {
           <ul className="mt-7 flex flex-col gap-2 border-t pt-5 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:gap-x-7 sm:gap-y-3">
             <li className="flex items-center gap-2">
               <ListChecksIcon aria-hidden="true" className="size-4 text-primary-text" />
-              Nine learning topics
+              Ten learning topics
             </li>
             <li className="flex items-center gap-2">
               <Clock3Icon aria-hidden="true" className="size-4 text-primary-text" />
@@ -232,12 +196,6 @@ export function Dashboard() {
                 ))}
               </div>
             </section>
-
-            <JourneyLinks
-              heading="After the topics"
-              description="These sections are always available; you do not need to complete every topic first."
-              links={afterTopicLinks}
-            />
 
             <JourneyLinks
               heading="Reference and support"

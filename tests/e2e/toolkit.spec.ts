@@ -106,18 +106,19 @@ test.describe("moderator toolkit", () => {
     await expect(page.getByRole("link", { name: "Resume learning" })).toHaveCount(0)
 
     const topics = page.locator("#topics article")
-    await expect(topics).toHaveCount(9)
+    await expect(topics).toHaveCount(10)
     await expect(topics.first()).toContainText("About 15 minutes")
     await expect(topics.first().locator("img")).toHaveAttribute(
       "src",
       "/course-assets/topic1-edit.png"
     )
-    await expect(page.getByRole("link", { name: "Course Summary" })).toBeVisible()
-    await expect(page.getByRole("link", { name: "Final self-reflection" })).toHaveAttribute(
+    await expect(
+      page.getByRole("link", { name: "Topic 10: Course Summary", exact: true })
+    ).toBeVisible()
+    await expect(page.getByRole("link", { name: "Start Topic 10: Course Summary" })).toHaveAttribute(
       "href",
-      /quiz-and-final-self-reflection\/?\?step=2/
+      /topic-10-course-summary/
     )
-    await expect(page.getByRole("link", { name: "Final quiz" })).toBeVisible()
     await expect(page.getByRole("link", { name: "References" })).toHaveAttribute(
       "href",
       /topic-9-ongoing-learning\/?\?step=9/
@@ -420,14 +421,14 @@ test.describe("moderator toolkit", () => {
   test("does not complete a topic when skipping to its end screen", async ({ page }) => {
     await page.goto("/modules/topic-1-overview?step=4")
     await page.goto("/")
-    await expect(page.getByText("0 of 9 topics complete")).toBeVisible()
+    await expect(page.getByText("0 of 10 topics complete")).toBeVisible()
 
     await page.goto("/modules/topic-1-overview?step=5")
     await expect
       .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
       .toContain('"completedTopicIds":[]')
     await page.goto("/")
-    await expect(page.getByText("0 of 9 topics complete")).toBeVisible()
+    await expect(page.getByText("0 of 10 topics complete")).toBeVisible()
 
     await page.goto("/modules/topic-1-overview?step=5")
     await page.getByRole("button", { name: "Mark this step complete" }).click()
@@ -438,7 +439,7 @@ test.describe("moderator toolkit", () => {
       .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
       .toContain('"completedTopicIds":[]')
     await page.goto("/")
-    await expect(page.getByText("0 of 9 topics complete")).toBeVisible()
+    await expect(page.getByText("0 of 10 topics complete")).toBeVisible()
 
     await page.goto("/modules/topic-1-overview")
     for (let index = 0; index < 4; index += 1) {
@@ -448,9 +449,9 @@ test.describe("moderator toolkit", () => {
       .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
       .toContain('"completedTopicIds":["topic-1-overview"]')
     await page.goto("/")
-    await expect(page.getByText("1 of 9 topics complete")).toBeVisible()
+    await expect(page.getByText("1 of 10 topics complete")).toBeVisible()
     await expect(page.getByRole("complementary", { name: "Course progress" })).toContainText(
-      "11% of topics complete"
+      "10% of topics complete"
     )
   })
 
@@ -471,19 +472,19 @@ test.describe("moderator toolkit", () => {
       .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
       .toContain('"completedTopicIds":["topic-1-overview"]')
     await page.goto("/")
-    await expect(page.getByText("1 of 9 topics complete")).toBeVisible()
+    await expect(page.getByText("1 of 10 topics complete")).toBeVisible()
 
     await page.getByRole("button", { name: "Reset course progress" }).last().click()
     const dialog = page.getByRole("dialog", { name: "Reset course progress?" })
     await expect(dialog).toContainText("Your private reflection text will be kept.")
     await expectNoAccessibilityViolations(page)
     await dialog.getByRole("button", { name: "Cancel" }).click()
-    await expect(page.getByText("1 of 9 topics complete")).toBeVisible()
+    await expect(page.getByText("1 of 10 topics complete")).toBeVisible()
 
     await page.getByRole("button", { name: "Reset course progress" }).last().click()
     await expect(dialog).toBeVisible()
     await dialog.getByRole("button", { name: "Reset course progress" }).click({ force: true })
-    await expect(page.getByText("0 of 9 topics complete")).toBeVisible()
+    await expect(page.getByText("0 of 10 topics complete")).toBeVisible()
     const stored = await page.evaluate((key) => window.localStorage.getItem(key), progressKey)
     expect(stored).toContain("Keep this private reflection.")
     expect(stored).not.toContain("topic-1-overview\":[\"PG")
@@ -518,7 +519,7 @@ test.describe("moderator toolkit", () => {
     )
 
     await page.reload()
-    await expect(page.getByText("1 of 9 topics complete")).toBeVisible()
+    await expect(page.getByText("1 of 10 topics complete")).toBeVisible()
     await expect(page.getByText("Saved progress was updated")).toBeVisible()
     await expect
       .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
@@ -617,8 +618,8 @@ test.describe("moderator toolkit", () => {
     await expect(page).toHaveURL(/topic-4-mental-health-on-online-forums\/?\?step=12$/)
   })
 
-  test("finishes the final module without a navigation dead end", async ({ page }) => {
-    await page.goto("/modules/quiz-and-final-self-reflection?step=2")
+  test("finishes topic 10 without a navigation dead end", async ({ page }) => {
+    await page.goto("/modules/topic-10-course-summary?step=7")
 
     await page.getByRole("button", { name: "Finish and return home" }).click()
     await expect(page).toHaveURL(/\/$/)
@@ -731,8 +732,8 @@ test.describe("moderator toolkit", () => {
     ).toBeVisible()
     await expect(page.getByText("Reset Password for Community of Practice")).toBeVisible()
 
-    await page.goto("/modules/quiz-and-final-self-reflection")
-    await expect(page.getByLabel("Topic overview").locator("option")).toHaveCount(2)
+    await page.goto("/modules/topic-10-course-summary")
+    await expect(page.getByLabel("Topic overview").locator("option")).toHaveCount(7)
     await expect(
       page.getByLabel("Topic overview").locator("option", {
         hasText: "Joining Instructions for Community of Practice",
@@ -904,9 +905,10 @@ test.describe("moderator toolkit", () => {
     await expect(feedback).toContainText("where could you find more resources")
     await expectNoAccessibilityViolations(page)
 
-    await page.goto("/modules/quiz-and-final-self-reflection?step=2")
+    await page.goto("/modules/topic-10-course-summary?step=6")
     await expect(page.getByRole("link", { name: "Go to final quiz" })).toHaveCount(0)
-    await page.goto("/quiz")
+    await page.goto("/modules/topic-10-course-summary?step=7")
+    await page.getByRole("link", { name: "Go to final quiz" }).click()
     await expect(page.getByRole("heading", { name: "Final quiz" })).toBeVisible()
   })
 
@@ -1399,11 +1401,6 @@ test.describe("moderator toolkit", () => {
         imageSrc: "/course-assets/course-summary.png",
         sourceWidth: 600,
       },
-      {
-        route: "/modules/quiz-and-final-self-reflection",
-        imageSrc: "/course-assets/quiz-edit.png",
-        sourceWidth: 1000,
-      },
     ]
 
     await page.setViewportSize({ width: 1280, height: 900 })
@@ -1520,7 +1517,7 @@ test.describe("moderator toolkit", () => {
       "/modules/topic-4-mental-health-on-online-forums?step=12",
       "/modules/topic-4-mental-health-on-online-forums?step=14",
       "/modules/topic-10-course-summary?step=5",
-      "/modules/quiz-and-final-self-reflection?step=2",
+      "/modules/topic-10-course-summary?step=6",
       "/resources",
       "/quiz",
       "/glossary",

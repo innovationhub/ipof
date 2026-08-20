@@ -23,7 +23,6 @@ This register covers deployable course images, downloads and external destinatio
 | /course-assets/main-image.svg | 22 KB | `39da65eea894310a09a05ded96505871e09fc994d6f919804c7424b2db9f4a8c` |
 | /course-assets/ongoing-learning-overview-page.png | 321 KB | `a0adcacaa82370204a83d14b98703fec6e40c1fadd2dabb3d23be926146359f9` |
 | /course-assets/process.png | 114 KB | `3c68b681832a5b75b02780e87907c0f4fe8bb4b61d4c20272f8234a0bd382a41` |
-| /course-assets/quiz-edit.png | 220 KB | `c6365d5724757ad3eb331188b97ae2b17af68b48ae6e97f18a6699b13db6d9f2` |
 | /course-assets/selfreflect.png | 128 KB | `796740ca6ca9ef876eb7f1e6b8a0972c32f8601b9aee49f07522448ad4e76bad` |
 | /course-assets/topic1-edit.png | 198 KB | `f6571ad81a4784b01ac93352feee0b30130c8f76b48cecf85ef8be352ce72f0c` |
 | /course-assets/topic2-edit.png | 274 KB | `8f7a9c05d8e37da3af1bc08d009a0047e608972af6c005194fa67d28f244ff37` |

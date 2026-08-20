@@ -8,7 +8,7 @@
     "mediaManifestPath": "data/media-manifest.json",
     "mediaAssetCount": 10,
     "runtimeAssetPolicyPath": "data/runtime-asset-policy.json",
-    "localCourseAssetCount": 36,
+    "localCourseAssetCount": 35,
     "downloadCount": 3,
     "externalLinkCount": 17,
     "navigation": "Historic",
@@ -1874,6 +1874,7 @@
       "summary": "Recap the main training themes and review next steps.",
       "estimatedMinutes": 15,
       "colour": "#1A4B24",
+      "illustrationUrl": "/course-assets/course-summary.png",
       "sourcePageId": "PG1696933674998",
       "steps": [
         {
@@ -1996,6 +1997,41 @@
             }
           ],
           "transcript": ""
+        },
+        {
+          "id": "PG1696942961967",
+          "type": "documentation",
+          "title": "Final Self-reflection",
+          "hidden": false,
+          "kind": "reflection",
+          "html": "<p>Take this opportunity to reflect on the whole training course.</p>",
+          "prompts": [
+            {
+              "id": "PG1696942961974",
+              "prompt": "What are the main things I have found helpful from the training?",
+              "html": ""
+            },
+            {
+              "id": "PG1696943263517",
+              "prompt": "What would I like to see more of in the training?",
+              "html": ""
+            }
+          ],
+          "instructions": "Click the download button to save a copy of your answers",
+          "order": 6,
+          "required": true,
+          "transcript": ""
+        },
+        {
+          "id": "topic-10-final-quiz-link",
+          "type": "text",
+          "title": "Final quiz",
+          "hidden": false,
+          "kind": "html",
+          "html": "<p>You have reached the end of Topic 10. You can now choose to complete the final quiz.</p><p><a href=\"/quiz\">Go to final quiz</a></p>",
+          "order": 7,
+          "required": true,
+          "transcript": ""
         }
       ],
       "resources": [
@@ -2027,54 +2063,6 @@
           "reviewStatus": "reachable-pending-community-owner"
         }
       ]
-    },
-    {
-      "id": "quiz-and-final-self-reflection",
-      "slug": "quiz-and-final-self-reflection",
-      "title": "Final Self-reflection",
-      "menuTitle": "Final Self-reflection",
-      "summary": "Reflect on what you will take forward from the training.",
-      "estimatedMinutes": 15,
-      "colour": "#4D8EFF",
-      "sourcePageId": "PG1723125287213",
-      "steps": [
-        {
-          "id": "PG1723125287213",
-          "type": "title",
-          "title": "Final Self-reflection",
-          "hidden": false,
-          "kind": "title",
-          "html": "<p><img src=\"/course-assets/quiz-edit.png\" alt=\"\" width=\"1000\" height=\"413\" /></p>",
-          "order": 1,
-          "required": true,
-          "transcript": ""
-        },
-        {
-          "id": "PG1696942961967",
-          "type": "documentation",
-          "title": "Final Self-reflection",
-          "hidden": false,
-          "kind": "reflection",
-          "html": "<p>Take this opportunity to reflect on the whole training course.</p>",
-          "prompts": [
-            {
-              "id": "PG1696942961974",
-              "prompt": "What are the main things I have found helpful from the training?",
-              "html": ""
-            },
-            {
-              "id": "PG1696943263517",
-              "prompt": "What would I like to see more of in the training?",
-              "html": ""
-            }
-          ],
-          "instructions": "Click the download button to save a copy of your answers",
-          "order": 2,
-          "required": true,
-          "transcript": ""
-        }
-      ],
-      "resources": []
     }
   ],
   "finalQuiz": {

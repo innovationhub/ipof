@@ -300,6 +300,17 @@
       }
     },
     {
+      "linkId": "PG1723125287213",
+      "outcome": "excluded",
+      "destination": "/modules/topic-10-course-summary",
+      "rationale": "The redundant Final Quiz & Self-reflection title page is removed when the after-topics area becomes Topic 10; the final self-reflection content is retained in Topic 10 and the quiz remains standalone.",
+      "evidence": [
+        "src/content/generated/course-content.json",
+        "src/components/module-reader.tsx",
+        "src/components/final-quiz.tsx"
+      ]
+    },
+    {
       "linkId": "PG1723125287214",
       "outcome": "excluded",
       "destination": "/quiz",
