@@ -348,12 +348,13 @@ function quizQuestions(node) {
     if (!value || typeof value !== "object") return
     const type = nodeType(value)
     if (type === "mcq" || type === "mcqQuestion" || type === "quizQuestion") {
+      const questionFeedback = cleanText(attr(value, "feedback"))
       const options = children(value)
         .filter((child) => /option|answer/i.test(nodeType(child) ?? ""))
         .map((child, index) => ({
           id: attr(child, "linkID") || `${attr(value, "linkID")}-option-${index + 1}`,
           label: cleanText(attr(child, "text") || attr(child, "name")),
-          feedback: cleanText(attr(child, "feedback")),
+          feedback: cleanText(attr(child, "feedback")) || questionFeedback,
           correct: attr(child, "correct") === "true",
         }))
         .filter((option) => option.label)
