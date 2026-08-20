@@ -26,6 +26,14 @@ import {
 const courseModule = topicModules[0]
 const firstStep = courseModule.steps[0]
 const endpoint = courseModule.steps.find((step) => step.id === courseModule.completionStepId)!
+const requiredSteps = courseModule.steps
+
+function completeRequiredSteps() {
+  return requiredSteps.reduce(
+    (progress, step) => completeStep(progress, courseModule, step.id),
+    createEmptyProgress()
+  )
+}
 
 function memoryStorage(initial: Record<string, string> = {}): ProgressStorage {
   const values = new Map(Object.entries(initial))
@@ -66,18 +74,40 @@ describe("progress model", () => {
     })
   })
 
-  it("removes topic completion when its endpoint is marked incomplete", () => {
-    const completed = completeStep(createEmptyProgress(), courseModule, endpoint.id)
+  it("removes topic completion when any required step is marked incomplete", () => {
+    const completed = completeRequiredSteps()
     const incomplete = uncompleteStep(completed, courseModule, endpoint.id)
 
-    expect(incomplete.completedStepIds[courseModule.slug]).toBeUndefined()
+    expect(incomplete.completedStepIds[courseModule.slug]).not.toContain(endpoint.id)
     expect(incomplete.completedTopicIds).toEqual([])
-    expect(modulePercent(courseModule, incomplete)).toBe(0)
+    expect(modulePercent(courseModule, incomplete)).toBeLessThan(100)
     expect(moduleStatus(courseModule, incomplete)).toBe("in-progress")
   })
 
-  it("completes a topic when its end screen is reached", () => {
+  it("records the last location without completing a skipped-to end screen", () => {
     const progress = setLastStep(createEmptyProgress(), courseModule, endpoint.id)
+
+    expect(progress.completedTopicIds).toEqual([])
+    expect(modulePercent(courseModule, progress)).toBe(0)
+    expect(moduleStatus(courseModule, progress)).toBe("in-progress")
+    expect(progress.lastLocation).toEqual({
+      moduleSlug: courseModule.slug,
+      stepId: endpoint.id,
+    })
+  })
+
+  it("does not complete a topic when only its end screen is marked complete", () => {
+    const progress = completeStep(createEmptyProgress(), courseModule, endpoint.id)
+
+    expect(progress.completedStepIds[courseModule.slug]).toEqual([endpoint.id])
+    expect(progress.completedTopicIds).toEqual([])
+    expect(modulePercent(courseModule, progress)).toBeGreaterThan(0)
+    expect(modulePercent(courseModule, progress)).toBeLessThan(100)
+    expect(moduleStatus(courseModule, progress)).toBe("in-progress")
+  })
+
+  it("completes a topic when all required steps are marked complete", () => {
+    const progress = completeRequiredSteps()
 
     expect(progress.completedTopicIds).toEqual([courseModule.slug])
     expect(modulePercent(courseModule, progress)).toBe(100)
@@ -85,7 +115,7 @@ describe("progress model", () => {
   })
 
   it("reports overall completion across exactly nine topics", () => {
-    const progress = setLastStep(createEmptyProgress(), courseModule, endpoint.id)
+    const progress = completeRequiredSteps()
     const summary = progressSummary(topicModules, progress)
 
     expect(summary.total).toBe(9)
@@ -107,9 +137,9 @@ describe("progress model", () => {
     )
   })
 
-  it("migrates the legacy namespace, location and completed endpoint", () => {
+  it("migrates the legacy namespace, location and completed required steps", () => {
     const legacy = JSON.stringify({
-      completedStepIds: { [courseModule.slug]: [endpoint.id] },
+      completedStepIds: { [courseModule.slug]: requiredSteps.map((step) => step.id) },
       lastModuleSlug: courseModule.slug,
       lastStepId: endpoint.id,
       reflectionDrafts: { private: "Keep this" },
@@ -128,6 +158,26 @@ describe("progress model", () => {
     writeStoredProgress(storage, migrated, true)
     expect(storage.getItem(PROGRESS_STORAGE_KEY)).toContain('"schemaVersion":1')
     expect(storage.getItem(LEGACY_PROGRESS_STORAGE_KEY)).toBeNull()
+  })
+
+  it("prunes topic completion when only the end screen was visited", () => {
+    const progress = inferCompletedTopics(
+      {
+        ...createEmptyProgress(),
+        completedTopicIds: [courseModule.slug],
+        lastLocation: {
+          moduleSlug: courseModule.slug,
+          stepId: endpoint.id,
+        },
+      },
+      topicModules
+    )
+
+    expect(progress.completedTopicIds).toEqual([])
+    expect(progress.lastLocation).toEqual({
+      moduleSlug: courseModule.slug,
+      stepId: endpoint.id,
+    })
   })
 
   it("preserves saved progress when a legacy media launcher is consolidated", () => {
@@ -155,7 +205,7 @@ describe("progress model", () => {
 
   it("resets course state without erasing private reflections", () => {
     const progress = setReflectionDraft(
-      setLastStep(createEmptyProgress(), courseModule, endpoint.id),
+      completeRequiredSteps(),
       "private",
       "Keep this"
     )
@@ -183,7 +233,7 @@ describe("progress model", () => {
 
   it("clears all reflections without changing course state", () => {
     const progress = {
-      ...setLastStep(createEmptyProgress(), courseModule, endpoint.id),
+      ...completeRequiredSteps(),
       reflectionDrafts: { first: "Private response" },
     }
     const cleared = clearAllReflectionDrafts(progress)

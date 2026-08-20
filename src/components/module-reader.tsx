@@ -192,8 +192,8 @@ export function ModuleReader({ module }: { module: CourseModule }) {
             >
               {module.steps.map((moduleStep, index) => (
                 <option key={moduleStep.id} value={index + 1}>
-                  {completed.has(moduleStep.id) ? "✓ " : ""}
                   {index + 1}. {moduleStep.title}
+                  {completed.has(moduleStep.id) ? " ✓" : ""}
                 </option>
               ))}
             </select>

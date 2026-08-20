@@ -73,7 +73,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           unoptimized
         />
         <div>
-          <p className="text-lg font-semibold leading-6">Moderator training</p>
+          <p className="text-lg font-semibold leading-6">Moderator Training</p>
           <p className="mt-1 text-xs font-medium tracking-wide text-sidebar-foreground uppercase">
             Mental health forums
           </p>
@@ -183,7 +183,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="size-8 shrink-0 object-contain"
             unoptimized
           />
-          <span>Moderator training</span>
+          <span>Moderator Training</span>
         </Link>
         <Sheet open={navigationOpen} onOpenChange={setNavigationOpen}>
           <SheetTrigger render={<Button variant="outline" size="icon" />}>

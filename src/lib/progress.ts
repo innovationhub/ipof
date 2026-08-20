@@ -263,7 +263,8 @@ export function beginQuizAttempt(
   seed: string,
   startedAt: string,
 ): ProgressState {
-  const { quizAttempt: _discarded, ...rest } = progress
+  const rest = { ...progress }
+  delete rest.quizAttempt
   return {
     ...rest,
     quizInProgress: {
@@ -304,26 +305,37 @@ export function inferCompletedTopics(
   progress: ProgressState,
   modules: readonly CourseModule[]
 ): ProgressState {
+  const moduleSlugs = new Set(modules.map((module) => module.slug))
   const inferred = modules
-    .filter(
-      (module) =>
-        module.completionStepId &&
-        progress.completedStepIds[module.slug]?.includes(module.completionStepId)
+    .filter((module) =>
+      allRequiredStepsComplete(module, completedStepSet(progress, module.slug))
     )
     .map((module) => module.slug)
-  if (inferred.length === 0) return progress
+  const retained = progress.completedTopicIds.filter((moduleSlug) => !moduleSlugs.has(moduleSlug))
+  const completedTopicIds = Array.from(new Set([...retained, ...inferred]))
+  if (
+    completedTopicIds.length === progress.completedTopicIds.length &&
+    completedTopicIds.every((moduleSlug, index) => moduleSlug === progress.completedTopicIds[index])
+  ) {
+    return progress
+  }
   return {
     ...progress,
-    completedTopicIds: Array.from(new Set([...progress.completedTopicIds, ...inferred])),
+    completedTopicIds,
   }
 }
 
 export function requiredStepIds(module: CourseModule) {
-  return module.steps.filter((step) => step.required).map((step) => step.id)
+  return module.steps.map((step) => step.id)
 }
 
 export function completedStepSet(progress: ProgressState, moduleSlug: string) {
   return new Set(progress.completedStepIds[moduleSlug] ?? [])
+}
+
+function allRequiredStepsComplete(module: CourseModule, completed: Set<string>) {
+  const required = requiredStepIds(module)
+  return required.length > 0 && required.every((id) => completed.has(id))
 }
 
 export function modulePercent(module: CourseModule, progress: ProgressState) {
@@ -347,17 +359,6 @@ export function moduleStatus(module: CourseModule, progress: ProgressState): Mod
   return "not-started"
 }
 
-function completeTopicAtEndpoint(
-  progress: ProgressState,
-  module: CourseModule,
-  stepId: string
-) {
-  if (!module.completionStepId || module.completionStepId !== stepId) {
-    return progress.completedTopicIds
-  }
-  return Array.from(new Set([...progress.completedTopicIds, module.slug]))
-}
-
 export function completeStep(
   progress: ProgressState,
   module: CourseModule,
@@ -372,20 +373,20 @@ export function completeStep(
       ...progress.completedStepIds,
       [module.slug]: Array.from(current),
     },
-    completedTopicIds: completeTopicAtEndpoint(progress, module, stepId),
+    completedTopicIds: updateTopicCompletion(progress.completedTopicIds, module, current),
     lastLocation: { moduleSlug: module.slug, stepId },
   }
 }
 
-function uncompleteTopicAtEndpoint(
-  progress: ProgressState,
+function updateTopicCompletion(
+  completedTopicIds: string[],
   module: CourseModule,
-  stepId: string
+  completed: Set<string>
 ) {
-  if (!module.completionStepId || module.completionStepId !== stepId) {
-    return progress.completedTopicIds
+  if (allRequiredStepsComplete(module, completed)) {
+    return Array.from(new Set([...completedTopicIds, module.slug]))
   }
-  return progress.completedTopicIds.filter((moduleSlug) => moduleSlug !== module.slug)
+  return completedTopicIds.filter((moduleSlug) => moduleSlug !== module.slug)
 }
 
 export function uncompleteStep(
@@ -406,7 +407,7 @@ export function uncompleteStep(
   return {
     ...progress,
     completedStepIds,
-    completedTopicIds: uncompleteTopicAtEndpoint(progress, module, stepId),
+    completedTopicIds: updateTopicCompletion(progress.completedTopicIds, module, current),
     lastLocation: { moduleSlug: module.slug, stepId },
   }
 }
@@ -418,7 +419,6 @@ export function setLastStep(
 ): ProgressState {
   return {
     ...progress,
-    completedTopicIds: completeTopicAtEndpoint(progress, module, stepId),
     lastLocation: { moduleSlug: module.slug, stepId },
   }
 }
