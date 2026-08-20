@@ -86,7 +86,7 @@ export function FinalQuizContent() {
   )
 
   React.useEffect(() => {
-    if (!complete || progress.quizInProgress?.savedAttemptAt) return
+    if (!complete || progress.quizAttempt?.completedAt) return
     const attempt = {
       score,
       total: 10,
@@ -96,7 +96,7 @@ export function FinalQuizContent() {
     if (!isPassingQuizScore(attempt.score, attempt.total)) {
       focusAfterUpdate(() => resultRef.current)
     }
-  }, [complete, progress.quizInProgress?.savedAttemptAt, saveQuizAttempt, score])
+  }, [complete, progress.quizAttempt?.completedAt, saveQuizAttempt, score])
 
     React.useEffect(() => {
       saveQuizState({
@@ -199,9 +199,9 @@ export function FinalQuizContent() {
   }, [passingAttempt])
 
   React.useEffect(() => {
-    if (progress.quizInProgress || passingAttempt) return
+    if (progress.quizInProgress || progress.quizAttempt || passingAttempt) return
     beginQuizRetake(crypto.randomUUID())
-  }, [progress.quizInProgress, passingAttempt, beginQuizRetake])
+  }, [progress.quizInProgress, progress.quizAttempt, passingAttempt, beginQuizRetake])
 
   if (passingAttempt) {
     return (

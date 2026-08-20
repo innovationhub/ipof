@@ -1,15 +1,13 @@
-import { getModule, type CourseStep } from "@/content/course"
+import { finalQuiz, type FinalQuizStep } from "@/content/course"
 
-export type QuizQuestion = NonNullable<CourseStep["questions"]>[number]
-export type QuizMatch = NonNullable<CourseStep["matches"]>[number]
+export type QuizQuestion = NonNullable<FinalQuizStep["questions"]>[number]
+export type QuizMatch = NonNullable<FinalQuizStep["matches"]>[number]
 
-const quizModule = getModule("quiz-and-final-self-reflection")
-
-export const finalQuizQuestions = (quizModule?.steps ?? [])
+export const finalQuizQuestions = finalQuiz.steps
   .filter((step) => step.type === "mcq")
   .flatMap((step) => step.questions ?? [])
 
-const matchingStep = quizModule?.steps.find((step) => step.type === "textMatch")
+const matchingStep = finalQuiz.steps.find((step) => step.type === "textMatch")
 
 export const finalQuizMatches = matchingStep?.matches ?? []
 export const finalQuizMatchingMaxAttempts = matchingStep?.maxAttempts ?? 3

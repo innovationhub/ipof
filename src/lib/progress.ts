@@ -457,7 +457,7 @@ export function setQuizAttempt(progress: ProgressState, attempt: QuizAttempt): P
   return {
     ...progress,
     quizAttempt: attempt,
-    quizInProgress: progress.quizInProgress ? { ...progress.quizInProgress, savedAttemptAt: attempt.completedAt } : undefined,
+    quizInProgress: undefined,
   }
 }
 

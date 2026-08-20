@@ -62,7 +62,7 @@ const moduleSummaries = {
     "Reflect on continuing development, supervision, and learning as moderation evolves.",
   "course-summary": "Recap the main training themes and review next steps.",
   "quiz-and-final-self-reflection":
-    "Complete the final quiz and reflect on what you will take forward.",
+    "Reflect on what you will take forward from the training.",
 }
 
 const moduleIllustrations = {
@@ -833,6 +833,44 @@ function verifyGeneratedSteps(modules) {
   }
 }
 
+function extractFinalQuiz(modules) {
+  const finalModule = modules.find(
+    (courseModule) => courseModule.slug === "quiz-and-final-self-reflection"
+  )
+  const quizSteps = (finalModule?.steps ?? [])
+    .filter((step) => step.type === "mcq" || step.type === "textMatch")
+    .map((step, index) => ({ ...step, order: index + 1, required: true }))
+  const questions = quizSteps
+    .filter((step) => step.type === "mcq")
+    .flatMap((step) => step.questions ?? [])
+  const matchingStep = quizSteps.find((step) => step.type === "textMatch")
+
+  if (questions.length !== 9 || (matchingStep?.matches ?? []).length !== 3) {
+    throw new Error("The final quiz must contain nine multiple-choice questions and three matches")
+  }
+
+  return { steps: quizSteps }
+}
+
+function applyFinalSelfReflectionAdjustment(modules) {
+  const finalModule = modules.find(
+    (courseModule) => courseModule.slug === "quiz-and-final-self-reflection"
+  )
+  if (!finalModule) return
+
+  finalModule.title = "Final Self-reflection"
+  finalModule.menuTitle = "Final Self-reflection"
+  finalModule.summary = moduleSummaries["quiz-and-final-self-reflection"]
+  finalModule.steps = finalModule.steps
+    .filter((step) => ["PG1723125287213", "PG1696942961967"].includes(step.id))
+    .map((step, index) => ({
+      ...step,
+      title: step.id === "PG1723125287213" ? "Final Self-reflection" : step.title,
+      order: index + 1,
+      required: true,
+    }))
+}
+
 function applySourceContentAdjustments(modules) {
   for (const step of modules.flatMap((courseModule) => courseModule.steps)) {
     let html = step.html
@@ -940,7 +978,9 @@ const modules = starts.map((start, moduleIndex) => {
   }
 })
 
+const finalQuiz = extractFinalQuiz(modules)
 consolidateLinkedPdfResources(modules)
+applyFinalSelfReflectionAdjustment(modules)
 const mediaManifest = applyMediaManifest(modules)
 const runtimeAssetSummary = applyRuntimeAssetPolicy(modules, runtimeAssetPolicy)
 applySourceContentAdjustments(modules)
@@ -966,6 +1006,7 @@ const course = {
   description:
     "Training for moderators of online mental health peer support forums.",
   modules,
+  finalQuiz,
   glossary: glossaryFrom(rootAttrs["@_glossary"]),
 }
 

@@ -55,6 +55,17 @@ for (const html of strings.filter((value) => /<a\b/i.test(value))) {
 const referencedCourseAssets = new Set(
   [...serialized.matchAll(/\/course-assets\/[^"\\]+/g)].map((match) => match[0])
 )
+for (const relativePath of ["src/components", "src/lib"]) {
+  const sourceRoot = path.join(root, relativePath)
+  for (const filePath of fs.readdirSync(sourceRoot, { recursive: true })) {
+    if (!/\.(?:ts|tsx)$/.test(filePath)) continue
+    if (/\.test\.(?:ts|tsx)$/.test(filePath)) continue
+    const source = fs.readFileSync(path.join(sourceRoot, filePath), "utf8")
+    for (const match of source.matchAll(/\/course-assets\/[^"')\\]+/g)) {
+      referencedCourseAssets.add(match[0])
+    }
+  }
+}
 const courseAssetDir = path.join(root, "public/course-assets")
 const localCourseAssets = fs
   .readdirSync(courseAssetDir)

@@ -130,6 +130,10 @@ const moduleSchema = z.object({
   resources: z.array(resourceSchema),
 })
 
+const finalQuizSchema = z.object({
+  steps: z.array(stepSchema),
+})
+
 const glossaryTermSchema = z.object({
   term: z.string(),
   definition: z.string(),
@@ -155,6 +159,7 @@ const courseSchema = z.object({
   title: z.string(),
   description: z.string(),
   modules: z.array(moduleSchema),
+  finalQuiz: finalQuizSchema,
   glossary: z.array(glossaryTermSchema),
 })
 
@@ -163,6 +168,7 @@ export const course = courseSchema.parse(courseJson)
 export type Course = typeof course
 export type CourseModule = Course["modules"][number]
 export type CourseStep = CourseModule["steps"][number]
+export type FinalQuizStep = Course["finalQuiz"]["steps"][number]
 export type GlossaryTerm = Course["glossary"][number]
 export type CourseResource = CourseModule["resources"][number]
 export type ListedCourseResource = CourseResource & {
@@ -173,6 +179,7 @@ export type ListedCourseResource = CourseResource & {
 }
 
 export const modules = course.modules
+export const finalQuiz = course.finalQuiz
 export const learningModules = course.modules.filter((module) => module.slug !== "welcome")
 export const topicModules = course.modules.filter((module) => /^topic-[1-9]-/.test(module.slug))
 export const glossary = course.glossary
