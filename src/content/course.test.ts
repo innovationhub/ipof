@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { allResources, course, glossary, modules, topicModules } from "@/content/course"
+import { allResources, course, finalQuiz, glossary, modules, topicModules } from "@/content/course"
 
 describe("generated course content", () => {
   it("contains the migrated module set and glossary", () => {
@@ -205,15 +205,24 @@ describe("generated course content", () => {
     expect(serialized).toContain("Open each section")
   })
 
-  it("extracts the ten canonical learner-facing quiz questions", () => {
+  it("keeps the final self-reflection module separate from the standalone quiz", () => {
     const quizModule = modules.find(
       (courseModule) => courseModule.slug === "quiz-and-final-self-reflection"
     )
-    const multipleChoice = quizModule?.steps
+    const multipleChoice = finalQuiz.steps
       .filter((step) => step.type === "mcq")
       .flatMap((step) => step.questions ?? [])
-    const matching = quizModule?.steps.find((step) => step.type === "textMatch")
+    const matching = finalQuiz.steps.find((step) => step.type === "textMatch")
 
+    expect(quizModule?.title).toBe("Final Self-reflection")
+    expect(quizModule?.menuTitle).toBe("Final Self-reflection")
+    expect(quizModule?.steps.map((step) => step.title)).toEqual([
+      "Final Self-reflection",
+      "Final Self-reflection",
+    ])
+    expect(quizModule?.steps.some((step) => step.type === "mcq" || step.type === "textMatch"))
+      .toBe(false)
+    expect(finalQuiz.steps).toHaveLength(10)
     expect(multipleChoice).toHaveLength(9)
     expect(multipleChoice?.map((question) => question.mode)).toEqual([
       "single",
@@ -231,7 +240,6 @@ describe("generated course content", () => {
       .toBe(true)
     expect(matching?.maxAttempts).toBe(3)
     expect(matching?.matches).toHaveLength(3)
-    expect(quizModule?.steps.some((step) => step.id === "PG1719304590384")).toBe(false)
   })
 
   it("keeps linked lightbox PDFs beside their parent content instead of making them steps", () => {
@@ -260,7 +268,7 @@ describe("generated course content", () => {
         ["PG1722412595115", "PG1696935343472", "PG1696935550900"].includes(step.id)
       )
     ).toBe(false)
-    expect(finalModule?.steps).toHaveLength(14)
+    expect(finalModule?.steps).toHaveLength(2)
     expect(allSteps.filter((step) => step.kind === "resource")).toHaveLength(0)
   })
 

@@ -114,6 +114,13 @@ export function buildParityChecklist() {
       generatedSteps.set(step.id, { courseModule, step })
     }
   }
+  const generatedQuizSteps = new Map()
+  for (const step of course.finalQuiz?.steps ?? []) {
+    if (generatedSteps.has(step.id) || generatedQuizSteps.has(step.id)) {
+      throw new Error(`Duplicate generated step ID: ${step.id}`)
+    }
+    generatedQuizSteps.set(step.id, step)
+  }
 
   const overrideMap = validateOverrides(
     readJson("data/content-parity-overrides.json"),
@@ -123,6 +130,15 @@ export function buildParityChecklist() {
     const override = overrideMap.get(entry.linkId)
     const generated = generatedSteps.get(entry.linkId)
     if (override) return { ...entry, ...override }
+    if (generatedQuizSteps.has(entry.linkId)) {
+      return {
+        ...entry,
+        outcome: "migrated",
+        destination: "/quiz",
+        rationale: "Preserved in the standalone final quiz route, outside the final self-reflection section.",
+        evidence: ["src/content/generated/course-content.json", "src/components/final-quiz.tsx"],
+      }
+    }
     if (!generated) {
       throw new Error(`No generated step or parity override for ${entry.linkId}`)
     }

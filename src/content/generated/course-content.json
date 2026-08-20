@@ -2031,9 +2031,9 @@
     {
       "id": "quiz-and-final-self-reflection",
       "slug": "quiz-and-final-self-reflection",
-      "title": "Quiz and Final Self-reflection",
-      "menuTitle": "Quiz and Final Self-reflection",
-      "summary": "Complete the final quiz and reflect on what you will take forward.",
+      "title": "Final Self-reflection",
+      "menuTitle": "Final Self-reflection",
+      "summary": "Reflect on what you will take forward from the training.",
       "estimatedMinutes": 15,
       "colour": "#4D8EFF",
       "sourcePageId": "PG1723125287213",
@@ -2041,7 +2041,7 @@
         {
           "id": "PG1723125287213",
           "type": "title",
-          "title": "Final Quiz &amp; Self-reflection",
+          "title": "Final Self-reflection",
           "hidden": false,
           "kind": "title",
           "html": "<p><img src=\"/course-assets/quiz-edit.png\" alt=\"\" width=\"1000\" height=\"413\" /></p>",
@@ -2072,458 +2072,430 @@
           "order": 2,
           "required": true,
           "transcript": ""
-        },
-        {
-          "id": "PG1723125287214",
-          "type": "title",
-          "title": "Final Quiz",
-          "hidden": false,
-          "kind": "title",
-          "html": "<p>Final Quiz</p>\n\n\n\n<p><img src=\"/course-assets/topic8-forum-active-slide2.png\" alt=\"\" width=\"300\" height=\"282\" /></p>",
-          "order": 3,
-          "required": true,
-          "transcript": ""
-        },
-        {
-          "id": "PG1723122455626",
-          "type": "mcq",
-          "title": "Question 1",
-          "hidden": false,
-          "kind": "activity",
-          "html": "",
-          "questions": [
-            {
-              "id": "PG1723122455626",
-              "prompt": "What is a risk?",
-              "mode": "single",
-              "options": [
-                {
-                  "id": "PG1723122530876",
-                  "label": "A set of documents.",
-                  "feedback": "If there is a risk, the situation may need to be recorded in specific documents such as risk log. However, the risk itself is not the documents associated with the recording of the situation. You can choose another option.",
-                  "correct": false
-                },
-                {
-                  "id": "PG1723122533510",
-                  "label": "The identification of a hazard, the likelihood of the hazard occurring and the impact.",
-                  "feedback": "A risk is a situation involving exposure to danger and the possibility of something bad happening. In online forums, this often refers to risk of harm to individuals or the community.",
-                  "correct": true
-                },
-                {
-                  "id": "PG1723122535212",
-                  "label": "The process of logging lessons learned.",
-                  "feedback": "Lesson learned may help prevent risks occurring in the future by influencing processes such as safeguarding procedures. However, this is not the risk itself. You can choose another option.",
-                  "correct": false
-                },
-                {
-                  "id": "PG1724748220805",
-                  "label": "The process of signposting forum users to other services",
-                  "feedback": "Where risk of harm is present, it may be appropriate to signpost users to alternative resources depending on the specific forum’s risk management protocol. However, this process is not the risk itself. You can choose another option.",
-                  "correct": false
-                }
-              ]
-            }
-          ],
-          "order": 4,
-          "required": true,
-          "transcript": ""
-        },
-        {
-          "id": "PG1723122648545",
-          "type": "mcq",
-          "title": "Question 2",
-          "hidden": false,
-          "kind": "activity",
-          "html": "",
-          "questions": [
-            {
-              "id": "PG1723122648545",
-              "prompt": "What is an escalation protocol?",
-              "mode": "single",
-              "options": [
-                {
-                  "id": "PG1723122822288",
-                  "label": "A process which a moderator can follow to help categorise a concern and be guided on actions to take to support the person in the situation.",
-                  "feedback": "An escalation protocol should be a useful, detailed, step by step guide that will enable moderators to de-escalate or manage a risk.",
-                  "correct": true
-                },
-                {
-                  "id": "PG1723122824045",
-                  "label": "A flowchart which can used to prevent risks occurring at all.",
-                  "feedback": "Some escalation protocols may not be in a flowchart form. How to define the protocol will be agreed locally e.g. a list, contact sheet etc. The protocol will not prevent risks occurring but will ensure good management of risks if they occur. You can choose another option",
-                  "correct": false
-                },
-                {
-                  "id": "PG1723122826205",
-                  "label": "A formal communication tool.",
-                  "feedback": "An escalation protocol is a guide on how to handle risk if they occur. Organisations will determine the formality of their protocol; some may find informal methods work best. You can choose another option",
-                  "correct": false
-                },
-                {
-                  "id": "PG1724748381540",
-                  "label": "A plan for managing workplace stress.",
-                  "feedback": "An escalation protocol typically relates to user distress. However, organisations should plan for how moderators can manage their wellbeing in the workplace. You can choose another option.",
-                  "correct": false
-                }
-              ]
-            }
-          ],
-          "order": 5,
-          "required": true,
-          "transcript": ""
-        },
-        {
-          "id": "PG1723122650610",
-          "type": "mcq",
-          "title": "Question 3",
-          "hidden": false,
-          "kind": "activity",
-          "html": "",
-          "questions": [
-            {
-              "id": "PG1723122650610",
-              "prompt": "Why is it important that moderators receive training?",
-              "mode": "single",
-              "options": [
-                {
-                  "id": "PG1723122960773",
-                  "label": "To make sure the company's paper work looks good for audits.",
-                  "feedback": "Whilst it is important to arrange and record appropriate training for moderators, the primary aim of training is not for audit compliance purposes. You can choose another option.",
-                  "correct": false
-                },
-                {
-                  "id": "PG1723122962457",
-                  "label": "To decrease the number of informal supervision sessions.",
-                  "feedback": "Training is useful but should not reduce the opportunity to discuss current work with a supervisor. If possible, it may be valuable to arrange regular catch-up meetings following training. You can choose another option.",
-                  "correct": false
-                },
-                {
-                  "id": "PG1723122965694",
-                  "label": "To ensure that if there was a risk on a forum, the moderator would know how to de-escalate a situation and appropriately support the forum users.",
-                  "feedback": "When a moderator becomes familiar with the processes through training, they are better equipped to handle situations, make decisions, and take appropriate actions swiftly. Training also decreases the risk of them becoming stressed by an unfamiliar situation.",
-                  "correct": true
-                },
-                {
-                  "id": "PG1724748436817",
-                  "label": "To make sure all moderators respond the same way.",
-                  "feedback": "While training will help improve the overall quality of responses moderators provide, these responses will need to be personalised to users’ individual needs. You can choose another option.",
-                  "correct": false
-                }
-              ]
-            }
-          ],
-          "order": 6,
-          "required": true,
-          "transcript": ""
-        },
-        {
-          "id": "PG1723122651256",
-          "type": "mcq",
-          "title": "Question 4",
-          "hidden": false,
-          "kind": "activity",
-          "html": "",
-          "questions": [
-            {
-              "id": "PG1723122651256",
-              "prompt": "Which of the following is a common challenging situation a moderator may face on their forum?",
-              "mode": "single",
-              "options": [
-                {
-                  "id": "PG1723123085714",
-                  "label": "An instance where there is difficulty related to unacceptable forum behaviour.",
-                  "feedback": "A challenging situation may be an instance where there is unacceptable use or behaviour on a forum, such as posting messages which are against forum rules.",
-                  "correct": true
-                },
-                {
-                  "id": "PG1723123088690",
-                  "label": "Technical issues with a forum site.",
-                  "feedback": "Whilst technical issues can cause distress or frustration, it would typically need resolving by technical staff rather than moderators. You can choose another option.",
-                  "correct": false
-                },
-                {
-                  "id": "PG1723123091448",
-                  "label": "Listening to others on forums and giving support.",
-                  "feedback": "Rather than a challenging situation, this is a common example of good use of a forum. You can choose another option.",
-                  "correct": false
-                },
-                {
-                  "id": "PG1724748519572",
-                  "label": "Providing medical advice to a forum user experiencing a health problem.",
-                  "feedback": "Moderators should only provide support that is consistent with their specific roles and responsibilities, which typically does not extend to the provision of medical advice. You can choose another option.",
-                  "correct": false
-                }
-              ]
-            }
-          ],
-          "order": 7,
-          "required": true,
-          "transcript": ""
-        },
-        {
-          "id": "PG1723122651750",
-          "type": "mcq",
-          "title": "Question 5",
-          "hidden": false,
-          "kind": "activity",
-          "html": "",
-          "questions": [
-            {
-              "id": "PG1723122651750",
-              "prompt": "Which of the following is NOT a common reason people give for using online forums?",
-              "mode": "single",
-              "options": [
-                {
-                  "id": "PG1723123246989",
-                  "label": "To help others.",
-                  "feedback": "Many people find supporting others online rewarding. You can choose another option.",
-                  "correct": false
-                },
-                {
-                  "id": "PG1723123249500",
-                  "label": "To find people with similar experiences.",
-                  "feedback": "Reading similar experiences can help normalise mental health challenges. You can choose another option.",
-                  "correct": false
-                },
-                {
-                  "id": "PG1723123251961",
-                  "label": "To feel less isolated.",
-                  "feedback": "Forums are an accessible and convenient means of social connection. You can choose another option.",
-                  "correct": false
-                },
-                {
-                  "id": "PG1723123573213",
-                  "label": "To avoid having to be honest about how they feel.",
-                  "feedback": "Forums can be places for people to open up about their challenges, especially when they are seen as safe and welcoming.",
-                  "correct": true
-                }
-              ]
-            }
-          ],
-          "order": 8,
-          "required": true,
-          "transcript": ""
-        },
-        {
-          "id": "PG1723122652330",
-          "type": "mcq",
-          "title": "Question 6",
-          "hidden": false,
-          "kind": "activity",
-          "html": "",
-          "questions": [
-            {
-              "id": "PG1723122652330",
-              "prompt": "Which of the following is NOT one of the 5 ways to wellbeing?",
-              "mode": "single",
-              "options": [
-                {
-                  "id": "PG1723123626182",
-                  "label": "Connecting with others.",
-                  "feedback": "The five ways to wellbeing are to connect, be active, be present, learn, and give to others. You can choose another option - which is NOT one of the five ways to wellbeing?",
-                  "correct": false
-                },
-                {
-                  "id": "PG1723123630764",
-                  "label": "Being active",
-                  "feedback": "The five ways to wellbeing are to connect, be active, be present, learn, and give to others. You can choose another option - which is NOT one of the five ways to wellbeing?",
-                  "correct": false
-                },
-                {
-                  "id": "PG1723123633317",
-                  "label": "Engaging with social media.",
-                  "feedback": "While social media can be a powerful tool to support wellbeing, for example through peer support forums or other platforms like meditation apps, it can also be a challenge to living well. This could be because the content we access is distressing or dispiriting, or because it draws our attention away from the present. It is valuable to be mindful of how social media is impacting you to achieve a healthy balance.",
-                  "correct": true
-                },
-                {
-                  "id": "PG1723123633898",
-                  "label": "Being more present in the moment.",
-                  "feedback": "The five ways to wellbeing are to connect, be active, be present, learn, and give to others. You can choose another option - which is NOT one of the five ways to wellbeing?",
-                  "correct": false
-                }
-              ]
-            }
-          ],
-          "order": 9,
-          "required": true,
-          "transcript": ""
-        },
-        {
-          "id": "PG1723122652899",
-          "type": "mcq",
-          "title": "Question 7",
-          "hidden": false,
-          "kind": "activity",
-          "html": "",
-          "questions": [
-            {
-              "id": "PG1723122652899",
-              "prompt": "Which of the below is an important aspect of empathy?",
-              "mode": "single",
-              "options": [
-                {
-                  "id": "PG1723123827911",
-                  "label": "Feeling what (we imagine) another person feels.",
-                  "feedback": "An essential aspect of empathy involves viewing others’ feelings from their perspectives.",
-                  "correct": true
-                },
-                {
-                  "id": "PG1723123828980",
-                  "label": "Worrying about another person’s situation.",
-                  "feedback": "The essential aspect of empathy involves viewing others’ feelings from their perspectives. While we may be worried about someone’s wellbeing, this worry is not a fundamental component of empathy. You can choose another option.",
-                  "correct": false
-                },
-                {
-                  "id": "PG1723123829204",
-                  "label": "Feeling sorry for someone",
-                  "feedback": "Feeling sorry for someone, from your own point of view, is showing sympathy not empathy. You can choose another option.",
-                  "correct": false
-                },
-                {
-                  "id": "PG1723123829461",
-                  "label": "Trying to solve another person’s problems.",
-                  "feedback": "While we may wish to support someone through their difficulties, attempting to solve their problems is not a fundamental component of empathy. You can choose another option.",
-                  "correct": false
-                }
-              ]
-            }
-          ],
-          "order": 10,
-          "required": true,
-          "transcript": ""
-        },
-        {
-          "id": "PG1723122653438",
-          "type": "mcq",
-          "title": "Question 8",
-          "hidden": false,
-          "kind": "activity",
-          "html": "",
-          "questions": [
-            {
-              "id": "PG1723122653438",
-              "prompt": "How could a moderator improve their ability to provide effective responses in the forum?",
-              "mode": "multiple",
-              "options": [
-                {
-                  "id": "PG1723124581690",
-                  "label": "Before sending a response, read the text aloud to see if it sounds natural and authentic.",
-                  "feedback": "Responses that come across as natural help users feel like they are genuinely connecting with another person.",
-                  "correct": true
-                },
-                {
-                  "id": "PG1723124583384",
-                  "label": "Review previous posts by other moderators to better understand the style and tone of effective responses.",
-                  "feedback": "Getting a feel for the kinds of responses people have found valuable in the past can help to develop your own style of moderation.",
-                  "correct": true
-                },
-                {
-                  "id": "PG1723124583615",
-                  "label": "Discuss the post with another moderator and/or supervisor before responding.",
-                  "feedback": "Checking your planned response can help make sure it communicates the message and tone you are aiming for.",
-                  "correct": true
-                },
-                {
-                  "id": "PG1723124583898",
-                  "label": "Copy and paste a pre-written template.",
-                  "feedback": "Using a template when directly responding to users who are reaching out for support risks your responses seeming impersonal. Make sure your responses are personalised and address the issues raised by the user.",
-                  "correct": false
-                }
-              ]
-            }
-          ],
-          "order": 11,
-          "required": true,
-          "transcript": ""
-        },
-        {
-          "id": "PG1723122722565",
-          "type": "mcq",
-          "title": "Question 9",
-          "hidden": false,
-          "kind": "activity",
-          "html": "",
-          "questions": [
-            {
-              "id": "PG1723122722565",
-              "prompt": "A user posts starts a thread about their recent difficulties with exam stress. How might a moderator respond effectively in this situation?",
-              "mode": "multiple",
-              "options": [
-                {
-                  "id": "PG1723124896600",
-                  "label": "By recognising the user’s difficulties and inviting further exploration of their situation.",
-                  "feedback": "Recognising the user's difficulties can validate their experience and invite them to say more about what support they need.",
-                  "correct": true
-                },
-                {
-                  "id": "PG1723124897528",
-                  "label": "By sharing approved signposting resources specifically related to exam stress.",
-                  "feedback": "Approved signposting resources can help the user find relevant support while keeping the moderator within their role.",
-                  "correct": true
-                },
-                {
-                  "id": "PG1723124897711",
-                  "label": "By replying with a recent article from a reputable website about managing exam stress.",
-                  "feedback": "A reputable article can be useful when it is relevant and shared alongside a supportive response rather than as a replacement for listening.",
-                  "correct": true
-                },
-                {
-                  "id": "PG1723124897949",
-                  "label": "By asking other users to share their experience of managing wellbeing while studying.",
-                  "feedback": "Inviting other users to share experiences can encourage peer support, as long as the thread remains safe and within forum guidelines.",
-                  "correct": true
-                }
-              ]
-            }
-          ],
-          "order": 12,
-          "required": true,
-          "transcript": ""
-        },
-        {
-          "id": "PG1723109852180",
-          "type": "textMatch",
-          "title": "Question 10",
-          "hidden": false,
-          "kind": "activity",
-          "html": "<p>Below are three situations which might happen on a forum. In the top right, three responses will appear. Drag and drop the response to the situation. </p>",
-          "maxAttempts": 3,
-          "matches": [
-            {
-              "id": "PG1723109857354",
-              "prompt": "Someone posted about a triggering topic",
-              "answer": "Move, edit, or delete the content if it presents a risk of harm to the wider community"
-            },
-            {
-              "id": "PG1723109913406",
-              "prompt": "A user continuously engages in minor rule breaking behaviour",
-              "answer": "Provide information on correct use. If this ignored, considering restricting the account’s access to the forum."
-            },
-            {
-              "id": "PG1723110041485",
-              "prompt": "A disagreement between users looks like it is becoming heated",
-              "answer": "Closely follow the thread to ensure posts remain within forum rules. Take action to prevent escalation if necessary, such as reminding users of forum rules."
-            }
-          ],
-          "order": 13,
-          "required": true,
-          "transcript": ""
-        },
-        {
-          "id": "PG1724168923210",
-          "type": "results",
-          "title": "Quiz results",
-          "hidden": false,
-          "kind": "html",
-          "html": "<p>Well done for completing the training. </p>",
-          "order": 14,
-          "required": true,
-          "transcript": ""
         }
       ],
       "resources": []
     }
   ],
+  "finalQuiz": {
+    "steps": [
+      {
+        "id": "PG1723122455626",
+        "type": "mcq",
+        "title": "Question 1",
+        "hidden": false,
+        "kind": "activity",
+        "html": "",
+        "questions": [
+          {
+            "id": "PG1723122455626",
+            "prompt": "What is a risk?",
+            "mode": "single",
+            "options": [
+              {
+                "id": "PG1723122530876",
+                "label": "A set of documents.",
+                "feedback": "If there is a risk, the situation may need to be recorded in specific documents such as risk log. However, the risk itself is not the documents associated with the recording of the situation. You can choose another option.",
+                "correct": false
+              },
+              {
+                "id": "PG1723122533510",
+                "label": "The identification of a hazard, the likelihood of the hazard occurring and the impact.",
+                "feedback": "A risk is a situation involving exposure to danger and the possibility of something bad happening. In online forums, this often refers to risk of harm to individuals or the community.",
+                "correct": true
+              },
+              {
+                "id": "PG1723122535212",
+                "label": "The process of logging lessons learned.",
+                "feedback": "Lesson learned may help prevent risks occurring in the future by influencing processes such as safeguarding procedures. However, this is not the risk itself. You can choose another option.",
+                "correct": false
+              },
+              {
+                "id": "PG1724748220805",
+                "label": "The process of signposting forum users to other services",
+                "feedback": "Where risk of harm is present, it may be appropriate to signpost users to alternative resources depending on the specific forum’s risk management protocol. However, this process is not the risk itself. You can choose another option.",
+                "correct": false
+              }
+            ]
+          }
+        ],
+        "order": 1,
+        "required": true
+      },
+      {
+        "id": "PG1723122648545",
+        "type": "mcq",
+        "title": "Question 2",
+        "hidden": false,
+        "kind": "activity",
+        "html": "",
+        "questions": [
+          {
+            "id": "PG1723122648545",
+            "prompt": "What is an escalation protocol?",
+            "mode": "single",
+            "options": [
+              {
+                "id": "PG1723122822288",
+                "label": "A process which a moderator can follow to help categorise a concern and be guided on actions to take to support the person in the situation.",
+                "feedback": "An escalation protocol should be a useful, detailed, step by step guide that will enable moderators to de-escalate or manage a risk.",
+                "correct": true
+              },
+              {
+                "id": "PG1723122824045",
+                "label": "A flowchart which can used to prevent risks occurring at all.",
+                "feedback": "Some escalation protocols may not be in a flowchart form. How to define the protocol will be agreed locally e.g. a list, contact sheet etc. The protocol will not prevent risks occurring but will ensure good management of risks if they occur. You can choose another option",
+                "correct": false
+              },
+              {
+                "id": "PG1723122826205",
+                "label": "A formal communication tool.",
+                "feedback": "An escalation protocol is a guide on how to handle risk if they occur. Organisations will determine the formality of their protocol; some may find informal methods work best. You can choose another option",
+                "correct": false
+              },
+              {
+                "id": "PG1724748381540",
+                "label": "A plan for managing workplace stress.",
+                "feedback": "An escalation protocol typically relates to user distress. However, organisations should plan for how moderators can manage their wellbeing in the workplace. You can choose another option.",
+                "correct": false
+              }
+            ]
+          }
+        ],
+        "order": 2,
+        "required": true
+      },
+      {
+        "id": "PG1723122650610",
+        "type": "mcq",
+        "title": "Question 3",
+        "hidden": false,
+        "kind": "activity",
+        "html": "",
+        "questions": [
+          {
+            "id": "PG1723122650610",
+            "prompt": "Why is it important that moderators receive training?",
+            "mode": "single",
+            "options": [
+              {
+                "id": "PG1723122960773",
+                "label": "To make sure the company's paper work looks good for audits.",
+                "feedback": "Whilst it is important to arrange and record appropriate training for moderators, the primary aim of training is not for audit compliance purposes. You can choose another option.",
+                "correct": false
+              },
+              {
+                "id": "PG1723122962457",
+                "label": "To decrease the number of informal supervision sessions.",
+                "feedback": "Training is useful but should not reduce the opportunity to discuss current work with a supervisor. If possible, it may be valuable to arrange regular catch-up meetings following training. You can choose another option.",
+                "correct": false
+              },
+              {
+                "id": "PG1723122965694",
+                "label": "To ensure that if there was a risk on a forum, the moderator would know how to de-escalate a situation and appropriately support the forum users.",
+                "feedback": "When a moderator becomes familiar with the processes through training, they are better equipped to handle situations, make decisions, and take appropriate actions swiftly. Training also decreases the risk of them becoming stressed by an unfamiliar situation.",
+                "correct": true
+              },
+              {
+                "id": "PG1724748436817",
+                "label": "To make sure all moderators respond the same way.",
+                "feedback": "While training will help improve the overall quality of responses moderators provide, these responses will need to be personalised to users’ individual needs. You can choose another option.",
+                "correct": false
+              }
+            ]
+          }
+        ],
+        "order": 3,
+        "required": true
+      },
+      {
+        "id": "PG1723122651256",
+        "type": "mcq",
+        "title": "Question 4",
+        "hidden": false,
+        "kind": "activity",
+        "html": "",
+        "questions": [
+          {
+            "id": "PG1723122651256",
+            "prompt": "Which of the following is a common challenging situation a moderator may face on their forum?",
+            "mode": "single",
+            "options": [
+              {
+                "id": "PG1723123085714",
+                "label": "An instance where there is difficulty related to unacceptable forum behaviour.",
+                "feedback": "A challenging situation may be an instance where there is unacceptable use or behaviour on a forum, such as posting messages which are against forum rules.",
+                "correct": true
+              },
+              {
+                "id": "PG1723123088690",
+                "label": "Technical issues with a forum site.",
+                "feedback": "Whilst technical issues can cause distress or frustration, it would typically need resolving by technical staff rather than moderators. You can choose another option.",
+                "correct": false
+              },
+              {
+                "id": "PG1723123091448",
+                "label": "Listening to others on forums and giving support.",
+                "feedback": "Rather than a challenging situation, this is a common example of good use of a forum. You can choose another option.",
+                "correct": false
+              },
+              {
+                "id": "PG1724748519572",
+                "label": "Providing medical advice to a forum user experiencing a health problem.",
+                "feedback": "Moderators should only provide support that is consistent with their specific roles and responsibilities, which typically does not extend to the provision of medical advice. You can choose another option.",
+                "correct": false
+              }
+            ]
+          }
+        ],
+        "order": 4,
+        "required": true
+      },
+      {
+        "id": "PG1723122651750",
+        "type": "mcq",
+        "title": "Question 5",
+        "hidden": false,
+        "kind": "activity",
+        "html": "",
+        "questions": [
+          {
+            "id": "PG1723122651750",
+            "prompt": "Which of the following is NOT a common reason people give for using online forums?",
+            "mode": "single",
+            "options": [
+              {
+                "id": "PG1723123246989",
+                "label": "To help others.",
+                "feedback": "Many people find supporting others online rewarding. You can choose another option.",
+                "correct": false
+              },
+              {
+                "id": "PG1723123249500",
+                "label": "To find people with similar experiences.",
+                "feedback": "Reading similar experiences can help normalise mental health challenges. You can choose another option.",
+                "correct": false
+              },
+              {
+                "id": "PG1723123251961",
+                "label": "To feel less isolated.",
+                "feedback": "Forums are an accessible and convenient means of social connection. You can choose another option.",
+                "correct": false
+              },
+              {
+                "id": "PG1723123573213",
+                "label": "To avoid having to be honest about how they feel.",
+                "feedback": "Forums can be places for people to open up about their challenges, especially when they are seen as safe and welcoming.",
+                "correct": true
+              }
+            ]
+          }
+        ],
+        "order": 5,
+        "required": true
+      },
+      {
+        "id": "PG1723122652330",
+        "type": "mcq",
+        "title": "Question 6",
+        "hidden": false,
+        "kind": "activity",
+        "html": "",
+        "questions": [
+          {
+            "id": "PG1723122652330",
+            "prompt": "Which of the following is NOT one of the 5 ways to wellbeing?",
+            "mode": "single",
+            "options": [
+              {
+                "id": "PG1723123626182",
+                "label": "Connecting with others.",
+                "feedback": "The five ways to wellbeing are to connect, be active, be present, learn, and give to others. You can choose another option - which is NOT one of the five ways to wellbeing?",
+                "correct": false
+              },
+              {
+                "id": "PG1723123630764",
+                "label": "Being active",
+                "feedback": "The five ways to wellbeing are to connect, be active, be present, learn, and give to others. You can choose another option - which is NOT one of the five ways to wellbeing?",
+                "correct": false
+              },
+              {
+                "id": "PG1723123633317",
+                "label": "Engaging with social media.",
+                "feedback": "While social media can be a powerful tool to support wellbeing, for example through peer support forums or other platforms like meditation apps, it can also be a challenge to living well. This could be because the content we access is distressing or dispiriting, or because it draws our attention away from the present. It is valuable to be mindful of how social media is impacting you to achieve a healthy balance.",
+                "correct": true
+              },
+              {
+                "id": "PG1723123633898",
+                "label": "Being more present in the moment.",
+                "feedback": "The five ways to wellbeing are to connect, be active, be present, learn, and give to others. You can choose another option - which is NOT one of the five ways to wellbeing?",
+                "correct": false
+              }
+            ]
+          }
+        ],
+        "order": 6,
+        "required": true
+      },
+      {
+        "id": "PG1723122652899",
+        "type": "mcq",
+        "title": "Question 7",
+        "hidden": false,
+        "kind": "activity",
+        "html": "",
+        "questions": [
+          {
+            "id": "PG1723122652899",
+            "prompt": "Which of the below is an important aspect of empathy?",
+            "mode": "single",
+            "options": [
+              {
+                "id": "PG1723123827911",
+                "label": "Feeling what (we imagine) another person feels.",
+                "feedback": "An essential aspect of empathy involves viewing others’ feelings from their perspectives.",
+                "correct": true
+              },
+              {
+                "id": "PG1723123828980",
+                "label": "Worrying about another person’s situation.",
+                "feedback": "The essential aspect of empathy involves viewing others’ feelings from their perspectives. While we may be worried about someone’s wellbeing, this worry is not a fundamental component of empathy. You can choose another option.",
+                "correct": false
+              },
+              {
+                "id": "PG1723123829204",
+                "label": "Feeling sorry for someone",
+                "feedback": "Feeling sorry for someone, from your own point of view, is showing sympathy not empathy. You can choose another option.",
+                "correct": false
+              },
+              {
+                "id": "PG1723123829461",
+                "label": "Trying to solve another person’s problems.",
+                "feedback": "While we may wish to support someone through their difficulties, attempting to solve their problems is not a fundamental component of empathy. You can choose another option.",
+                "correct": false
+              }
+            ]
+          }
+        ],
+        "order": 7,
+        "required": true
+      },
+      {
+        "id": "PG1723122653438",
+        "type": "mcq",
+        "title": "Question 8",
+        "hidden": false,
+        "kind": "activity",
+        "html": "",
+        "questions": [
+          {
+            "id": "PG1723122653438",
+            "prompt": "How could a moderator improve their ability to provide effective responses in the forum?",
+            "mode": "multiple",
+            "options": [
+              {
+                "id": "PG1723124581690",
+                "label": "Before sending a response, read the text aloud to see if it sounds natural and authentic.",
+                "feedback": "Responses that come across as natural help users feel like they are genuinely connecting with another person.",
+                "correct": true
+              },
+              {
+                "id": "PG1723124583384",
+                "label": "Review previous posts by other moderators to better understand the style and tone of effective responses.",
+                "feedback": "Getting a feel for the kinds of responses people have found valuable in the past can help to develop your own style of moderation.",
+                "correct": true
+              },
+              {
+                "id": "PG1723124583615",
+                "label": "Discuss the post with another moderator and/or supervisor before responding.",
+                "feedback": "Checking your planned response can help make sure it communicates the message and tone you are aiming for.",
+                "correct": true
+              },
+              {
+                "id": "PG1723124583898",
+                "label": "Copy and paste a pre-written template.",
+                "feedback": "Using a template when directly responding to users who are reaching out for support risks your responses seeming impersonal. Make sure your responses are personalised and address the issues raised by the user.",
+                "correct": false
+              }
+            ]
+          }
+        ],
+        "order": 8,
+        "required": true
+      },
+      {
+        "id": "PG1723122722565",
+        "type": "mcq",
+        "title": "Question 9",
+        "hidden": false,
+        "kind": "activity",
+        "html": "",
+        "questions": [
+          {
+            "id": "PG1723122722565",
+            "prompt": "A user posts starts a thread about their recent difficulties with exam stress. How might a moderator respond effectively in this situation?",
+            "mode": "multiple",
+            "options": [
+              {
+                "id": "PG1723124896600",
+                "label": "By recognising the user’s difficulties and inviting further exploration of their situation.",
+                "feedback": "",
+                "correct": true
+              },
+              {
+                "id": "PG1723124897528",
+                "label": "By sharing approved signposting resources specifically related to exam stress.",
+                "feedback": "",
+                "correct": true
+              },
+              {
+                "id": "PG1723124897711",
+                "label": "By replying with a recent article from a reputable website about managing exam stress.",
+                "feedback": "",
+                "correct": true
+              },
+              {
+                "id": "PG1723124897949",
+                "label": "By asking other users to share their experience of managing wellbeing while studying.",
+                "feedback": "",
+                "correct": true
+              }
+            ]
+          }
+        ],
+        "order": 9,
+        "required": true
+      },
+      {
+        "id": "PG1723109852180",
+        "type": "textMatch",
+        "title": "Question 10",
+        "hidden": false,
+        "kind": "activity",
+        "html": "<p>Below are three situations which might happen on a forum. In the top right, three responses will appear. Drag and drop the response to the situation. </p>",
+        "maxAttempts": 3,
+        "matches": [
+          {
+            "id": "PG1723109857354",
+            "prompt": "Someone posted about a triggering topic",
+            "answer": "Move, edit, or delete the content if it presents a risk of harm to the wider community"
+          },
+          {
+            "id": "PG1723109913406",
+            "prompt": "A user continuously engages in minor rule breaking behaviour",
+            "answer": "Provide information on correct use. If this ignored, considering restricting the account’s access to the forum."
+          },
+          {
+            "id": "PG1723110041485",
+            "prompt": "A disagreement between users looks like it is becoming heated",
+            "answer": "Closely follow the thread to ensure posts remain within forum rules. Take action to prevent escalation if necessary, such as reminding users of forum rules."
+          }
+        ],
+        "order": 10,
+        "required": true
+      }
+    ]
+  },
   "glossary": [
     {
       "term": "#",

@@ -300,6 +300,26 @@
       }
     },
     {
+      "linkId": "PG1723125287214",
+      "outcome": "excluded",
+      "destination": "/quiz",
+      "rationale": "The redundant final-quiz title page is removed from the final self-reflection section; the quiz itself remains available as the standalone final quiz route.",
+      "evidence": [
+        "src/content/generated/course-content.json",
+        "src/components/final-quiz.tsx"
+      ]
+    },
+    {
+      "linkId": "PG1724168923210",
+      "outcome": "excluded",
+      "destination": "/quiz",
+      "rationale": "The legacy quiz-results shell is removed from the final self-reflection section because the standalone final quiz route provides the learner result.",
+      "evidence": [
+        "src/content/generated/course-content.json",
+        "src/components/final-quiz.tsx"
+      ]
+    },
+    {
       "linkId": "PG1719304590384",
       "outcome": "excluded",
       "destination": "/quiz",

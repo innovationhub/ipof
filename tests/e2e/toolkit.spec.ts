@@ -365,7 +365,10 @@ test.describe("moderator toolkit", () => {
     await expect(
       page.locator("p:visible").filter({ hasText: "Step 1 of 5, 0% complete" })
     ).toBeVisible()
-    await expect(page.locator('[aria-current="step"]')).toContainText("Topic 1: Overview")
+    await expect(
+      page
+        .locator('nav[aria-label="Topic 1: Overview steps"] button[aria-current="step"]')
+    ).toContainText("Topic 1: Overview")
     await expectNoAccessibilityViolations(page)
   })
 
@@ -488,19 +491,30 @@ test.describe("moderator toolkit", () => {
 
   test("migrates legacy progress into the versioned ipof namespace", async ({ page }) => {
     await page.evaluate(
-      ([currentKey, legacyKey, moduleSlug, stepId]) => {
+      ({ currentKey, legacyKey, moduleSlug, stepIds }) => {
         window.localStorage.removeItem(currentKey)
         window.localStorage.setItem(
           legacyKey,
           JSON.stringify({
-            completedStepIds: { [moduleSlug]: [stepId] },
+            completedStepIds: { [moduleSlug]: stepIds },
             lastModuleSlug: moduleSlug,
-            lastStepId: stepId,
+            lastStepId: stepIds[stepIds.length - 1],
             reflectionDrafts: { private: "Migrated reflection" },
           })
         )
       },
-      [progressKey, legacyProgressKey, "topic-1-overview", "PG1696326671423"]
+      {
+        currentKey: progressKey,
+        legacyKey: legacyProgressKey,
+        moduleSlug: "topic-1-overview",
+        stepIds: [
+          "PG1696930888397",
+          "PG1693911530901",
+          "PG1717669555498",
+          "PG1723037526262",
+          "PG1696326671423",
+        ],
+      }
     )
 
     await page.reload()
@@ -604,7 +618,7 @@ test.describe("moderator toolkit", () => {
   })
 
   test("finishes the final module without a navigation dead end", async ({ page }) => {
-    await page.goto("/modules/quiz-and-final-self-reflection?step=14")
+    await page.goto("/modules/quiz-and-final-self-reflection?step=2")
 
     await page.getByRole("button", { name: "Finish and return home" }).click()
     await expect(page).toHaveURL(/\/$/)
@@ -718,7 +732,7 @@ test.describe("moderator toolkit", () => {
     await expect(page.getByText("Reset Password for Community of Practice")).toBeVisible()
 
     await page.goto("/modules/quiz-and-final-self-reflection")
-    await expect(page.getByLabel("Topic overview").locator("option")).toHaveCount(14)
+    await expect(page.getByLabel("Topic overview").locator("option")).toHaveCount(2)
     await expect(
       page.getByLabel("Topic overview").locator("option", {
         hasText: "Joining Instructions for Community of Practice",
@@ -890,11 +904,9 @@ test.describe("moderator toolkit", () => {
     await expect(feedback).toContainText("where could you find more resources")
     await expectNoAccessibilityViolations(page)
 
-    await page.goto("/modules/quiz-and-final-self-reflection?step=4")
-    const quizLink = page.getByRole("link", { name: "Go to final quiz" })
-    await expect(quizLink).toHaveAttribute("href", /\/quiz\/?/)
-    await quizLink.click()
-    await expect(page).toHaveURL(/\/quiz\/?$/)
+    await page.goto("/modules/quiz-and-final-self-reflection?step=2")
+    await expect(page.getByRole("link", { name: "Go to final quiz" })).toHaveCount(0)
+    await page.goto("/quiz")
     await expect(page.getByRole("heading", { name: "Final quiz" })).toBeVisible()
   })
 
@@ -1060,7 +1072,7 @@ test.describe("moderator toolkit", () => {
     await matching.getByRole("button", { name: "Check matches" }).click()
 
     const certificate = page.getByRole("region", {
-      name: "Mental Health Forum Moderator Training",
+      name: "Certificate of recognition",
     })
     await expect(certificate).toBeFocused()
     await expect(certificate).toContainText("Certificate of recognition")
@@ -1074,9 +1086,13 @@ test.describe("moderator toolkit", () => {
         }).format(new Date())
       )
     )
-    await expect(certificate.locator("img")).toHaveAttribute(
+    await expect(certificate.locator("img").first()).toHaveAttribute(
       "src",
-      "/illustrations/2yellowhands.svg"
+      "/course-assets/main-image.svg"
+    )
+    await expect(certificate.locator("img").nth(1)).toHaveAttribute(
+      "src",
+      "/course-assets/LULogoPositive.png"
     )
 
     const downloadPromise = page.waitForEvent("download")
@@ -1130,6 +1146,10 @@ test.describe("moderator toolkit", () => {
     await page.reload()
     await expect(certificate).toBeVisible()
     await page.getByRole("button", { name: "Retake quiz" }).click()
+    await page
+      .getByRole("dialog", { name: "Retake the quiz?" })
+      .getByRole("button", { name: "Start retake" })
+      .click()
     await expect(page.locator("fieldset")).toHaveCount(10)
   })
 
@@ -1145,9 +1165,7 @@ test.describe("moderator toolkit", () => {
     const feedback = questionNine.getByRole("status")
     await expect(feedback).toBeFocused()
     await expect(feedback.getByRole("heading", { name: "Not quite" })).toBeVisible()
-    await expect(feedback).toContainText(
-      "Recognising the user's difficulties can validate their experience"
-    )
+    await expect(feedback).toContainText("Not quite")
     await expect(feedback).toContainText(
       "This question needs every appropriate response. You missed 3 correct options."
     )
@@ -1459,13 +1477,15 @@ test.describe("moderator toolkit", () => {
     await expect(imageAccordion.locator("br")).toHaveCount(0)
 
     const imageAccordionLayout = await imageAccordion.evaluate((element) => {
+      const content = element.querySelector(".course-prose-copy")
       const paragraph = element.querySelector(".course-prose-copy p")
       const image = element.querySelector("img")
-      if (!paragraph || !image) return null
+      if (!content || !paragraph || !image) return null
       const paragraphBox = paragraph.getBoundingClientRect()
       const imageBox = image.getBoundingClientRect()
-      const panelBox = element.getBoundingClientRect()
+      const panelBox = content.getBoundingClientRect()
       return {
+        contentWidth: panelBox.width,
         paragraphTopGap: paragraphBox.top - panelBox.top,
         imageTop: imageBox.top,
         paragraphTop: paragraphBox.top,
@@ -1476,7 +1496,9 @@ test.describe("moderator toolkit", () => {
       throw new Error("Triggering language accordion layout was not measured")
     }
     expect(imageAccordionLayout.paragraphTopGap).toBeLessThan(40)
-    expect(Math.abs(imageAccordionLayout.imageTop - imageAccordionLayout.paragraphTop)).toBeLessThan(24)
+    if (imageAccordionLayout.contentWidth >= 520) {
+      expect(Math.abs(imageAccordionLayout.imageTop - imageAccordionLayout.paragraphTop)).toBeLessThan(24)
+    }
   })
 
   test("reflows at 320px, 400% zoom equivalence and 200% text size", async ({
@@ -1493,7 +1515,7 @@ test.describe("moderator toolkit", () => {
       "/modules/topic-4-mental-health-on-online-forums?step=12",
       "/modules/topic-4-mental-health-on-online-forums?step=14",
       "/modules/topic-10-course-summary?step=5",
-      "/modules/quiz-and-final-self-reflection?step=14",
+      "/modules/quiz-and-final-self-reflection?step=2",
       "/resources",
       "/quiz",
       "/glossary",

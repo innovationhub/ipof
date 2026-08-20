@@ -4,7 +4,7 @@ This register covers deployable course images, downloads and external destinatio
 
 ## Summary
 
-- 36 locally hosted course images
+- 37 locally hosted course images
 - 3 locally hosted PDF downloads with HTML equivalents
 - 17 distinct governed external destinations
 - 10 obsolete player-control images excluded
@@ -15,6 +15,7 @@ This register covers deployable course images, downloads and external destinatio
 | Path | Size | SHA-256 |
 | --- | ---: | --- |
 | /course-assets/2yellowhands.svg | 4 KB | `7e106057aa39f409da8145374b54065e65ab2da0d34e6a984e5a4a75dd2c7bff` |
+| /course-assets/LULogoPositive.png | 33 KB | `45a3f7eacf04707a0540f6b5b60adc8664d01e4246b9fff36198d45364924c6a` |
 | /course-assets/course-summary.png | 355 KB | `8ec5d8341dc87c697930f729556d784a2c0e2309acaf66d73b50157596e52a2b` |
 | /course-assets/emotions-wheel.png | 1497 KB | `2914eb7f677af616fc5d1e86fbe20b5d341514f5a7949de384c5745549718c07` |
 | /course-assets/figuregreenspiral.svg | 4 KB | `d6d2a2e31d7a463032e1939d1b5b5b9186451a6378c31de5a9a610556eefc858` |
