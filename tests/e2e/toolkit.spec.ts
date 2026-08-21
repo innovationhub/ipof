@@ -45,6 +45,18 @@ async function expectNoHorizontalOverflow(page: Page) {
     .toBe(true)
 }
 
+async function expectWithinViewport(page: Page, locator: Locator) {
+  const viewport = page.viewportSize()
+  expect(viewport).not.toBeNull()
+  const box = await locator.boundingBox()
+  expect(box).not.toBeNull()
+
+  expect(box!.x).toBeGreaterThanOrEqual(-1)
+  expect(box!.y).toBeGreaterThanOrEqual(-1)
+  expect(box!.x + box!.width).toBeLessThanOrEqual(viewport!.width + 1)
+  expect(box!.y + box!.height).toBeLessThanOrEqual(viewport!.height + 1)
+}
+
 async function followMainNavigation(page: Page, name: string) {
   const navigationButton = page.getByRole("button", { name: "Open navigation" })
   if (await navigationButton.isVisible()) await navigationButton.click()
@@ -866,23 +878,45 @@ test.describe("moderator toolkit", () => {
     await expectNoAccessibilityViolations(page)
   })
 
-  test("provides the complete text alternative for the emotions diagram", async ({ page }) => {
+  test("provides an accessible interactive text explorer for the emotions diagram", async ({
+    page,
+  }) => {
     await page.goto("/modules/topic-4-mental-health-on-online-forums?step=12")
 
     await expect(page.getByRole("img", { name: "Emotions colour wheel" })).toBeVisible()
-    const definitions = page.getByRole("region", { name: "Emotion definitions" })
-    for (const term of [
-      "Fearful",
-      "Overwhelmed",
-      "Thankful",
-      "Fragile",
-      "Hopeful",
-      "Resentful",
-    ]) {
-      await expect(definitions.getByText(term, { exact: true })).toBeVisible()
-    }
-    await expect(definitions.getByText(/Feeling or showing fear or anxiety/)).toBeVisible()
+    const tools = page.getByRole("complementary", { name: "Learning tools" })
+    const explorer = tools.getByRole("region", { name: "Explore the wheel as text" })
+    await expect(explorer).toBeVisible()
+    await expect(explorer.getByText(/Private activity/)).toBeVisible()
+    await expect(
+      page.getByText("Read the complete emotion wheel text list")
+    ).toHaveCount(0)
+
+    await page.getByRole("button", { name: "View large wheel" }).click()
+    const dialog = page.getByRole("dialog", { name: "Emotion wheel, full size" })
+    await expect(dialog).toBeVisible()
+    await expectWithinViewport(page, dialog)
+    await expectWithinViewport(
+      page,
+      dialog.getByRole("img", { name: "Emotions colour wheel" })
+    )
+    await expectNoHorizontalOverflow(page)
+    await page.keyboard.press("Escape")
+    await expect(dialog).toBeHidden()
+
+    await explorer.getByRole("button", { name: "Angry" }).click()
+    await expect(explorer.getByText("Broad feeling: Angry")).toBeVisible()
+    await expect(explorer.getByText(/strong displeasure/).first()).toBeVisible()
+    await explorer.getByRole("button", { name: "Let down" }).click()
+    await expect(explorer.getByText("Angry > Let down")).toBeVisible()
+    await expect(explorer.getByText(/did not meet your needs/).first()).toBeVisible()
+    await explorer.getByRole("button", { name: "Resentful" }).click()
+    await expect(explorer.getByRole("status")).toContainText(
+      "Feeling angry about having to accept something or someone you dislike."
+    )
+
     await expectNoAccessibilityViolations(page)
+    await expectNoHorizontalOverflow(page)
   })
 
   test("supports a keyboard-only opinion activity and sends final questions to the quiz", async ({
