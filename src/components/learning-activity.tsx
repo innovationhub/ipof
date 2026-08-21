@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
+import { ArrowLeftIcon, RotateCcwIcon } from "lucide-react"
 import * as React from "react"
 
 import { SafeHtml } from "@/components/safe-html"
@@ -51,7 +52,7 @@ function StepMarker({
     <li
       aria-current={current ? "step" : undefined}
       className={cn(
-        "grid gap-1 text-[0.75rem] font-bold leading-tight text-muted-foreground",
+        "grid justify-items-center gap-1 text-center text-[0.75rem] font-bold leading-tight text-muted-foreground",
         current && "text-primary-text"
       )}
     >
@@ -99,7 +100,7 @@ function ChoiceGrid({ children }: { children: React.ReactNode }) {
 
 function EmotionDefinitionNote({ term }: { term: EmotionWheelTerm }) {
   return (
-    <div className="mt-3 rounded-md bg-muted/60 px-3 py-2 text-sm leading-6 text-muted-foreground">
+    <div className="my-3 rounded-md bg-muted/60 px-3 py-2 text-sm leading-6 text-muted-foreground">
       <p>
         <span className="font-bold text-foreground">{term.title}:</span> {term.definition}
       </p>
@@ -177,6 +178,18 @@ export function EmotionWheelTextExplorer({ stepId }: { stepId: string }) {
     setSelectedTermId("")
   }
 
+  function goBack() {
+    if (selectedTermId) {
+      setSelectedTermId("")
+      return
+    }
+    if (selectedGroupId) {
+      setSelectedGroupId("")
+      return
+    }
+    setSelectedCategoryId("")
+  }
+
   return (
     <section
       aria-labelledby={`emotion-wheel-explorer-${stepId}`}
@@ -217,64 +230,62 @@ export function EmotionWheelTextExplorer({ stepId }: { stepId: string }) {
         />
       </ol>
 
-      <fieldset className="mt-5 min-w-0">
-        <legend className="mb-3 text-sm font-bold">What feels closest right now?</legend>
-        <ChoiceGrid>
-          {emotionWheelCategories.map((category) => (
-            <EmotionChoiceButton
-              key={category.id}
-              item={category}
-              pressed={selectedCategoryId === category.id}
-              onClick={() => chooseCategory(category)}
-            />
-          ))}
-        </ChoiceGrid>
-        {selectedCategory ? <EmotionDefinitionNote term={selectedCategory} /> : null}
-      </fieldset>
-
-      {selectedCategory ? (
-        <div className="mt-5 border-t border-border pt-4">
-          <fieldset className="min-w-0">
-            <div className="mb-3 text-sm text-muted-foreground">
-              Broad feeling: {selectedCategory.title}
-            </div>
-            <legend className="mb-3 text-sm font-bold">
-              Can you make that more specific?
-            </legend>
-            <ChoiceGrid>
-              {selectedCategory.groups.map((group) => (
-                <EmotionChoiceButton
-                  key={group.id}
-                  item={group}
-                  pressed={selectedGroupId === group.id}
-                  onClick={() => chooseGroup(group)}
-                />
-              ))}
-            </ChoiceGrid>
-            {selectedGroup ? <EmotionDefinitionNote term={selectedGroup} /> : null}
-          </fieldset>
-        </div>
+      {explorerStep === 1 ? (
+        <fieldset className="mt-5 min-w-0">
+          <legend className="mb-3 text-sm font-bold">What feels closest right now?</legend>
+          <ChoiceGrid>
+            {emotionWheelCategories.map((category) => (
+              <EmotionChoiceButton
+                key={category.id}
+                item={category}
+                pressed={selectedCategoryId === category.id}
+                onClick={() => chooseCategory(category)}
+              />
+            ))}
+          </ChoiceGrid>
+        </fieldset>
       ) : null}
 
-      {selectedCategory && selectedGroup ? (
-        <div className="mt-5 border-t border-border pt-4">
-          <fieldset className="min-w-0">
-            <div className="mb-3 text-sm text-muted-foreground">
-              {selectedCategory.title} &gt; {selectedGroup.title}
-            </div>
-            <legend className="mb-3 text-sm font-bold">Which word feels closest?</legend>
-            <ChoiceGrid>
-              {selectedGroup.terms.map((term) => (
-                <EmotionChoiceButton
-                  key={term.id}
-                  item={term}
-                  pressed={selectedTermId === term.id}
-                  onClick={() => chooseTerm(term)}
-                />
-              ))}
-            </ChoiceGrid>
-          </fieldset>
-        </div>
+      {explorerStep === 2 && selectedCategory ? (
+        <fieldset className="mt-5 min-w-0">
+          <legend className="mb-3 text-sm font-bold">
+            Can you make that more specific?
+          </legend>
+          <div className="mb-3 text-sm text-muted-foreground">
+            Broad feeling: {selectedCategory.title}
+          </div>
+          <EmotionDefinitionNote term={selectedCategory} />
+          <ChoiceGrid>
+            {selectedCategory.groups.map((group) => (
+              <EmotionChoiceButton
+                key={group.id}
+                item={group}
+                pressed={selectedGroupId === group.id}
+                onClick={() => chooseGroup(group)}
+              />
+            ))}
+          </ChoiceGrid>
+        </fieldset>
+      ) : null}
+
+      {explorerStep === 3 && selectedCategory && selectedGroup ? (
+        <fieldset className="mt-5 min-w-0">
+          <legend className="mb-3 text-sm font-bold">Which word feels closest?</legend>
+          <div className="mb-3 text-sm text-muted-foreground">
+            {selectedCategory.title} &gt; {selectedGroup.title}
+          </div>
+          <EmotionDefinitionNote term={selectedGroup} />
+          <ChoiceGrid>
+            {selectedGroup.terms.map((term) => (
+              <EmotionChoiceButton
+                key={term.id}
+                item={term}
+                pressed={selectedTermId === term.id}
+                onClick={() => chooseTerm(term)}
+              />
+            ))}
+          </ChoiceGrid>
+        </fieldset>
       ) : null}
 
       {selectedCategory && selectedGroup && selectedTerm ? (
@@ -283,14 +294,34 @@ export function EmotionWheelTextExplorer({ stepId }: { stepId: string }) {
           tabIndex={-1}
           role="status"
           aria-live="polite"
-          className="mt-6 border-l-4 border-primary bg-primary/10 px-4 py-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="mt-5 border-l-4 border-primary bg-primary/10 px-4 py-3 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <h3 className="font-bold">{selectedTerm.title}</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             {selectedCategory.title} &gt; {selectedGroup.title} &gt; {selectedTerm.title}
           </p>
           <p className="mt-2">{selectedTerm.definition}</p>
-          <Button type="button" variant="outline" className="mt-4" onClick={resetExplorer}>
+        </div>
+      ) : null}
+
+      {selectedCategory ? (
+        <div className="mt-5 flex flex-col gap-2 border-t border-border pt-4 min-[420px]:flex-row">
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full border-primary-deep/50! bg-background text-primary-text hover:border-primary-deep! hover:bg-primary/5 min-[420px]:w-auto"
+            onClick={goBack}
+          >
+            <ArrowLeftIcon data-icon="inline-start" />
+            Back
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full border-primary-deep/50! bg-background text-primary-text hover:border-primary-deep! hover:bg-primary/5 min-[420px]:w-auto"
+            onClick={resetExplorer}
+          >
+            <RotateCcwIcon data-icon="inline-start" />
             Start again
           </Button>
         </div>

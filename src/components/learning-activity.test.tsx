@@ -76,11 +76,13 @@ describe("learning activities", () => {
     await user.click(screen.getByRole("button", { name: "Angry" }))
     expect(screen.getByText("Broad feeling: Angry")).toBeVisible()
     expect(screen.getAllByText(/strong displeasure/)[0]).toBeVisible()
+    expect(screen.queryByRole("button", { name: "Bad" })).not.toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Let down" })).toBeVisible()
 
     await user.click(screen.getByRole("button", { name: "Let down" }))
     expect(screen.getByText("Angry > Let down")).toBeVisible()
     expect(screen.getAllByText(/did not meet your needs/)[0]).toBeVisible()
+    expect(screen.queryByRole("button", { name: "Let down" })).not.toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Resentful" })).toBeVisible()
 
     await user.click(screen.getByRole("button", { name: "Resentful" }))

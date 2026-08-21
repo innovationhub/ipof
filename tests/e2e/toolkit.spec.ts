@@ -907,9 +907,11 @@ test.describe("moderator toolkit", () => {
     await explorer.getByRole("button", { name: "Angry" }).click()
     await expect(explorer.getByText("Broad feeling: Angry")).toBeVisible()
     await expect(explorer.getByText(/strong displeasure/).first()).toBeVisible()
+    await expect(explorer.getByRole("button", { name: "Bad" })).toHaveCount(0)
     await explorer.getByRole("button", { name: "Let down" }).click()
     await expect(explorer.getByText("Angry > Let down")).toBeVisible()
     await expect(explorer.getByText(/did not meet your needs/).first()).toBeVisible()
+    await expect(explorer.getByRole("button", { name: "Let down" })).toHaveCount(0)
     await explorer.getByRole("button", { name: "Resentful" }).click()
     await expect(explorer.getByRole("status")).toContainText(
       "Feeling angry about having to accept something or someone you dislike."
