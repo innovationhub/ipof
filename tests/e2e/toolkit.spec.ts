@@ -358,6 +358,72 @@ test.describe("moderator toolkit", () => {
     ).toBeVisible()
   })
 
+  test("uses the side step rail at laptop desktop widths", async ({ page }) => {
+    const desktopViewports = [
+      { width: 1280, height: 1000 },
+      { width: 1366, height: 1000 },
+      { width: 1440, height: 1000 },
+      { width: 1536, height: 1000 },
+    ]
+
+    for (const viewport of desktopViewports) {
+      await page.setViewportSize(viewport)
+      await page.goto("/modules/topic-2-the-moderator-role?step=5")
+
+      const sideRail = page.getByRole("complementary", {
+        name: "Topic 2: The Moderator Role step navigation",
+      })
+      const compactOverview = page.getByLabel("Topic overview")
+      const heading = page.getByRole("heading", {
+        level: 1,
+        name: "Topic 2: The Moderator Role - Self-reflection",
+      })
+
+      await expect(sideRail).toBeVisible()
+      await expect(compactOverview).toBeHidden()
+      await expect(heading).toBeVisible()
+      await expectNoHorizontalOverflow(page)
+
+      const layout = await page.evaluate(() => {
+        const rail = document.querySelector(
+          'aside[aria-label="Topic 2: The Moderator Role step navigation"]'
+        )
+        const headingElement = document.querySelector("h1")
+        if (!rail || !headingElement) return null
+        const railBox = rail.getBoundingClientRect()
+        const headingBox = headingElement.getBoundingClientRect()
+        return {
+          railRight: railBox.right,
+          headingLeft: headingBox.left,
+          headingTop: headingBox.top,
+        }
+      })
+
+      expect(layout).not.toBeNull()
+      if (!layout) throw new Error(`Desktop module layout was not measured at ${viewport.width}px`)
+      expect(layout.headingLeft).toBeGreaterThanOrEqual(layout.railRight)
+      expect(layout.headingTop).toBeLessThan(220)
+    }
+  })
+
+  test("keeps compact module navigation at tablet width", async ({ page }) => {
+    await page.setViewportSize({ width: 768, height: 900 })
+    await page.goto("/modules/topic-2-the-moderator-role?step=5")
+
+    const sideRail = page.getByRole("complementary", {
+      name: "Topic 2: The Moderator Role step navigation",
+    })
+    const overview = page.getByLabel("Topic overview")
+
+    await expect(sideRail).toBeHidden()
+    await expect(overview).toBeVisible()
+    await overview.focus()
+    await expect(overview).toBeFocused()
+    await overview.selectOption("3")
+    await expect(page).toHaveURL(/topic-2-the-moderator-role\/?\?step=3$/)
+    await expectNoHorizontalOverflow(page)
+  })
+
   test("recovers an invalid step query at the first learning step", async ({ page }) => {
     await page.goto("/modules/topic-1-overview?step=invalid")
 
@@ -709,6 +775,7 @@ test.describe("moderator toolkit", () => {
   test("keeps linked PDF support material out of the sequential course steps", async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 768, height: 900 })
     await page.goto("/modules/topic-10-course-summary?step=5")
 
     const joiningInstructions = page.getByRole("link", {
@@ -749,6 +816,7 @@ test.describe("moderator toolkit", () => {
   test("provides playable media without autoplay and an accessible transcript", async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 768, height: 900 })
     await page.goto("/modules/topic-1-overview?step=3")
 
     await expect(page.getByLabel("Topic overview").locator("option")).toHaveCount(5)
@@ -779,6 +847,7 @@ test.describe("moderator toolkit", () => {
   test("restores the positive and negative forum impacts without empty steps", async ({
     page,
   }) => {
+    await page.setViewportSize({ width: 768, height: 900 })
     await page.goto("/modules/topic-4-mental-health-on-online-forums?step=9")
 
     const overview = page.getByLabel("Topic overview")
@@ -1531,7 +1600,10 @@ test.describe("moderator toolkit", () => {
       { width: 390, height: 900 },
       { width: 768, height: 900 },
       { width: 1024, height: 900 },
+      { width: 1280, height: 900 },
+      { width: 1366, height: 900 },
       { width: 1440, height: 900 },
+      { width: 1536, height: 900 },
     ]
 
     for (const viewport of viewports) {
