@@ -100,7 +100,10 @@ test.describe("BHFT static package", () => {
     ).toContain("topic-1-overview")
 
     await frame.goto(`${page.url().split("/bhft-host/")[0]}${basePath}/resources/`)
-    const download = frame.getByRole("link", { name: "Download" }).first()
+    const download = frame
+      .locator("#downloads")
+      .getByRole("link", { name: "Download" })
+      .first()
     await expect(download).toHaveAttribute(
       "href",
       `${basePath}/downloads/five-ways-to-wellbeing.pdf`
