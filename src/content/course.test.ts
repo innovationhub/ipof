@@ -172,7 +172,7 @@ describe("generated course content", () => {
       (resource) => resource.kind === "local-download"
     )
 
-    expect(course.source.localCourseAssetCount).toBe(36)
+    expect(course.source.localCourseAssetCount).toBe(35)
     expect(course.source.downloadCount).toBe(3)
     expect(course.source.externalLinkCount).toBe(17)
     expect(serialized).not.toMatch(

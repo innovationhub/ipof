@@ -72,7 +72,7 @@ export async function downloadCertificateFile(
 ) {
   const [ipofLogoSrc, lancasterLogoSrc] = await Promise.all([
     embeddedImage("/course-assets/main-image.svg"),
-    embeddedImage("/course-assets/LULogoPositive.png"),
+    embeddedImage("/illustrations/lancaster-university.png"),
   ])
 
   const html = certificateDownloadHtml({ ...details, ipofLogoSrc, lancasterLogoSrc })

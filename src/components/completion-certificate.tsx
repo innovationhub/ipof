@@ -72,7 +72,7 @@ export const CompletionCertificate = React.forwardRef<
                 unoptimized
               />
               <Image
-                src={withToolkitBasePath("/course-assets/LULogoPositive.png")}
+                src={withToolkitBasePath("/illustrations/lancaster-university.png")}
                 alt="Lancaster University"
                 width={160}
                 height={64}
