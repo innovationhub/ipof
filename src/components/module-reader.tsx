@@ -4,6 +4,10 @@ import * as React from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import {
+  EmotionWheelTextExplorer,
+  isEmotionWheelStep,
+} from "@/components/learning-activity"
+import {
   ArrowLeftIcon,
   ArrowRightIcon,
   BookOpenIcon,
@@ -53,6 +57,7 @@ export function ModuleReader({ module }: { module: CourseModule }) {
   const previousModule = getPreviousModule(module.slug)
   const nextModule = getNextModule(module.slug)
   const topicLabel = module.menuTitle.match(/^Topic \d+/)?.[0] ?? module.menuTitle
+  const emotionWheelStep = isEmotionWheelStep(step)
   const stepHeadingRef = React.useRef<HTMLHeadingElement>(null)
   const previousStepIdRef = React.useRef(step.id)
 
@@ -159,7 +164,12 @@ export function ModuleReader({ module }: { module: CourseModule }) {
       </aside>
 
       <section className="min-w-0">
-        <div className="module-layout-container mx-auto max-w-6xl px-5 pt-8 pb-28 lg:px-10">
+        <div
+          className={cn(
+            "module-layout-container mx-auto px-5 pt-8 pb-28 lg:px-10",
+            emotionWheelStep ? "max-w-[116rem]" : "max-w-6xl"
+          )}
+        >
           <div className="mb-6 rounded-xl border bg-card p-4 2xl:hidden">
             <Link
               href="/"
@@ -244,6 +254,7 @@ export function ModuleReader({ module }: { module: CourseModule }) {
           <div
             className={cn(
               "module-layout-grid gap-8",
+              emotionWheelStep && "module-layout-grid-emotion-wheel",
               step.kind === "title" && "module-layout-grid-title"
             )}
           >
@@ -263,47 +274,51 @@ export function ModuleReader({ module }: { module: CourseModule }) {
               <StepRenderer moduleSlug={module.slug} step={step} />
             </article>
 
-            <aside
-              aria-label="Learning tools"
-              className="module-learning-tools self-start rounded-xl border border-primary/15 bg-card p-5"
-            >
-              <div className="flex items-center gap-2">
-                <span className="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary-text">
-                  <BookOpenIcon aria-hidden="true" className="size-4" />
-                </span>
-                <h2 className="text-base font-semibold">Learning tools</h2>
+            <aside aria-label="Learning tools" className="module-learning-tools self-start">
+              <div className="rounded-xl border border-primary/15 bg-card p-5">
+                <div className="flex items-center gap-2">
+                  <span className="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary-text">
+                    <BookOpenIcon aria-hidden="true" className="size-4" />
+                  </span>
+                  <h2 className="text-base font-semibold">Learning tools</h2>
+                </div>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  Your place and completed steps are saved on this device.
+                </p>
+                <div className="mt-4 flex flex-col gap-2">
+                  <Link
+                    className={buttonVariants({
+                      variant: "outline",
+                      className:
+                        "w-full border-primary-deep/50! bg-background text-primary-text hover:border-primary-deep! hover:bg-primary/5",
+                    })}
+                    href={glossaryHref(
+                      `/modules/${module.slug}?step=${stepIndex + 1}`
+                    )}
+                  >
+                    <BookOpenIcon data-icon="inline-start" />
+                    Search the glossary
+                  </Link>
+                  <Button
+                    type="button"
+                    variant={stepCompleted ? "outline" : "default"}
+                    className="w-full"
+                    onClick={toggleStepComplete}
+                  >
+                    {stepCompleted ? (
+                      <Undo2Icon data-icon="inline-start" />
+                    ) : (
+                      <CheckIcon data-icon="inline-start" />
+                    )}
+                    {stepCompleted ? "Mark this step incomplete" : "Mark this step complete"}
+                  </Button>
+                </div>
               </div>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Your place and completed steps are saved on this device.
-              </p>
-              <div className="mt-4 flex flex-col gap-2">
-                <Link
-                  className={buttonVariants({
-                    variant: "outline",
-                    className:
-                      "w-full border-primary-deep/50! bg-background text-primary-text hover:border-primary-deep! hover:bg-primary/5",
-                  })}
-                  href={glossaryHref(
-                    `/modules/${module.slug}?step=${stepIndex + 1}`
-                  )}
-                >
-                  <BookOpenIcon data-icon="inline-start" />
-                  Search the glossary
-                </Link>
-                <Button
-                  type="button"
-                  variant={stepCompleted ? "outline" : "default"}
-                  className="w-full"
-                  onClick={toggleStepComplete}
-                >
-                  {stepCompleted ? (
-                    <Undo2Icon data-icon="inline-start" />
-                  ) : (
-                    <CheckIcon data-icon="inline-start" />
-                  )}
-                  {stepCompleted ? "Mark this step incomplete" : "Mark this step complete"}
-                </Button>
-              </div>
+              {emotionWheelStep ? (
+                <div className="mt-5">
+                  <EmotionWheelTextExplorer stepId={step.id} />
+                </div>
+              ) : null}
             </aside>
           </div>
         </div>

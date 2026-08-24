@@ -328,6 +328,13 @@
   }
 }
 
+@container (min-width: 68rem) {
+  .module-layout-grid-emotion-wheel {
+    grid-template-columns: minmax(0, 1fr) minmax(39rem, 46rem);
+    @apply gap-10;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
