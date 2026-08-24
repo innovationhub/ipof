@@ -38,15 +38,15 @@ export default function ResourcesPage() {
         <p className="mt-3 leading-7 text-muted-foreground">
           Download course documents or open further reading below. External links open in a
           new tab.
-          <nav aria-label="On this page" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            <a href="#downloads" className="text-primary-text underline underline-offset-2">
-              Downloads ({downloads.length})
-            </a>
-            <a href="#further-reading" className="text-primary-text underline underline-offset-2">
-              Further reading ({externalLinks.length})
-            </a>
-          </nav>
         </p>
+        <nav aria-label="On this page" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <a href="#downloads" className="text-primary-text underline underline-offset-2">
+            Downloads ({downloads.length})
+          </a>
+          <a href="#further-reading" className="text-primary-text underline underline-offset-2">
+            Further reading ({externalLinks.length})
+          </a>
+        </nav>
       </div>
 
       <div className="space-y-10">

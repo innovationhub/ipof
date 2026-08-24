@@ -1729,4 +1729,18 @@ test.describe("moderator toolkit", () => {
       )
       .toBe("auto")
   })
+
+  test("resources loads without hydration or console errors", async ({ page }) => {
+    const errors: string[] = []
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text())
+    })
+    page.on("pageerror", (error) => errors.push(error.message))
+
+    await page.goto("/resources/")
+    await expect(page.getByRole("navigation", { name: "On this page" })).toBeVisible()
+    await expect(page.getByRole("link", { name: /^Downloads/ })).toBeVisible()
+
+    expect(errors).toEqual([])
+  })
 })
