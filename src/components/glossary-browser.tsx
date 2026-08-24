@@ -148,7 +148,7 @@ export function GlossaryBrowser() {
                   <h2
                     id={glossarySectionId(group.key)}
                     tabIndex={-1}
-                    className="scroll-mt-6 text-xl font-bold text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                    className="scroll-mt-20 text-xl font-bold text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 lg:scroll-mt-6"
                   >
                     {label}
                   </h2>

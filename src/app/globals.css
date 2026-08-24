@@ -111,6 +111,7 @@
   html {
     @apply font-sans;
     scrollbar-gutter: stable;
+    scroll-padding-top: 4.5rem;
   }
   h1,
   h2,
@@ -307,6 +308,12 @@
 
   .course-prose-aside-image {
     @apply order-none;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 1.25rem;
   }
 }
 
