@@ -26,8 +26,9 @@ intended sequence without locking a learner out.
   `/modules/{module-slug}?step={number}`.
 - Browser back and forward work because step changes push a route rather than replacing local
   component state.
-- Desktop provides the full step rail. Smaller screens provide a labelled **Topic overview**
-  selector.
+- Desktop widths from 1280px upward provide the full step rail beside the lesson, covering
+  common 1280px, 1366px and 1440px laptop viewports. Smaller screens provide a labelled
+  **Topic overview** selector and compact step status list.
 - The first topic links back to toolkit home instead of presenting an empty previous action.
 - The final module ends with **Finish and return home**.
 - Course Summary and Final self-reflection remain module routes; the complete quiz is delivered

@@ -77,13 +77,13 @@ Desktop:
 
 - Persistent primary sidebar.
 - Dashboard main content plus a utility column.
-- Module reader uses primary sidebar, step rail, reading column, and contextual reflection/glossary panel.
+- Module reader uses primary sidebar, step rail, reading column, and contextual reflection/glossary panel from 1280px upward, including 1280px, 1366px and 1440px laptop widths.
 - Sticky previous/next controls on module pages.
 
 Mobile:
 
 - Sidebar becomes a sheet/drawer.
-- Step rail collapses into a module progress control.
+- Below 1280px, the step rail collapses into a module progress control.
 - Reflection appears inline after the relevant prompt or in an accessible sheet.
 
 ## Components

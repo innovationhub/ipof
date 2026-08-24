@@ -101,8 +101,8 @@ export function ModuleReader({ module }: { module: CourseModule }) {
   }
 
   return (
-    <div className="grid min-h-dvh bg-background 2xl:grid-cols-[320px_minmax(0,1fr)]">
-      <aside aria-label={`${module.title} step navigation`} className="hidden border-r bg-card 2xl:block">
+    <div className="grid min-h-dvh bg-background xl:grid-cols-[280px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)]">
+      <aside aria-label={`${module.title} step navigation`} className="hidden border-r bg-card xl:block">
         <div className="sticky top-0 flex max-h-dvh flex-col">
           <div className="border-b p-5">
             <Link href="/" className="text-sm font-medium text-primary-text hover:underline">
@@ -164,13 +164,8 @@ export function ModuleReader({ module }: { module: CourseModule }) {
       </aside>
 
       <section className="min-w-0">
-        <div
-          className={cn(
-            "module-layout-container mx-auto px-5 pt-8 pb-28 lg:px-10",
-            emotionWheelStep ? "max-w-[116rem]" : "max-w-6xl"
-          )}
-        >
-          <div className="mb-6 rounded-xl border bg-card p-4 2xl:hidden">
+        <div className="module-layout-container mx-auto max-w-6xl px-5 pt-8 pb-28 lg:px-10">
+          <div className="mb-6 rounded-xl border bg-card p-4 xl:hidden">
             <Link
               href="/"
               className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary-text hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
