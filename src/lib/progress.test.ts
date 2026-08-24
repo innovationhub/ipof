@@ -114,13 +114,13 @@ describe("progress model", () => {
     expect(moduleStatus(courseModule, progress)).toBe("complete")
   })
 
-  it("reports overall completion across exactly nine topics", () => {
+  it("reports overall completion across exactly ten topics", () => {
     const progress = completeRequiredSteps()
     const summary = progressSummary(topicModules, progress)
 
-    expect(summary.total).toBe(9)
+    expect(summary.total).toBe(10)
     expect(summary.complete).toBe(1)
-    expect(summary.percentage).toBe(11)
+    expect(summary.percentage).toBe(10)
   })
 
   it("round-trips the versioned record and safely resets unsupported data", () => {
@@ -201,6 +201,24 @@ describe("progress model", () => {
       moduleSlug: "topic-1-overview",
       stepId: "PG1717669555498",
     })
+  })
+
+  it("preserves final self-reflection drafts when the step moves into topic 10", () => {
+    const progress = parseProgress(
+      JSON.stringify({
+        ...createEmptyProgress(),
+        reflectionDrafts: {
+          "quiz-and-final-self-reflection:PG1696942961967:PG1696942961974":
+            "The summary helped me consolidate the training.",
+        },
+      })
+    )
+
+    expect(
+      progress.reflectionDrafts[
+        "topic-10-course-summary:PG1696942961967:PG1696942961974"
+      ]
+    ).toBe("The summary helped me consolidate the training.")
   })
 
   it("resets course state without erasing private reflections", () => {

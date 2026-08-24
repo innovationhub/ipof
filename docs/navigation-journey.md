@@ -4,13 +4,12 @@ The toolkit presents one learning journey without imposing prerequisites.
 
 ## Dashboard structure
 
-1. **Learning topics** — nine topic rows, each with approved local artwork, approximate
+1. **Learning topics** — ten topic rows, each with approved local artwork, approximate
    duration, browser-local status, percentage progress and a Start, Resume or Review action.
-2. **After the topics** — Course Summary, Final self-reflection and Final quiz.
-3. **Reference and support** — Glossary, References and Resources.
+2. **Reference and support** — Glossary, References and Resources.
 
-The second and third groups are always directly available. Their placement communicates the
-intended sequence without locking a learner out.
+Topic 10 contains the course summary, final self-reflection and final page linking to the
+standalone quiz. Supporting pages remain directly available without locking a learner out.
 
 ## Start and resume
 
@@ -30,9 +29,9 @@ intended sequence without locking a learner out.
   common 1280px, 1366px and 1440px laptop viewports. Smaller screens provide a labelled
   **Topic overview** selector and compact step status list.
 - The first topic links back to toolkit home instead of presenting an empty previous action.
-- The final module ends with **Finish and return home**.
-- Course Summary and Final self-reflection remain module routes; the complete quiz is delivered
-  once at `/quiz`.
+- Topic 10 ends with **Finish and return home** after its final quiz-link page.
+- Course Summary and Final self-reflection share the Topic 10 module route; the complete quiz is
+  delivered once at `/quiz`.
 
 ## Glossary return path
 

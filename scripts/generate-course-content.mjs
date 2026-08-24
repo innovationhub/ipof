@@ -61,8 +61,6 @@ const moduleSummaries = {
   "ongoing-learning":
     "Reflect on continuing development, supervision, and learning as moderation evolves.",
   "course-summary": "Recap the main training themes and review next steps.",
-  "quiz-and-final-self-reflection":
-    "Reflect on what you will take forward from the training.",
 }
 
 const moduleIllustrations = {
@@ -75,6 +73,7 @@ const moduleIllustrations = {
   "topic-7-managing-challenging-situations": "/course-assets/topic7-edit.png",
   "topic-8-encouraging-activity": "/course-assets/topic8-edit.png",
   "topic-9-ongoing-learning": "/course-assets/topic9-edit.png",
+  "topic-10-course-summary": "/course-assets/course-summary.png",
 }
 
 function attrs(node) {
@@ -853,23 +852,43 @@ function extractFinalQuiz(modules) {
   return { steps: quizSteps }
 }
 
-function applyFinalSelfReflectionAdjustment(modules) {
-  const finalModule = modules.find(
+function applyTopicTenFinalReflectionAdjustment(modules) {
+  const topicTen = modules.find(
+    (courseModule) => courseModule.slug === "topic-10-course-summary"
+  )
+  const finalModuleIndex = modules.findIndex(
     (courseModule) => courseModule.slug === "quiz-and-final-self-reflection"
   )
-  if (!finalModule) return
+  const finalModule = modules[finalModuleIndex]
+  if (!topicTen || !finalModule) return
 
-  finalModule.title = "Final Self-reflection"
-  finalModule.menuTitle = "Final Self-reflection"
-  finalModule.summary = moduleSummaries["quiz-and-final-self-reflection"]
-  finalModule.steps = finalModule.steps
-    .filter((step) => ["PG1723125287213", "PG1696942961967"].includes(step.id))
-    .map((step, index) => ({
-      ...step,
-      title: step.id === "PG1723125287213" ? "Final Self-reflection" : step.title,
-      order: index + 1,
+  const finalReflection = finalModule.steps.find((step) => step.id === "PG1696942961967")
+  if (!finalReflection) {
+    throw new Error("Final self-reflection step not found")
+  }
+
+  topicTen.steps = [
+    ...topicTen.steps,
+    {
+      ...finalReflection,
+      order: topicTen.steps.length + 1,
       required: true,
-    }))
+    },
+    {
+      id: "topic-10-final-quiz-link",
+      type: "text",
+      title: "Final quiz",
+      hidden: false,
+      kind: "html",
+      html:
+        '<p>You have reached the end of Topic 10. You can now choose to complete the final quiz.</p><p><a href="/quiz">Go to final quiz</a></p>',
+      order: topicTen.steps.length + 2,
+      required: true,
+      transcript: "",
+    },
+  ]
+
+  modules.splice(finalModuleIndex, 1)
 }
 
 function applySourceContentAdjustments(modules) {
@@ -973,7 +992,7 @@ const modules = starts.map((start, moduleIndex) => {
     colour: moduleColours[moduleIndex % moduleColours.length],
     illustrationUrl: moduleIllustrations[slug],
     sourcePageId: start.pageID,
-    completionStepId: /^topic-[1-9]-/.test(slug) ? completionStep?.id : undefined,
+    completionStepId: /^topic-(?:[1-9]|10)-/.test(slug) ? completionStep?.id : undefined,
     steps,
     resources: [],
   }
@@ -981,7 +1000,7 @@ const modules = starts.map((start, moduleIndex) => {
 
 const finalQuiz = extractFinalQuiz(modules)
 consolidateLinkedPdfResources(modules)
-applyFinalSelfReflectionAdjustment(modules)
+applyTopicTenFinalReflectionAdjustment(modules)
 const mediaManifest = applyMediaManifest(modules)
 const runtimeAssetSummary = applyRuntimeAssetPolicy(modules, runtimeAssetPolicy)
 applySourceContentAdjustments(modules)

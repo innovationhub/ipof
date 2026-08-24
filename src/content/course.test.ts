@@ -10,7 +10,7 @@ describe("generated course content", () => {
     )
     expect(course.source.referenceOnly).toBe(true)
     expect(course.source.runtimeDependency).toBe(false)
-    expect(modules.length).toBe(12)
+    expect(modules.length).toBe(11)
     expect(glossary.length).toBeGreaterThanOrEqual(20)
   })
 
@@ -24,18 +24,24 @@ describe("generated course content", () => {
     }
   })
 
-  it("identifies exactly nine topic completion endpoints", () => {
-    expect(topicModules).toHaveLength(9)
+  it("identifies exactly ten topic modules", () => {
+    expect(topicModules).toHaveLength(10)
     expect(topicModules[0].summary).toBe(
       "Understand who the training is for, why it exists, and how the modules work."
     )
     for (const topic of topicModules) {
       const endpoint = topic.steps.find((step) => step.id === topic.completionStepId)
-      expect(endpoint?.title).toMatch(/^End of Topic \d+$/)
+      if (topic.completionStepId) {
+        expect(endpoint?.title).toMatch(/^End of Topic \d+$/)
+      }
       expect(topic.estimatedMinutes).toBe(15)
-      expect(topic.illustrationUrl).toMatch(
-        new RegExp(`/course-assets/topic${topicModules.indexOf(topic) + 1}-edit\\.png$`)
-      )
+      if (topic.slug === "topic-10-course-summary") {
+        expect(topic.illustrationUrl).toBe("/course-assets/course-summary.png")
+      } else {
+        expect(topic.illustrationUrl).toMatch(
+          new RegExp(`/course-assets/topic${topicModules.indexOf(topic) + 1}-edit\\.png$`)
+        )
+      }
     }
   })
 
@@ -205,8 +211,11 @@ describe("generated course content", () => {
     expect(serialized).toContain("Open each section")
   })
 
-  it("keeps the final self-reflection module separate from the standalone quiz", () => {
-    const quizModule = modules.find(
+  it("keeps final self-reflection inside topic 10 and the quiz standalone", () => {
+    const topicTen = modules.find(
+      (courseModule) => courseModule.slug === "topic-10-course-summary"
+    )
+    const oldFinalModule = modules.find(
       (courseModule) => courseModule.slug === "quiz-and-final-self-reflection"
     )
     const multipleChoice = finalQuiz.steps
@@ -214,13 +223,18 @@ describe("generated course content", () => {
       .flatMap((step) => step.questions ?? [])
     const matching = finalQuiz.steps.find((step) => step.type === "textMatch")
 
-    expect(quizModule?.title).toBe("Final Self-reflection")
-    expect(quizModule?.menuTitle).toBe("Final Self-reflection")
-    expect(quizModule?.steps.map((step) => step.title)).toEqual([
+    expect(oldFinalModule).toBeUndefined()
+    expect(topicTen?.steps.map((step) => step.title)).toEqual([
+      "Course Summary",
+      "Well done!",
+      "What have we covered?",
+      "What have we covered?",
+      "Join Our Community of Practice",
       "Final Self-reflection",
-      "Final Self-reflection",
+      "Final quiz",
     ])
-    expect(quizModule?.steps.some((step) => step.type === "mcq" || step.type === "textMatch"))
+    expect(topicTen?.steps.at(-1)?.html).toContain("/quiz")
+    expect(topicTen?.steps.some((step) => step.type === "mcq" || step.type === "textMatch"))
       .toBe(false)
     expect(finalQuiz.steps).toHaveLength(10)
     expect(multipleChoice).toHaveLength(9)
@@ -249,9 +263,6 @@ describe("generated course content", () => {
     const courseSummary = modules.find(
       (courseModule) => courseModule.slug === "topic-10-course-summary"
     )
-    const finalModule = modules.find(
-      (courseModule) => courseModule.slug === "quiz-and-final-self-reflection"
-    )
     const fiveWays = topicFour?.steps.find((step) => step.id === "PG1722345725116")
     const community = courseSummary?.steps.find((step) => step.id === "PG1696933937399")
     const allSteps = modules.flatMap((courseModule) => courseModule.steps)
@@ -268,7 +279,6 @@ describe("generated course content", () => {
         ["PG1722412595115", "PG1696935343472", "PG1696935550900"].includes(step.id)
       )
     ).toBe(false)
-    expect(finalModule?.steps).toHaveLength(2)
     expect(allSteps.filter((step) => step.kind === "resource")).toHaveLength(0)
   })
 

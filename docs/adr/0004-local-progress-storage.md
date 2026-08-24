@@ -42,8 +42,9 @@ The schema is:
 
 The record contains no name, email address, account identifier or answer-level quiz data.
 
-Each of the nine learning topics has a generated `completionStepId`. Visiting that approved
-end screen adds the topic slug to `completedTopicIds`. Reflection entry, media use, resource
+Each learning topic is complete only when every required step in that topic is complete. Legacy
+topic completion endpoints remain supported where generated source content provides one, but
+visiting an endpoint alone does not complete the topic. Reflection entry, media use, resource
 downloads and quiz participation do not control topic completion. Step IDs remain available
 for local orientation and progress display.
 

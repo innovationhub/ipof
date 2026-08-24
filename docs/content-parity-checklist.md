@@ -14,10 +14,10 @@ An outcome records the content disposition, not final functional acceptance.
 ## Outcome summary
 
 - Total source components: 124
-- Migrated: 99
+- Migrated: 98
 - Consolidated: 21
 - Replaced: 1
-- Excluded: 3
+- Excluded: 4
 
 All 124 unique site-map Link IDs exist in the pinned XML. Each is either mapped to a generated route or covered by an explicit override in `data/content-parity-overrides.json`. Consolidated entries are only valid when that override records retained learning points, prompts, feedback, media, references and downloads.
 
@@ -132,8 +132,8 @@ All 124 unique site-map Link IDs exist in the pinned XML. Each is either mapped 
 | 105 | PG1718880905850 | What have we covered? | list | visible/available | expandable list/accordion items | migrated | /modules/topic-10-course-summary?step=3 | Preserved as a accordion step from the pinned XML. | src/content/generated/course-content.json |
 | 106 | PG1696933832901 | What have we covered? | text | visible/available | static reading/media page | migrated | /modules/topic-10-course-summary?step=4 | Preserved as a html step from the pinned XML. | src/content/generated/course-content.json |
 | 107 | PG1696933937399 | Join Our Community of Practice | text | visible/available | static reading/media page | migrated | /modules/topic-10-course-summary?step=5 | Preserved as a html step from the pinned XML. | src/content/generated/course-content.json |
-| 108 | PG1723125287213 | Final Quiz & Self-reflection | title | visible/available | static reading/media page | migrated | /modules/quiz-and-final-self-reflection?step=1 | Preserved as a title step from the pinned XML. | src/content/generated/course-content.json |
-| 109 | PG1696942961967 | Final Self-reflection | documentation | visible/available | reflection/documentation form (text area); download answers | migrated | /modules/quiz-and-final-self-reflection?step=2 | Preserved as a reflection step from the pinned XML. | src/content/generated/course-content.json |
+| 108 | PG1723125287213 | Final Quiz & Self-reflection | title | visible/available | static reading/media page | excluded | /modules/topic-10-course-summary | The redundant Final Quiz & Self-reflection title page is removed when the after-topics area becomes Topic 10; the final self-reflection content is retained in Topic 10 and the quiz remains standalone. | src/content/generated/course-content.json; src/components/module-reader.tsx; src/components/final-quiz.tsx |
+| 109 | PG1696942961967 | Final Self-reflection | documentation | visible/available | reflection/documentation form (text area); download answers | migrated | /modules/topic-10-course-summary?step=6 | Preserved as a reflection step from the pinned XML. | src/content/generated/course-content.json |
 | 110 | PG1696935343472 | Joining Instructions for Community of Practice | pdf | visible/available | PDF lightbox/link | consolidated | /modules/topic-10-course-summary?step=5#resource-PG1696935343472 | The linked lightbox PDF is retained beside the Community of Practice content rather than becoming a final-quiz step. | src/content/generated/course-content.json; public/downloads/using-moodle-open-learning.pdf |
 | 111 | PG1696935550900 | Reset Password for Community of Practice | pdf | visible/available | PDF lightbox/link | consolidated | /modules/topic-10-course-summary?step=5#resource-PG1696935550900 | The linked lightbox PDF is retained beside the Community of Practice content rather than becoming a final-quiz step. | src/content/generated/course-content.json; public/downloads/reset-password-help-ipof.pdf |
 | 112 | PG1723125287214 | Final Quiz | title | visible/available | static reading/media page | excluded | /quiz | The redundant final-quiz title page is removed from the final self-reflection section; the quiz itself remains available as the standalone final quiz route. | src/content/generated/course-content.json; src/components/final-quiz.tsx |

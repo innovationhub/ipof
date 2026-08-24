@@ -17,6 +17,13 @@ const CONSOLIDATED_STEP_IDS: Record<string, string> = {
   PG1742990582872: "PG1717668401586",
 }
 
+const CONSOLIDATED_REFLECTION_KEYS: Record<string, string> = {
+  "quiz-and-final-self-reflection:PG1696942961967:PG1696942961974":
+    "topic-10-course-summary:PG1696942961967:PG1696942961974",
+  "quiz-and-final-self-reflection:PG1696942961967:PG1696943263517":
+    "topic-10-course-summary:PG1696942961967:PG1696943263517",
+}
+
 export type ModuleProgressStatus = "not-started" | "in-progress" | "complete"
 
 export type QuizAttempt = {
@@ -73,11 +80,14 @@ export const emptyProgress = createEmptyProgress()
 
 function stringRecord(value: unknown): Record<string, string> {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {}
-  return Object.fromEntries(
-    Object.entries(value).filter(
-      (entry): entry is [string, string] => typeof entry[1] === "string"
-    )
-  )
+  const result: Record<string, string> = {}
+  for (const [key, item] of Object.entries(value)) {
+    if (typeof item !== "string") continue
+    const mappedKey = CONSOLIDATED_REFLECTION_KEYS[key] ?? key
+    if (mappedKey in result && mappedKey !== key) continue
+    result[mappedKey] = item
+  }
+  return result
 }
 
 function stringArrayRecord(value: unknown): Record<string, string[]> {
