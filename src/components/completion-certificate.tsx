@@ -39,57 +39,67 @@ export const CompletionCertificate = React.forwardRef<
         ref={ref}
         tabIndex={-1}
         aria-labelledby="certificate-title"
-        className="completion-certificate relative overflow-hidden rounded-xl border-2 border-primary-deep bg-card p-2 shadow-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:p-3"
+        className="completion-certificate relative overflow-hidden rounded-none border-[3px] border-black bg-card p-[5px] shadow-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
-        <div className="relative min-h-[34rem] border border-primary/20 px-5 py-10 text-center sm:px-10 sm:py-14">
-          <div className="relative flex min-h-[34rem] flex-col border border-foreground/70 px-6 py-12 text-center sm:px-12">
-          <h2
-            id="certificate-title"
-            className="border-y border-foreground/70 py-3 font-serif text-3xl font-normal uppercase tracking-[0.06em] sm:text-4xl"
-          >
-            Certificate of recognition
-          </h2>
-          <p className="mt-6 font-serif text-lg italic">for completing the course</p>
-          <p className="mt-2 font-serif text-2xl font-bold leading-snug sm:text-3xl">
-            {CERTIFICATE_COURSE_TITLE}
-          </p>
-          <p className="mt-2 font-serif text-lg italic">by</p>
-          <p className="mt-1 font-serif text-xl font-bold">{CERTIFICATE_AWARDING_BODY}</p>
+        <div className="relative min-h-[34rem] border-[3px] border-black p-[5px] text-center">
+          <div className="relative flex min-h-[34rem] flex-col border-2 border-black px-6 py-12 text-center sm:px-12 sm:py-14">
+            <h2
+              id="certificate-title"
+              className="border-y border-foreground/70 py-3 font-serif text-3xl font-normal uppercase tracking-[0.06em] sm:text-4xl"
+            >
+              Certificate of recognition
+            </h2>
+            <p className="mt-6 font-serif text-lg italic">for completing the course</p>
+            <p className="mt-2 font-serif text-2xl font-bold leading-snug sm:text-3xl">
+              {CERTIFICATE_COURSE_TITLE}
+            </p>
+            <p className="mt-2 font-serif text-lg italic">by</p>
+            <p className="mt-1 font-serif text-xl font-bold">{CERTIFICATE_AWARDING_BODY}</p>
 
-          <p className="mt-8 font-serif text-lg">
-            Passed with a score of <strong className="font-bold tabular-nums">{scoreLabel}</strong>
-          </p>
-          <p className="mt-1 font-serif text-base italic">{completedDate}</p>
+            <p className="mt-8 font-serif text-lg">
+              Passed with a score of{" "}
+              <strong className="font-bold tabular-nums">{scoreLabel}</strong>
+            </p>
+            <p className="mt-1 font-serif text-base italic">{completedDate}</p>
 
-          <div className="mt-auto flex items-end justify-center gap-12 pt-10">
-            <Image
-              src={withToolkitBasePath("/course-assets/main-image.svg")}
-              alt="Improving Peer Online Forums"
-              width={160}
-              height={64}
-              className="h-14 w-auto"
-              unoptimized
-            />
-            <Image
-              src={withToolkitBasePath("/course-assets/LULogoPositive.png")}
-              alt="Lancaster University"
-              width={160}
-              height={64}
-              className="h-14 w-auto"
-              unoptimized
-            />
+            <div className="mt-auto flex flex-col items-center justify-center gap-5 pt-10 sm:flex-row sm:items-end sm:gap-12">
+              <Image
+                src={withToolkitBasePath("/course-assets/main-image.svg")}
+                alt="Improving Peer Online Forums"
+                width={160}
+                height={64}
+                className="h-16 w-auto sm:h-14"
+                unoptimized
+              />
+              <Image
+                src={withToolkitBasePath("/course-assets/LULogoPositive.png")}
+                alt="Lancaster University"
+                width={160}
+                height={64}
+                className="h-12 w-auto max-w-full sm:h-14"
+                unoptimized
+              />
+            </div>
+
+            <p className="mx-auto mt-7 max-w-2xl border-t pt-4 text-sm leading-6 text-muted-foreground">
+              This certificate recognises completion of the learning toolkit. It is not a formal
+              qualification or accreditation.
+            </p>
           </div>
-
-          <p className="mx-auto mt-7 max-w-2xl border-t pt-4 text-sm leading-6 text-muted-foreground">
-            This certificate recognises completion of the learning toolkit. It is not a formal
-            qualification or accreditation.
-          </p>
-        </div>
         </div>
       </section>
 
       <div className="certificate-actions mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
-        <Button type="button" onClick={() => downloadCertificateFile({courseTitle: CERTIFICATE_COURSE_TITLE, scoreLabel, completedDate,})}>
+        <Button
+          type="button"
+          onClick={() =>
+            downloadCertificateFile({
+              courseTitle: CERTIFICATE_COURSE_TITLE,
+              scoreLabel,
+              completedDate,
+            })
+          }
+        >
           <DownloadIcon data-icon="inline-start" />
           Download certificate
         </Button>

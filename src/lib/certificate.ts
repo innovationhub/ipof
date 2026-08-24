@@ -68,7 +68,7 @@ async function embeddedImage(path: string) {
 }
 
 export async function downloadCertificateFile(
-  details: Omit<CertificateDetails, "ipofLogoSrc" | "lancasterLogoSrc"> 
+  details: Omit<CertificateDetails, "ipofLogoSrc" | "lancasterLogoSrc">
 ) {
   const [ipofLogoSrc, lancasterLogoSrc] = await Promise.all([
     embeddedImage("/course-assets/main-image.svg"),
@@ -76,11 +76,23 @@ export async function downloadCertificateFile(
   ])
 
   const html = certificateDownloadHtml({ ...details, ipofLogoSrc, lancasterLogoSrc })
-  const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }))
+  await saveCertificateFile(html)
+}
+
+export async function saveCertificateFile(
+  html: string,
+  filename = CERTIFICATE_DOWNLOAD_FILENAME
+) {
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" })
+  const url = URL.createObjectURL(blob)
   const link = document.createElement("a")
   link.href = url
-  link.download = CERTIFICATE_DOWNLOAD_FILENAME
+  link.download = filename
+  link.rel = "noopener"
+  link.target = "_blank"
+  document.body.append(link)
   link.click()
+  link.remove()
   window.setTimeout(() => URL.revokeObjectURL(url), 0)
 }
 
@@ -107,10 +119,13 @@ export function certificateDownloadHtml(details: CertificateDetails) {
     }
     main {
       max-width: 1120px; margin: 0 auto; background: #fff;
-      border: 3px double #18252f; padding: 8px;
+      border: 3px solid #050505; padding: 5px;
+    }
+    .certificate-frame {
+      border: 3px solid #050505; padding: 5px;
     }
     section {
-      border: 1px solid #18252f; padding: 48px 56px 36px;
+      border: 2px solid #050505; padding: 48px 56px 36px;
       text-align: center; display: flex; flex-direction: column;
       min-height: 660px;
     }
@@ -136,26 +151,41 @@ export function certificateDownloadHtml(details: CertificateDetails) {
     }
     @media print {
       body { padding: 0; background: #fff; }
-      main { max-width: none; border-width: 2px; }
+      main { max-width: none; }
+    }
+    @media (max-width: 700px) {
+      body { padding: 12px; font-size: 15px; }
+      main { padding: 4px; }
+      .certificate-frame { padding: 4px; }
+      section { min-height: calc(100svh - 24px); padding: 28px 18px 24px; }
+      h1 { padding: 10px 0; font-size: clamp(24px, 8vw, 32px); letter-spacing: .03em; }
+      .connective { margin-top: 18px; font-size: 17px; }
+      .statement { font-size: clamp(22px, 7vw, 26px); }
+      .body-name { font-size: 20px; }
+      .result { margin-top: 26px; font-size: 18px; }
+      .logos { padding-top: 32px; flex-direction: column; gap: 20px; }
+      .logos img { max-width: 100%; }
     }
   </style>
 </head>
 <body>
   <main>
-    <section aria-labelledby="certificate-title">
-      <h1 id="certificate-title">Certificate of recognition</h1>
-      <p class="connective">for completing the course</p>
-      <p class="statement">${courseTitle}</p>
-      <p class="connective">by</p>
-      <p class="body-name">${awardingBody}</p>
-      <p class="result">Passed with a score of <strong>${scoreLabel}</strong></p>
-      <p class="date">${completedDate}</p>
-      <div class="logos">
-        ${ipofLogoSrc ? `<img src="${ipofLogoSrc}" alt="Improving Peer Online Forums">` : ""}
-        ${lancasterLogoSrc ? `<img src="${lancasterLogoSrc}" alt="Lancaster University">` : ""}
-      </div>
-      <p class="note">This certificate recognises completion of the learning toolkit. It is not a formal qualification or accreditation.</p>
-    </section>
+    <div class="certificate-frame">
+      <section aria-labelledby="certificate-title">
+        <h1 id="certificate-title">Certificate of recognition</h1>
+        <p class="connective">for completing the course</p>
+        <p class="statement">${courseTitle}</p>
+        <p class="connective">by</p>
+        <p class="body-name">${awardingBody}</p>
+        <p class="result">Passed with a score of <strong>${scoreLabel}</strong></p>
+        <p class="date">${completedDate}</p>
+        <div class="logos">
+          ${ipofLogoSrc ? `<img src="${ipofLogoSrc}" alt="Improving Peer Online Forums">` : ""}
+          ${lancasterLogoSrc ? `<img src="${lancasterLogoSrc}" alt="Lancaster University">` : ""}
+        </div>
+        <p class="note">This certificate recognises completion of the learning toolkit. It is not a formal qualification or accreditation.</p>
+      </section>
+    </div>
   </main>
 </body>
 </html>`

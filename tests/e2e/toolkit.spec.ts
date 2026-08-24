@@ -1113,6 +1113,7 @@ test.describe("moderator toolkit", () => {
     await expect(certificate).toBeFocused()
     await expect(certificate).toContainText("Certificate of recognition")
     await expect(certificate).toContainText("10 out of 10")
+    await expectNoHorizontalOverflow(page)
     await expect(certificate).toContainText(
       await page.evaluate(() =>
         new Intl.DateTimeFormat("en-GB", {
