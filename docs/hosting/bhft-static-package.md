@@ -20,9 +20,9 @@ The delivered application has no dependency on or link to the retiring implement
 Requirements: Node.js 22 and npm are build-time tools only.
 
 ```sh
-npm ci
-npm run content:generate
-npm run build:bhft
+pnpm ci
+pnpm run content:generate
+pnpm run build:bhft
 ```
 
 The deployable package is `out/`. It contains HTML, CSS, JavaScript, images, media, captions, downloads and `ipof-hosting-manifest.json`. Do not deploy `.next/`, source files, `node_modules/`, environment files or repository configuration.

@@ -1,0 +1,139 @@
+name: Build stakeholder release
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_path:
+        description: >-
+          Public path where the site will be hosted, such as /moderator-toolkit or /
+        required: true
+        default: /mental-health-forum-moderator-toolkit
+        type: string
+
+permissions:
+  artifact-metadata: write
+  contents: write
+
+concurrency:
+  group: stakeholder-release
+  cancel-in-progress: false
+
+jobs:
+  build-release:
+    name: Build static release
+    runs-on: ubuntu-latest
+    env:
+      IPOF_PACKAGE_BASE_PATH: ${{ inputs.base_path }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+
+      - name: Install pnpm and Node.js
+        uses: pnpm/setup@v2
+        with:
+          version: 11.15.1
+          runtime: node@22
+          cache: true
+          install: false
+
+      - name: Validate the base path
+        run: |
+          node <<'NODE'
+          const value = process.env.IPOF_PACKAGE_BASE_PATH ?? ""
+          const basePath = value === "/" ? "" : value.replace(/\/+$/, "")
+
+          if (basePath && (!basePath.startsWith("/") || basePath.includes("://"))) {
+            throw new Error("The base path must be / or a root-relative path beginning with /.")
+          }
+
+          if (/[\r\n]/.test(value)) {
+            throw new Error("The base path must be a single line.")
+          }
+
+          console.log(`Building for ${basePath || "/"}`)
+          NODE
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate course content
+        run: pnpm run content:generate
+
+      - name: Run release checks
+        run: |
+          pnpm run lint
+          pnpm run typecheck
+          pnpm run test
+
+      - name: Build the static package
+        run: pnpm run build:bhft
+
+      - name: Remove Lancaster-only hosting configuration
+        run: |
+          if [[ -f out/.htaccess ]]; then
+            unlink out/.htaccess
+          fi
+
+          node scripts/verify-static-package.mjs \
+            --base-path="${IPOF_PACKAGE_BASE_PATH}"
+
+      - name: Create the download package
+        id: package
+        run: |
+          archive="ipof-static-site-${GITHUB_RUN_NUMBER}.zip"
+          checksum="${archive}.sha256"
+
+          (cd out && zip -q -r "../${archive}" .)
+          sha256sum "${archive}" > "${checksum}"
+
+          {
+            echo "archive=${archive}"
+            echo "checksum=${checksum}"
+            echo "tag=stakeholder-${GITHUB_RUN_NUMBER}"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Upload the workflow artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ipof-static-site-${{ github.run_number }}
+          path: |
+            ${{ steps.package.outputs.archive }}
+            ${{ steps.package.outputs.checksum }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Create the GitHub prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ARCHIVE: ${{ steps.package.outputs.archive }}
+          RELEASE_CHECKSUM: ${{ steps.package.outputs.checksum }}
+          RELEASE_TAG: ${{ steps.package.outputs.tag }}
+        run: |
+          {
+            echo "Static stakeholder package for commit ${GITHUB_SHA}."
+            echo
+            printf 'Configured base path: `%s`\n' "${IPOF_PACKAGE_BASE_PATH}"
+            echo
+            echo "Download the ZIP and extract it."
+            echo "Copy its contents to that path on a static webserver."
+            echo "Do not open index.html directly from the filesystem."
+          } > release-notes.md
+
+          gh release create "${RELEASE_TAG}" \
+            "${RELEASE_ARCHIVE}" \
+            "${RELEASE_CHECKSUM}" \
+            --target "${GITHUB_SHA}" \
+            --title "Stakeholder release ${GITHUB_RUN_NUMBER}" \
+            --notes-file release-notes.md \
+            --prerelease
+
+      - name: Add the run summary
+        run: |
+          {
+            echo "## Stakeholder release created"
+            echo
+            printf -- '- Release: `%s`\n' "${{ steps.package.outputs.tag }}"
+            printf -- '- Base path: `%s`\n' "${IPOF_PACKAGE_BASE_PATH}"
+            printf -- '- Download: `%s`\n' "${{ steps.package.outputs.archive }}"
+          } >> "${GITHUB_STEP_SUMMARY}"

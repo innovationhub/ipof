@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process"
+import path from "node:path"
 
 const defaultBasePath = "/mental-health-forum-moderator-toolkit"
 const configuredBasePath =
@@ -14,7 +15,8 @@ const environment = {
   ...process.env,
   NEXT_PUBLIC_IPOF_BASE_PATH: basePath,
 }
-const next = spawnSync("npx", ["next", "build"], {
+const nextCli = path.resolve("node_modules/next/dist/bin/next")
+const next = spawnSync(process.execPath, [nextCli, "build"], {
   env: environment,
   stdio: "inherit",
 })
