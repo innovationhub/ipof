@@ -66,6 +66,17 @@ describe("generated course content", () => {
         /xerte\.lancaster\.ac\.uk|Play_Video\.png/i
       )
     }
+
+    expect(
+      mediaSteps.find((step) => step.id === "PG1725876756792")?.externalMediaUrl
+    ).toBe(
+      "https://estream.lancaster.ac.uk/View.aspx?id=66040~5d~uUTFHGgELN&saml=1"
+    )
+    expect(
+      mediaSteps.find((step) => step.id === "PG1725876756792")?.embedMediaUrl
+    ).toBe(
+      "https://estream.lancaster.ac.uk/Embed.aspx?id=66040&code=dx~PJWAMgDtdChyhRIOwqXcejTEOVUeKr"
+    )
   })
 
   it("consolidates legacy launchers and hosted alternatives into each canonical media step", () => {
@@ -174,7 +185,7 @@ describe("generated course content", () => {
 
     expect(course.source.localCourseAssetCount).toBe(35)
     expect(course.source.downloadCount).toBe(3)
-    expect(course.source.externalLinkCount).toBe(17)
+    expect(course.source.externalLinkCount).toBe(19)
     expect(serialized).not.toMatch(
       /xerte|safelinks\.protection\.outlook|youtubeFwatch/i
     )

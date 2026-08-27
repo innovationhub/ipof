@@ -136,6 +136,7 @@ for (const file of htmlFiles) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
     "media-src 'self'",
+    "frame-src 'self' https://estream.lancaster.ac.uk",
     "font-src 'self' data:",
     `connect-src 'self' ${analyticsConnectOrigins.join(" ")}`,
     "object-src 'none'",

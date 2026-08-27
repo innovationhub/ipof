@@ -67,6 +67,9 @@ test.describe("BHFT static package", () => {
       "frame-ancestors 'self' https://*.berkshirehealthcare.nhs.uk"
     )
     expect(contentSecurityPolicy).toContain("connect-src 'self'")
+    expect(contentSecurityPolicy).toContain(
+      "frame-src 'self' https://estream.lancaster.ac.uk"
+    )
     expect(contentSecurityPolicy).not.toContain("googletagmanager")
     expect(contentSecurityPolicy).not.toContain("google-analytics")
     expect(contentSecurityPolicy).not.toContain("script-src 'self' 'unsafe-inline'")

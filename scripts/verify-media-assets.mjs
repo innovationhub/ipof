@@ -107,6 +107,12 @@ for (const asset of manifest.assets) {
   if (!asset.src.startsWith("/media/") || !asset.captions.startsWith("/media/")) {
     throw new Error(`Media asset ${asset.id} is not local`)
   }
+  if (asset.externalUrl && !URL.canParse(asset.externalUrl)) {
+    throw new Error(`Media asset ${asset.id} has an invalid external URL`)
+  }
+  if (asset.embedUrl && !URL.canParse(asset.embedUrl)) {
+    throw new Error(`Media asset ${asset.id} has an invalid embed URL`)
+  }
   if (asset.approvalStatus !== "technical-selection-pending-content-owner") {
     throw new Error(`Media asset ${asset.id} has an unrecognised approval status`)
   }
@@ -132,6 +138,8 @@ for (const asset of manifest.assets) {
   if (
     step?.kind !== "media" ||
     step.mediaUrl !== asset.src ||
+    step.externalMediaUrl !== asset.externalUrl ||
+    step.embedMediaUrl !== asset.embedUrl ||
     step.captionsUrl !== asset.captions ||
     step.mediaFormat !== asset.format ||
     !step.transcript

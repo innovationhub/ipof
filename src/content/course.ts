@@ -86,6 +86,8 @@ const stepSchema = z.object({
   items: z.array(accordionItemSchema).optional(),
   mediaType: z.string().optional(),
   mediaUrl: z.string().optional(),
+  externalMediaUrl: z.url().optional(),
+  embedMediaUrl: z.url().optional(),
   mediaFormat: z.enum(["video", "audio"]).optional(),
   captionsUrl: z.string().optional(),
   mediaApprovalStatus: z

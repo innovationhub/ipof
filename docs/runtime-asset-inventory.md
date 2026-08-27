@@ -6,7 +6,7 @@ This register covers deployable course images, downloads and external destinatio
 
 - 35 locally hosted course images
 - 3 locally hosted PDF downloads with HTML equivalents
-- 17 distinct governed external destinations
+- 19 distinct governed external destinations
 - 10 obsolete player-control images excluded
 - 0 retired-host, SafeLinks or malformed destinations in generated course output
 
@@ -67,6 +67,8 @@ This register covers deployable course images, downloads and external destinatio
 | Critical Reflection for Nursing and the Helping Professions | https://books.google.co.uk/books/about/Critical_Reflection_for_Nursing_and_the.html?id=kcAPGwAACAAJ | reachable-pending-content-owner | Current bibliographic record reviewed |
 | Empathy: A Review of the Concept | https://doi.org/10.1177/1754073914558466 | publisher-page-reachable-pending-content-owner | DOI resolves to the current SAGE article |
 | Expression of empathy in a Facebook-based diabetes support group | https://doi.org/10.1016/j.dcm.2018.01.008 | publisher-page-reachable-pending-content-owner | DOI resolves to the current Elsevier article |
+| Five Ways to Wellbeing eStream embed | https://estream.lancaster.ac.uk/Embed.aspx?id=66040&code=dx~PJWAMgDtdChyhRIOwqXcejTEOVUeKr | client-approved | Embed code supplied by the client |
+| Five Ways to Wellbeing eStream page | https://estream.lancaster.ac.uk/View.aspx?id=66040~5d~uUTFHGgELN&saml=1 | client-approved | View URL supplied by the client |
 | Hub of Hope service directory | https://hubofhope.co.uk/ | reachable-pending-content-owner | HTTP 200 |
 | Improving Peer Online Forums research | https://www.lancaster.ac.uk/health-and-medicine/research/spectrum/research/ipof/ | reachable-pending-content-owner | HTTP 200 after HTTPS redirect |
 | Lancaster University Open Learning | https://openlearning.lancs.ac.uk/ | reachable-pending-community-owner | HTTP 200 |

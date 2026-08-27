@@ -117,6 +117,20 @@
   ],
   "externalLinks": [
     {
+      "match": "https://estream.lancaster.ac.uk/Embed.aspx?id=66040&code=dx~PJWAMgDtdChyhRIOwqXcejTEOVUeKr",
+      "url": "https://estream.lancaster.ac.uk/Embed.aspx?id=66040&code=dx~PJWAMgDtdChyhRIOwqXcejTEOVUeKr",
+      "title": "Five Ways to Wellbeing eStream embed",
+      "reviewStatus": "client-approved",
+      "evidence": "Embed code supplied by the client"
+    },
+    {
+      "match": "https://estream.lancaster.ac.uk/View.aspx?id=66040~5d~uUTFHGgELN&saml=1",
+      "url": "https://estream.lancaster.ac.uk/View.aspx?id=66040~5d~uUTFHGgELN&saml=1",
+      "title": "Five Ways to Wellbeing eStream page",
+      "reviewStatus": "client-approved",
+      "evidence": "View URL supplied by the client"
+    },
+    {
       "match": "http://www.lancaster.ac.uk/health-and-medicine/research/spectrum/research/ipof/",
       "url": "https://www.lancaster.ac.uk/health-and-medicine/research/spectrum/research/ipof/",
       "title": "Improving Peer Online Forums research",

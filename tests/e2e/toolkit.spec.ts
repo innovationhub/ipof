@@ -884,23 +884,25 @@ test.describe("moderator toolkit", () => {
     await expectNoAccessibilityViolations(page)
   })
 
-  test("provides local audio and a transcript when the animation master is unavailable", async ({
+  test("embeds the approved eStream video and provides a transcript", async ({
     page,
   }) => {
     await page.goto(
       "/modules/topic-4-mental-health-on-online-forums?step=4"
     )
 
-    const audio = page.locator("audio")
-    await expect(audio).toBeVisible()
-    await expect(audio).toHaveAccessibleName("Topic 4: Five Ways to Wellbeing Animation")
-    await expect(audio.locator("source")).toHaveAttribute(
+    await expect(page.locator("audio")).toHaveCount(0)
+    await expect(
+      page.getByTitle("Topic 4: Five Ways to Wellbeing Animation")
+    ).toHaveAttribute(
       "src",
-      "/media/audio/five-ways-to-wellbeing.m4a"
+      "https://estream.lancaster.ac.uk/Embed.aspx?id=66040&code=dx~PJWAMgDtdChyhRIOwqXcejTEOVUeKr"
     )
-    await expect(audio.locator("track[kind=captions]")).toHaveAttribute(
-      "src",
-      "/media/captions/five-ways-to-wellbeing.en.vtt"
+    await expect(
+      page.getByRole("link", { name: "Open the video on Lancaster eStream" })
+    ).toHaveAttribute(
+      "href",
+      "https://estream.lancaster.ac.uk/View.aspx?id=66040~5d~uUTFHGgELN&saml=1"
     )
 
     await page.getByRole("button", { name: "Transcript" }).click()

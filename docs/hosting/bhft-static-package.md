@@ -77,6 +77,7 @@ X-Robots-Tag: noindex, nofollow
 Set the route-specific `Content-Security-Policy` value from `ipof-hosting-manifest.json`. Each HTML file has its own script hashes. The policy:
 
 - loads scripts, styles, fonts, images and media only from the package origin;
+- permits frames from Lancaster eStream for the Topic 4 video;
 - permits inline styles required by generated progress/layout state;
 - does not permit inline script without a recorded hash;
 - prevents plugins and restricts form, base and framing behaviour;

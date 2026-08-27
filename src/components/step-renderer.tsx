@@ -130,8 +130,60 @@ function ResourcePanel({
   )
 }
 
-function MediaPlayer({ step }: { step: CourseStep }) {
+function MediaPlayer({ moduleSlug, step }: { moduleSlug: string; step: CourseStep }) {
   const [failed, setFailed] = useState(false)
+
+  if (step.embedMediaUrl) {
+    return (
+      <div className="flex flex-col gap-3">
+        <iframe
+          className="aspect-video w-full rounded-xl border bg-slate-950"
+          src={step.embedMediaUrl}
+          title={step.title}
+          allow="autoplay; fullscreen"
+          allowFullScreen
+          loading="lazy"
+        />
+        {step.externalMediaUrl ? (
+          <AnalyticsResourceLink
+            className="w-fit font-medium underline"
+            href={step.externalMediaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            event="resource_open"
+            resourceId={analyticsResourceId(step.externalMediaUrl)}
+            moduleId={moduleSlug}
+          >
+            Open the video on Lancaster eStream
+            <ExternalLinkIcon data-icon="inline-end" />
+          </AnalyticsResourceLink>
+        ) : null}
+      </div>
+    )
+  }
+
+  if (step.externalMediaUrl) {
+    return (
+      <Alert>
+        <PlayCircleIcon aria-hidden="true" />
+        <AlertTitle>Video hosted on Lancaster eStream</AlertTitle>
+        <AlertDescription className="mt-3">
+          <AnalyticsResourceLink
+            className={buttonVariants({ variant: "outline" })}
+            href={step.externalMediaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            event="resource_open"
+            resourceId={analyticsResourceId(step.externalMediaUrl)}
+            moduleId={moduleSlug}
+          >
+            <ExternalLinkIcon data-icon="inline-start" />
+            Watch on Lancaster eStream
+          </AnalyticsResourceLink>
+        </AlertDescription>
+      </Alert>
+    )
+  }
 
   if (!step.mediaUrl || failed) {
     return (
@@ -251,7 +303,7 @@ export function StepRenderer({
     return withSupportingResources(
       <div className="flex flex-col gap-5">
         <SafeHtml html={step.html} />
-        <MediaPlayer step={step} />
+        <MediaPlayer moduleSlug={moduleSlug} step={step} />
         {step.transcript ? (
           <Accordion>
             <AccordionItem value="transcript">

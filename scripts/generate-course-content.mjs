@@ -730,6 +730,12 @@ function applyMediaManifest(modules) {
     if (!asset.src.startsWith("/media/") || !asset.captions.startsWith("/media/")) {
       throw new Error(`Media asset ${asset.id} must use local public paths`)
     }
+    if (asset.externalUrl && !URL.canParse(asset.externalUrl)) {
+      throw new Error(`Media asset ${asset.id} has an invalid external URL`)
+    }
+    if (asset.embedUrl && !URL.canParse(asset.embedUrl)) {
+      throw new Error(`Media asset ${asset.id} has an invalid embed URL`)
+    }
     canonical.set(asset.canonicalStepId, asset)
     if (asset.launcherStepId) {
       if (
@@ -783,6 +789,8 @@ function applyMediaManifest(modules) {
           ...step,
           html: launcherHtml || removeObsoleteMediaTrigger(step.html),
           mediaUrl: asset.src,
+          externalMediaUrl: asset.externalUrl,
+          embedMediaUrl: asset.embedUrl,
           captionsUrl: asset.captions,
           mediaFormat: asset.format,
           mediaApprovalStatus: asset.approvalStatus,

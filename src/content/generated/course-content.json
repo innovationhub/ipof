@@ -10,7 +10,7 @@
     "runtimeAssetPolicyPath": "data/runtime-asset-policy.json",
     "localCourseAssetCount": 35,
     "downloadCount": 3,
-    "externalLinkCount": 17,
+    "externalLinkCount": 19,
     "navigation": "Historic",
     "theme": "modernandsleek",
     "progressBar": "pBar"
@@ -577,6 +577,8 @@
           "tip": "Video introducing mental health forums",
           "order": 4,
           "required": false,
+          "externalMediaUrl": "https://estream.lancaster.ac.uk/View.aspx?id=66040~5d~uUTFHGgELN&saml=1",
+          "embedMediaUrl": "https://estream.lancaster.ac.uk/Embed.aspx?id=66040&code=dx~PJWAMgDtdChyhRIOwqXcejTEOVUeKr",
           "captionsUrl": "/media/captions/five-ways-to-wellbeing.en.vtt",
           "mediaFormat": "audio",
           "mediaApprovalStatus": "technical-selection-pending-content-owner",
