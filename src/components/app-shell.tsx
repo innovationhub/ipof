@@ -63,13 +63,13 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="flex min-h-full flex-col gap-6 bg-sidebar-blue px-4 py-5 text-sidebar-foreground">
-      <div className="flex items-start gap-3">
+      <div className="flex flex-col items-center gap-3 text-center">
         <Image
-          src={withToolkitBasePath("/course-assets/main-image.svg")}
-          alt="iPOF"
-          width={44}
-          height={44}
-          className="size-11 shrink-0 object-contain"
+          src={withToolkitBasePath("/course-assets/ipof-logo.jpg")}
+          alt="Improving Peer Online Forums"
+          width={500}
+          height={500}
+          className="size-32 shrink-0 object-contain"
           unoptimized
         />
         <div>
@@ -176,11 +176,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <header className="app-mobile-header sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-card/95 px-4 backdrop-blur lg:hidden">
         <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
           <Image
-            src={withToolkitBasePath("/course-assets/main-image.svg")}
+            src={withToolkitBasePath("/course-assets/ipof-logo.jpg")}
             alt=""
-            width={32}
-            height={32}
-            className="size-8 shrink-0 object-contain"
+            width={500}
+            height={500}
+            className="size-10 shrink-0 object-contain"
             unoptimized
           />
           <span>Moderator Training</span>

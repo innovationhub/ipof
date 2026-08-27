@@ -64,11 +64,11 @@ export const CompletionCertificate = React.forwardRef<
 
             <div className="mt-auto flex flex-col items-center justify-center gap-5 pt-10 sm:flex-row sm:items-end sm:gap-12">
               <Image
-                src={withToolkitBasePath("/course-assets/main-image.svg")}
+                src={withToolkitBasePath("/course-assets/ipof-logo.jpg")}
                 alt="Improving Peer Online Forums"
-                width={160}
-                height={64}
-                className="h-16 w-auto sm:h-14"
+                width={500}
+                height={500}
+                className="size-28 object-contain"
                 unoptimized
               />
               <Image

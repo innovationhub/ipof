@@ -10,6 +10,7 @@ import {
   ListChecksIcon,
   QuoteIcon,
 } from "lucide-react"
+import Image from "next/image"
 import Link from "next/link"
 
 import { ModuleCard } from "@/components/module-card"
@@ -19,6 +20,7 @@ import { Progress, ProgressIndicator, ProgressTrack } from "@/components/ui/prog
 import { modules, topicModules } from "@/content/course"
 import { useCourseProgress } from "@/hooks/use-course-progress"
 import { progressSummary } from "@/lib/progress"
+import { withToolkitBasePath } from "@/lib/base-path"
 import { cn } from "@/lib/utils"
 
 const references = modules
@@ -135,13 +137,15 @@ export function Dashboard() {
   return (
     <div className="min-h-dvh bg-background">
       <header className="border-b bg-card">
-        <div className="mx-auto max-w-7xl px-5 py-8 lg:px-10 lg:py-10">
-          <p className="mb-3 text-sm font-semibold tracking-wide text-primary-text uppercase">
-            Self-paced learning toolkit
-          </p>
-          <h1 className="max-w-4xl text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-            Mental Health Forum Moderator Training
-          </h1>
+        <div className="relative mx-auto max-w-7xl px-5 py-8 lg:px-10 lg:py-10">
+          <div className="pr-24 sm:pr-44">
+            <p className="mb-3 text-sm font-semibold tracking-wide text-primary-text uppercase">
+              Self-paced learning toolkit
+            </p>
+            <h1 className="max-w-4xl text-2xl font-bold leading-tight text-foreground sm:text-3xl">
+              Mental Health Forum Moderator Training
+            </h1>
+          </div>
           <p className="mt-3 max-w-2xl text-base leading-7 text-muted-foreground">
             Work through ten short topics, including the course summary and final
             self-reflection, then choose whether to complete the quiz.
@@ -158,6 +162,15 @@ export function Dashboard() {
               View all topics
             </a>
           </div>
+          <Image
+            src={withToolkitBasePath("/course-assets/ipof-logo.jpg")}
+            alt="Improving Peer Online Forums"
+            width={500}
+            height={500}
+            className="absolute top-6 right-5 size-20 object-contain sm:top-8 sm:size-36 lg:right-10"
+            priority
+            unoptimized
+          />
           <ul className="mt-7 flex flex-col gap-2 border-t pt-5 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:gap-x-7 sm:gap-y-3">
             <li className="flex items-center gap-2">
               <ListChecksIcon aria-hidden="true" className="size-4 text-primary-text" />

@@ -4,7 +4,7 @@ This register covers deployable course images, downloads and external destinatio
 
 ## Summary
 
-- 35 locally hosted course images
+- 36 locally hosted course images
 - 3 locally hosted PDF downloads with HTML equivalents
 - 19 distinct governed external destinations
 - 10 obsolete player-control images excluded
@@ -19,6 +19,7 @@ This register covers deployable course images, downloads and external destinatio
 | /course-assets/emotions-wheel.png | 1497 KB | `2914eb7f677af616fc5d1e86fbe20b5d341514f5a7949de384c5745549718c07` |
 | /course-assets/figuregreenspiral.svg | 4 KB | `d6d2a2e31d7a463032e1939d1b5b5b9186451a6378c31de5a9a610556eefc858` |
 | /course-assets/five-ways-to-wellbeing-1.png | 1828 KB | `83339622d87ffaeea414b46a9a492da5ad06a95afd9385e520f67ae2bcae40ec` |
+| /course-assets/ipof-logo.jpg | 15 KB | `9f625099b770f00ff10c4e60a6f6e70287936f55ffaa049cad6b2d0425a46547` |
 | /course-assets/main-image.svg | 22 KB | `39da65eea894310a09a05ded96505871e09fc994d6f919804c7424b2db9f4a8c` |
 | /course-assets/ongoing-learning-overview-page.png | 321 KB | `a0adcacaa82370204a83d14b98703fec6e40c1fadd2dabb3d23be926146359f9` |
 | /course-assets/process.png | 114 KB | `3c68b681832a5b75b02780e87907c0f4fe8bb4b61d4c20272f8234a0bd382a41` |

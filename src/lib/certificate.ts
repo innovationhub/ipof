@@ -42,7 +42,12 @@ function escapeHtml(value: string) {
   )
 }
 
-const ALLOWED_IMAGE_PREFIXES = ["data:image/svg+xml", "data:image/png;base64,"]
+const ALLOWED_IMAGE_PREFIXES = [
+  "data:image/svg+xml",
+  "data:image/png;base64,",
+  "data:image/jpeg;base64,",
+  "data:image/jpg;base64,",
+]
 
 function safeImageSrc(value: string | undefined) {
   if (!value) return undefined
@@ -71,7 +76,7 @@ export async function downloadCertificateFile(
   details: Omit<CertificateDetails, "ipofLogoSrc" | "lancasterLogoSrc">
 ) {
   const [ipofLogoSrc, lancasterLogoSrc] = await Promise.all([
-    embeddedImage("/course-assets/main-image.svg"),
+    embeddedImage("/course-assets/ipof-logo.jpg"),
     embeddedImage("/illustrations/lancaster-university.png"),
   ])
 

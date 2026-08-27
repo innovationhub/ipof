@@ -31,7 +31,7 @@ describe("completion certificate", () => {
       courseTitle: "Mental Health Forum Moderator Training",
       scoreLabel: "8 out of 10",
       completedDate: "11 August 2026",
-      ipofLogoSrc: "data:image/svg+xml;base64,PHN2ZyAvPg==",
+      ipofLogoSrc: "data:image/jpeg;base64,/9j/4AAQSkZJRg==",
       lancasterLogoSrc: "data:image/png;base64,abc123",
     })
 
@@ -42,6 +42,7 @@ describe("completion certificate", () => {
     expect(html).toContain("Mental Health Forum Moderator Training")
     expect(html).toContain("8 out of 10")
     expect(html).toContain('alt="Improving Peer Online Forums"')
+    expect(html).toContain("data:image/jpeg;base64,/9j/4AAQSkZJRg==")
     expect(html).toContain('alt="Lancaster University"')
     expect(html).toContain("border: 3px solid #050505")
     expect(html).toContain('class="certificate-frame"')

@@ -109,6 +109,9 @@ test.describe("moderator toolkit", () => {
       page.getByRole("heading", { name: "Mental Health Forum Moderator Training" })
     ).toBeVisible()
     await expect(
+      page.locator("main header").getByRole("img", { name: "Improving Peer Online Forums" })
+    ).toHaveAttribute("src", "/course-assets/ipof-logo.jpg")
+    await expect(
       page.getByRole("link", { name: "Topic 1: Overview", exact: true })
     ).toBeVisible()
     await expect(page.getByRole("link", { name: /glossary/i }).first()).toBeVisible()
@@ -1198,11 +1201,11 @@ test.describe("moderator toolkit", () => {
     )
     await expect(certificate.locator("img").first()).toHaveAttribute(
       "src",
-      "/course-assets/main-image.svg"
+      "/course-assets/ipof-logo.jpg"
     )
     await expect(certificate.locator("img").nth(1)).toHaveAttribute(
       "src",
-      "/course-assets/LULogoPositive.png"
+      "/illustrations/lancaster-university.png"
     )
 
     const downloadPromise = page.waitForEvent("download")
@@ -1216,7 +1219,7 @@ test.describe("moderator toolkit", () => {
     const downloadedCertificate = await readFile(downloadedCertificatePath!, "utf8")
     expect(downloadedCertificate).toContain("Mental Health Forum Moderator Training")
     expect(downloadedCertificate).toContain("10 out of 10")
-    expect(downloadedCertificate).toContain("data:image/svg+xml;base64")
+    expect(downloadedCertificate).toContain("data:image/jpeg;base64")
 
     await page.evaluate(() => {
       const testWindow = window as Window & { certificatePrintCalled?: boolean }
