@@ -64,14 +64,16 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex min-h-full flex-col gap-6 bg-sidebar-blue px-4 py-5 text-sidebar-foreground">
       <div className="flex flex-col items-center gap-3 text-center">
-        <Image
-          src={withToolkitBasePath("/course-assets/ipof-logo.jpg")}
-          alt="Improving Peer Online Forums"
-          width={500}
-          height={500}
-          className="size-32 shrink-0 object-contain"
-          unoptimized
-        />
+        <div className="relative size-24 shrink-0 overflow-hidden rounded-full bg-white">
+          <Image
+            src={withToolkitBasePath("/course-assets/ipof-logo.jpg")}
+            alt="iPOF"
+            width={500}
+            height={500}
+            className="absolute h-auto w-[15.75rem] max-w-none -translate-x-[8rem] -translate-y-12"
+            unoptimized
+          />
+        </div>
         <div>
           <p className="text-lg font-semibold leading-6">Moderator Training</p>
           <p className="mt-1 text-xs font-medium tracking-wide text-sidebar-foreground uppercase">
