@@ -26,6 +26,7 @@ import { useCourseProgress } from "@/hooks/use-course-progress"
 import { completedStepSet, modulePercent } from "@/lib/progress"
 import { glossaryHref } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
+import { topicColour } from "@/lib/topic-colour"
 
 function stepNavigationTitle(stepTitle: string, moduleTitle: string) {
   if (stepTitle === moduleTitle) return "Overview"
@@ -265,7 +266,14 @@ export function ModuleReader({ module }: { module: CourseModule }) {
               >
                 {step.title}
               </h1>
-              <Separator className="my-6" />
+              {topicColour(module.slug) ? (
+                <Separator
+                  className="my-6 !h-1.5 rounded-full border-0"
+                  style={{ backgroundColor: topicColour(module.slug) }}
+                />
+              ) : (
+                <Separator className="my-6" />
+              )}
               <StepRenderer moduleSlug={module.slug} step={step} />
             </article>
 
