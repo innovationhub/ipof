@@ -34,6 +34,19 @@ type JourneyLink = {
   icon: typeof FileTextIcon
 }
 
+const BANNER_TILES = [
+  { src: "/course-assets/topic1-edit.png", color: "var(--ipof-chart-1)" },
+  { src: "/course-assets/topic2-edit.png", color: "var(--ipof-chart-2)" },
+  { src: "/course-assets/topic3-edit.png", color: "var(--ipof-chart-3)" },
+  { src: "/course-assets/topic4-edit.png", color: "var(--ipof-chart-4)" },
+  { src: "/course-assets/topic5-edit.png", color: "var(--ipof-chart-5)" },
+  { src: "/course-assets/topic6-edit.png", color: "var(--ipof-chart-1)" },
+  { src: "/course-assets/topic7-edit.png", color: "var(--ipof-chart-2)" },
+  { src: "/course-assets/topic8-edit.png", color: "var(--ipof-chart-3)" },
+  { src: "/course-assets/topic9-edit.png", color: "var(--ipof-chart-4)" },
+  { src: "/course-assets/course-summary.png", color: "var(--ipof-chart-5)" },
+]
+
 function JourneyLinks({
   heading,
   description,
@@ -136,6 +149,34 @@ export function Dashboard() {
 
   return (
     <div className="min-h-dvh bg-background">
+      <div
+        aria-hidden="true"
+        className="grid h-16 grid-cols-3 border-b sm:grid-cols-5 lg:h-[88px] lg:grid-cols-10"
+      >
+        {BANNER_TILES.map((tile, index) => (
+          <div
+            key={tile.src}
+            className={cn(
+              "relative overflow-hidden bg-white",
+              index >= 3 && index < 5 && "hidden sm:block",
+              index >= 5 && "hidden lg:block"
+            )}
+          >
+            <Image
+              src={withToolkitBasePath(tile.src)}
+              alt=""
+              width={240}
+              height={240}
+              className="size-full object-cover"
+              unoptimized
+            />
+            <span
+              className="absolute inset-x-0 bottom-0 h-1"
+              style={{ backgroundColor: tile.color }}
+            />
+          </div>
+        ))}
+      </div>
       <header className="border-b bg-card">
         <div className="mx-auto max-w-7xl px-5 py-8 lg:px-10 lg:py-10">
           <div className="max-w-3xl flow-root">
