@@ -12,6 +12,8 @@ import {
   InfoIcon,
   LockKeyholeIcon,
   MenuIcon,
+  PanelLeftCloseIcon,
+  PanelLeftOpenIcon,
 } from "lucide-react"
 
 import { ResetProgressDialog } from "@/components/reset-progress-dialog"
@@ -42,7 +44,13 @@ const navItems = [
   { href: "/about", label: "About", icon: InfoIcon },
 ]
 
-function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+function SidebarContent({
+  onNavigate,
+  onCollapse,
+}: {
+  onNavigate?: () => void
+  onCollapse?: () => void
+}) {
   const pathname = usePathname()
   const { progress } = useCourseProgress()
   const [hash, setHash] = useState("")
@@ -63,7 +71,21 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="flex min-h-full flex-col gap-6 bg-sidebar-blue px-4 py-5 text-sidebar-foreground">
-      <div className="flex flex-col items-center gap-3 text-center">
+            <div className="relative flex flex-col items-center gap-3 text-center">
+        {onCollapse ? (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            aria-expanded={true}
+            aria-controls="primary-navigation"
+            onClick={onCollapse}
+            className="absolute top-0 right-0 hidden text-sidebar-foreground hover:bg-sidebar-accent lg:inline-flex"
+          >
+            <PanelLeftCloseIcon />
+            <span className="sr-only">Hide navigation</span>
+          </Button>
+        ) : null}
         <div className="relative size-24 shrink-0 overflow-hidden rounded-full bg-white">
           <Image
             src={withToolkitBasePath("/course-assets/ipof-logo.jpg")}
@@ -157,7 +179,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const { isLoaded, storageMessage, storageStatus } = useCourseProgress()
+  const { isLoaded, progress, storageMessage, storageStatus, setUiPreference } = useCourseProgress()
+  const sidebarCollapsed = isLoaded && (progress.ui?.sidebarCollapsed ?? false)
   const [navigationOpen, setNavigationOpen] = useState(false)
 
   return (
@@ -169,11 +192,34 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         Skip to main content
       </a>
       <aside
+        id="primary-navigation"
         aria-label="Primary navigation"
-        className="app-primary-sidebar fixed inset-y-0 left-0 hidden w-[280px] overflow-y-auto lg:block"
+        className={cn(
+          "app-primary-sidebar fixed inset-y-0 left-0 hidden overflow-y-auto lg:block",
+          sidebarCollapsed ? "w-12" : "w-[280px]"
+        )}
       >
-        <SidebarContent />
+        {sidebarCollapsed ? (
+          <div className="flex h-full flex-col items-center bg-sidebar-blue py-3">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-expanded={false}
+              aria-controls="primary-navigation"
+              onClick={() => setUiPreference({ sidebarCollapsed: false })}
+              className="text-sidebar-foreground hover:bg-sidebar-accent"
+            >
+              <PanelLeftOpenIcon />
+              <span className="sr-only">Show navigation</span>
+            </Button>
+          </div>
+        ) : (
+          <SidebarContent onCollapse={() => setUiPreference({ sidebarCollapsed: true })} />
+        )}
       </aside>
+
+
 
       <header className="app-mobile-header sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-card/95 px-4 backdrop-blur lg:hidden">
         <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
@@ -202,7 +248,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </Sheet>
       </header>
 
-      <main id="main-content" tabIndex={-1} className="min-w-0 outline-none lg:pl-[280px]">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className={cn("min-w-0 outline-none", sidebarCollapsed ? "lg:pl-12" : "lg:pl-[280px]")}
+      >
         {isLoaded && storageMessage ? (
           <div
             role="status"

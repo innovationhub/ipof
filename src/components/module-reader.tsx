@@ -12,7 +12,10 @@ import {
   ArrowRightIcon,
   BookOpenIcon,
   CheckIcon,
+  ChevronDownIcon,
   HomeIcon,
+  PanelLeftCloseIcon,
+  PanelLeftOpenIcon,
   Undo2Icon,
 } from "lucide-react"
 
@@ -23,7 +26,7 @@ import { Separator } from "@/components/ui/separator"
 import type { CourseModule } from "@/content/course"
 import { getNextModule, getPreviousModule } from "@/content/course"
 import { useCourseProgress } from "@/hooks/use-course-progress"
-import { completedStepSet, modulePercent } from "@/lib/progress"
+import { completedStepSet, modulePercent, setUiPreference } from "@/lib/progress"
 import { glossaryHref } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 
@@ -46,7 +49,7 @@ function stepNavigationTitle(stepTitle: string, moduleTitle: string) {
 export function ModuleReader({ module }: { module: CourseModule }) {
   const router = useRouter()
   const params = useSearchParams()
-  const { progress, markStepComplete, markStepIncomplete, markLastStep } = useCourseProgress()
+  const { progress, markStepComplete, markStepIncomplete, markLastStep, setUiPreference } = useCourseProgress()
   const parsedStep = Number(params.get("step") ?? "1")
   const requestedStep = Number.isInteger(parsedStep) ? parsedStep : 1
   const stepIndex = Math.min(Math.max(requestedStep - 1, 0), module.steps.length - 1)
@@ -60,6 +63,7 @@ export function ModuleReader({ module }: { module: CourseModule }) {
   const emotionWheelStep = isEmotionWheelStep(step)
   const stepHeadingRef = React.useRef<HTMLHeadingElement>(null)
   const previousStepIdRef = React.useRef(step.id)
+  const stepNavCollapsed = progress.ui?.stepNavCollapsed ?? false
 
   React.useEffect(() => {
     markLastStep(module.slug, step.id)
@@ -101,10 +105,22 @@ export function ModuleReader({ module }: { module: CourseModule }) {
   }
 
   return (
-    <div className="grid min-h-dvh bg-background xl:grid-cols-[280px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)]">
-      <aside aria-label={`${module.title} step navigation`} className="hidden border-r bg-card xl:block">
+    <div className={cn("grid min-h-dvh bg-background", !stepNavCollapsed && "xl:grid-cols-[280px_minmax(0,1fr)] 2xl:grid-cols-[320px_minmax(0,1fr)]")}>
+      <aside id="module-step-nav" aria-label={`${module.title} step navigation`} className={cn("hidden border-r bg-card", !stepNavCollapsed && "xl:block")}>
         <div className="sticky top-0 flex max-h-dvh flex-col">
-          <div className="border-b p-5">
+          <div className="relative border-b p-5">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon-sm"
+              aria-expanded={true}
+              aria-controls="module-step-nav"
+              onClick={() => setUiPreference({ stepNavCollapsed: true })}
+              className="absolute top-3 right-3"
+            >
+              <PanelLeftCloseIcon />
+              <span className="sr-only">Hide steps</span>
+            </Button>
             <Link href="/" className="text-sm font-medium text-primary-text hover:underline">
               Training home
             </Link>
@@ -164,6 +180,23 @@ export function ModuleReader({ module }: { module: CourseModule }) {
       </aside>
 
       <section className="min-w-0">
+        <div className="mb-4 hidden xl:block">
+          {stepNavCollapsed ? (
+          <div className="mb-4 hidden px-5 pt-8 xl:block lg:px-10">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              aria-expanded={false}
+              aria-controls="module-step-nav"
+              onClick={() => setUiPreference({ stepNavCollapsed: false })}
+            >
+              <PanelLeftOpenIcon data-icon="inline-start" />
+              Show steps
+            </Button>
+          </div>
+        ) : null}
+        </div>
         <div className="module-layout-container mx-auto max-w-6xl px-5 pt-8 pb-28 lg:px-10">
           <div className="mb-6 rounded-xl border bg-card p-4 xl:hidden">
             <Link
@@ -202,9 +235,23 @@ export function ModuleReader({ module }: { module: CourseModule }) {
                 </option>
               ))}
             </select>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="mt-3 w-full justify-between"
+              aria-expanded={!stepNavCollapsed}
+              aria-controls={`module-step-list-${module.slug}`}
+              onClick={() => setUiPreference({ stepNavCollapsed: !stepNavCollapsed })}
+            >
+              Step completion
+              <ChevronDownIcon className={cn("size-4 transition-transform", stepNavCollapsed && "-rotate-90")} />
+            </Button>
             <ol
               aria-label={`${module.title} step completion status`}
               className="mt-3 max-h-72 overflow-y-auto rounded-lg border bg-background p-2"
+              
+              hidden={stepNavCollapsed}
             >
               {module.steps.map((moduleStep, index) => {
                 const active = index === stepIndex
