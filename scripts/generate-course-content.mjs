@@ -275,24 +275,51 @@ function connectorPages(connector) {
     }))
 }
 
+// Xerte lets authors duplicate a panel without reissuing its linkID, so sibling
+// nodes can share one id. These ids become React keys, and duplicates make the
+// affected accordion panels open and close together. Keep the first occurrence
+// and disambiguate the rest so every id in a list stays distinct.
+function withUniqueIds(items) {
+  const seen = new Set()
+  return items.map((item, index) => {
+    if (!seen.has(item.id)) {
+      seen.add(item.id)
+      return item
+    }
+
+    let id = `${item.id}-${index + 1}`
+    let suffix = index + 1
+    while (seen.has(id)) {
+      suffix += 1
+      id = `${item.id}-${suffix}`
+    }
+    seen.add(id)
+    return { ...item, id }
+  })
+}
+
 function listItems(node) {
-  return children(node)
-    .filter((child) => nodeType(child) === "listItem")
-    .map((child, index) => ({
-      id: attr(child, "linkID") || `${attr(node, "linkID")}-item-${index + 1}`,
-      title: cleanText(attr(child, "name")) || `Item ${index + 1}`,
-      html: cleanHtml(attr(child, "text")),
-    }))
+  return withUniqueIds(
+    children(node)
+      .filter((child) => nodeType(child) === "listItem")
+      .map((child, index) => ({
+        id: attr(child, "linkID") || `${attr(node, "linkID")}-item-${index + 1}`,
+        title: cleanText(attr(child, "name")) || `Item ${index + 1}`,
+        html: cleanHtml(attr(child, "text")),
+      }))
+  )
 }
 
 function navItems(node) {
-  return children(node)
-    .filter((child) => ["navPage", "nestedPage"].includes(nodeType(child)))
-    .map((child, index) => ({
-      id: attr(child, "linkID") || `${attr(node, "linkID")}-nav-${index + 1}`,
-      title: cleanText(attr(child, "name")) || `Slide ${index + 1}`,
-      html: cleanHtml(attr(child, "text")),
-    }))
+  return withUniqueIds(
+    children(node)
+      .filter((child) => ["navPage", "nestedPage"].includes(nodeType(child)))
+      .map((child, index) => ({
+        id: attr(child, "linkID") || `${attr(node, "linkID")}-nav-${index + 1}`,
+        title: cleanText(attr(child, "name")) || `Slide ${index + 1}`,
+        html: cleanHtml(attr(child, "text")),
+      }))
+  )
 }
 
 function reflectionPrompts(node) {
