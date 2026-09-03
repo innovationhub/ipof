@@ -28,7 +28,10 @@ export function ModuleCard({
     progress.lastLocation?.moduleSlug === module.slug
       ? module.steps.find((step) => step.id === progress.lastLocation?.stepId)
       : undefined
-  const actionHref = `/modules/${module.slug}${resumeStep ? `?step=${resumeStep.order}` : ""}`
+  const actionHref =
+    resumeStep && resumeStep.order > 1
+      ? `/modules/${module.slug}/${resumeStep.order}`
+      : `/modules/${module.slug}`
 
   return (
     <article

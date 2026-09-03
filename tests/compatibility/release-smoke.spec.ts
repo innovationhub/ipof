@@ -30,7 +30,7 @@ test.describe("release compatibility smoke", () => {
     await expectAccessiblePage(page, "/", "Mental Health Forum Moderator Training")
     await expectAccessiblePage(
       page,
-      "/modules/topic-1-overview?step=1",
+      "/modules/topic-1-overview",
       "Topic 1: Overview"
     )
     await expectAccessiblePage(page, "/glossary", "Glossary")
@@ -40,7 +40,7 @@ test.describe("release compatibility smoke", () => {
   })
 
   test("loads local media, captions and transcript controls", async ({ page }) => {
-    await page.goto("/modules/topic-1-overview?step=3")
+    await page.goto("/modules/topic-1-overview/3")
 
     const video = page.locator("video")
     await expect(video).toBeVisible()
@@ -57,13 +57,13 @@ test.describe("release compatibility smoke", () => {
   })
 
   test("persists an exact learning position across navigation", async ({ page }) => {
-    await page.goto("/modules/topic-1-overview?step=1")
+    await page.goto("/modules/topic-1-overview")
     await page.getByRole("button", { name: "Next", exact: true }).click()
-    await expect(page).toHaveURL(/step=2/)
+    await expect(page).toHaveURL(/\/2/)
     await page.goto("/")
     await expect(
       page.getByRole("link", { name: "Resume Overview", exact: true })
-    ).toHaveAttribute("href", /topic-1-overview\/?\?step=2/)
+    ).toHaveAttribute("href", /topic-1-overview\/2\/?/)
   })
 
   test("opens and closes the responsive navigation when present", async ({ page }) => {

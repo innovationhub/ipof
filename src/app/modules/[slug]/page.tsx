@@ -43,7 +43,7 @@ export default async function ModulePage({ params }: ModulePageProps) {
         </div>
       }
     >
-      <ModuleReader module={courseModule} />
+      <ModuleReader module={courseModule} stepIndex={0} />
     </Suspense>
   )
 }

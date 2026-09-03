@@ -97,7 +97,7 @@ test.describe("BHFT static package", () => {
       .toContain(`${basePath}/modules/topic-1-overview/`)
 
     await frame.getByRole("button", { name: "Next", exact: true }).click()
-    await expect.poll(() => frame.url()).toContain("step=2")
+    await expect.poll(() => frame.url()).toContain("/2")
     expect(
       await frame.evaluate((key) => window.localStorage.getItem(key), progressKey)
     ).toContain("topic-1-overview")
@@ -113,7 +113,7 @@ test.describe("BHFT static package", () => {
     )
 
     await frame.goto(
-      `${page.url().split("/bhft-host/")[0]}${basePath}/modules/topic-1-overview/?step=3`
+      `${page.url().split("/bhft-host/")[0]}${basePath}/modules/topic-1-overview/3`
     )
     await expect(frame.locator("video source")).toHaveAttribute(
       "src",
@@ -125,7 +125,7 @@ test.describe("BHFT static package", () => {
     )
 
     await frame.goto(
-      `${page.url().split("/bhft-host/")[0]}${basePath}/modules/topic-4-mental-health-on-online-forums/?step=3`
+      `${page.url().split("/bhft-host/")[0]}${basePath}/modules/topic-4-mental-health-on-online-forums/3`
     )
     const accessibleVersion = frame.getByRole("link", {
       name: "Five Ways to Wellbeing accessible version",
@@ -136,7 +136,7 @@ test.describe("BHFT static package", () => {
     )
     await accessibleVersion.click()
     await expect.poll(() => frame.url()).toContain(
-      `${basePath}/modules/topic-4-mental-health-on-online-forums/?step=3#resource-PG1722412595115`
+      `${basePath}/modules/topic-4-mental-health-on-online-forums/3#resource-PG1722412595115`
     )
     await expect(frame.getByText("PDF · 367 KB")).toBeVisible()
     expect(failedResponses).toEqual([])
