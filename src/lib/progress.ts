@@ -56,6 +56,7 @@ export type ProgressState = {
   reflectionDrafts: Record<string, string>
   quizAttempt?: QuizAttempt
   quizInProgress?: QuizInProgress
+  ui?: UiPreferences
 }
 
 export type StoredProgressResult = {
@@ -65,6 +66,11 @@ export type StoredProgressResult = {
 }
 
 export type ProgressStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">
+
+export type UiPreferences = { 
+  stepNavCollapsed?: boolean 
+  sidebarCollapsed?: boolean 
+}
 
 export function createEmptyProgress(): ProgressState {
   return {
@@ -77,6 +83,13 @@ export function createEmptyProgress(): ProgressState {
 }
 
 export const emptyProgress = createEmptyProgress()
+
+export function setUiPreference(
+  progress: ProgressState,
+  patch: Partial<UiPreferences>
+): ProgressState {
+  return { ...progress, ui: { ...progress.ui, ...patch } }
+}
 
 function stringRecord(value: unknown): Record<string, string> {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {}
@@ -148,6 +161,19 @@ function quizInProgress(value: unknown): QuizInProgress | undefined {
     lastMatchingCorrect: candidate.lastMatchingCorrect,
     savedAttemptAt: typeof candidate.savedAttemptAt === "string" ? candidate.savedAttemptAt : undefined,
   }
+}
+
+function uiPreferences(value: unknown): UiPreferences | undefined {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return undefined
+  const candidate = value as Partial<UiPreferences>
+  const result: UiPreferences = {}
+  if (typeof candidate.stepNavCollapsed === "boolean") {
+    result.stepNavCollapsed = candidate.stepNavCollapsed
+  }
+  if (typeof candidate.sidebarCollapsed === "boolean") {
+    result.sidebarCollapsed = candidate.sidebarCollapsed
+  }
+  return Object.keys(result).length > 0 ? result : undefined
 }
 
 function quizAttempt(value: unknown): QuizAttempt | undefined {
@@ -240,6 +266,7 @@ function decodedProgress(value: string | null): StoredProgressResult {
       reflectionDrafts: stringRecord(candidate.reflectionDrafts),
       quizAttempt: quizAttempt(candidate.quizAttempt),
       quizInProgress: quizInProgress(candidate.quizInProgress),
+      ui: uiPreferences(candidate.ui),
     },
     migrated: legacy,
     notice: legacy ? "Saved progress was updated to the current storage format." : undefined,

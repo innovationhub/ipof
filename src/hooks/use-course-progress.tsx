@@ -25,6 +25,8 @@ import {
   type ProgressState,
   type QuizAttempt,
   type QuizInProgress,
+  setUiPreference as setUiPreferenceInProgress,
+  type UiPreferences, 
 } from "@/lib/progress"
 
 type StorageStatus = "available" | "unavailable"
@@ -43,6 +45,7 @@ type CourseProgressContextValue = {
   saveQuizAttempt: (attempt: QuizAttempt) => void
   beginQuizRetake: (seed: string) => void
   saveQuizState: (patch: Partial<QuizInProgress>) => void
+  setUiPreference: (patch: Partial<UiPreferences>) => void
   resetProgress: () => void
 }
 
@@ -214,6 +217,10 @@ export function CourseProgressProvider({ children }: { children: React.ReactNode
     updateProgress((current) => saveQuizInProgress(current, patch))
   }, [updateProgress])
 
+  const setUiPreference = React.useCallback((patch: Partial<UiPreferences>) => {
+    updateProgress((current) => setUiPreferenceInProgress(current, patch))
+  }, [updateProgress])
+
   const resetProgress = React.useCallback(() => {
     const completedState = [...progress.completedTopicIds].sort().join(":") || "empty"
     track(
@@ -241,6 +248,7 @@ export function CourseProgressProvider({ children }: { children: React.ReactNode
       resetProgress,
       beginQuizRetake,
       saveQuizState,
+      setUiPreference,
     }),
     [
       progress,
@@ -257,6 +265,7 @@ export function CourseProgressProvider({ children }: { children: React.ReactNode
       resetProgress,
       beginQuizRetake,
       saveQuizState,
+      setUiPreference,
     ]
   )
 
