@@ -725,7 +725,7 @@
         {
           "id": "PG1709550999170",
           "type": "annotatedDiagram",
-          "title": "Topic 4: Mental Health on Online Forums - Self-reflection",
+          "title": "Topic 4: Mental Health on Online Forums - Self-reflection: emotions wheel",
           "hidden": false,
           "kind": "activity",
           "html": "<p>Emotions Wheel<br />\n<br />\nOne way to increase awareness of our own mental health and wellbeing, is to think more carefully  about the whole array of human emotions, and try to recognise which ones we are feeling.<br />\n<br />\nSo, rather than just thinking, \"I feel fine\", or \"I feel rubbish\", start to practise labelling emotions more specifically using the wheel shown.</p>\n\n<p><br />\nWhat words would you use to describe how you feel right now?</p>",
@@ -770,7 +770,7 @@
         {
           "id": "PG1717576999937",
           "type": "documentation",
-          "title": "Topic 4: Mental Health on Online Forums - Self-reflection",
+          "title": "Topic 4: Mental Health on Online Forums - Self-reflection: Writing",
           "hidden": false,
           "kind": "reflection",
           "html": "<p><strong>Additional question </strong></p>\n\n\n\n<p>If you are already working on a specific forum, then it may be helpful to consider the further questions on this page and the next.</p>",
@@ -974,7 +974,7 @@
         {
           "id": "PG1715942280887",
           "type": "text",
-          "title": "Topic 6: Managing Risk - Outline",
+          "title": "Topic 6: Managing Risk - Introduction",
           "hidden": false,
           "kind": "html",
           "html": "<p>As a moderator, it is important to review forum activity to ensure that it adheres to the rules of the forum. This helps maintain a safe community for all. This topic will cover:</p>\n\n<p><br />\nIdentifying concerning activity<br />\n </p>\n\n<p>Managing concerns and risk by following an escalation process<br />\n </p>\n\n<p>Why it is important for all moderators to be fully trained in risk management<br />\n </p>\n\n<p>Moderator supervision using an agreed framework</p>\n\n\n\n<p>We know that forums will have different ways of identifying and categorising risk. It is important for you to follow your own forum's guidelines and adapt the information here to your specific role.</p>\n\n<p><img src=\"/course-assets/2yellowhands.svg\" alt=\"\" width=\"400\" height=\"117\" /></p>",
@@ -1391,7 +1391,7 @@
         {
           "id": "PG1716376031356",
           "type": "text",
-          "title": "Topic 8: Encouraging Activity - Overview",
+          "title": "Topic 8: Encouraging Activity - Introduction",
           "hidden": false,
           "kind": "html",
           "html": "<p>This topic will help you to:</p>\n\n<ul>\n\t<li>learn tips and tricks for encouraging activity on your forums</li>\n\t<li>become familiar with ways to support users when responding to them directly.</li>\n</ul>\n\n<p>Remember that moderators have quite different roles.</p>\n\n<p>The information here is based on the views of moderators and users from a range of forums.</p>\n\n<p>If you decide to use any of these strategies, first make sure that they are consistent with your specific responsibilities and your forum’s rules.</p>\n\n\n\n\n\n<blockquote>\n<span><em><span>I'm quite a frequent person on the platform, hopefully it positively impacts them just by making them feel heard, so I’ll add comments and add a ‘like’ so they know they’re not posting to no one, someone’s listening to them and there’s someone around - </span></em><span>Mental health forum moderator.</span></span>\n</blockquote>",
@@ -1628,7 +1628,7 @@
         {
           "id": "PG1696932682988",
           "type": "text",
-          "title": "Topic 9: Ongoing Learning - Overview",
+          "title": "Topic 9: Ongoing Learning - Introduction",
           "hidden": false,
           "kind": "html",
           "html": "<p><strong>The online world moves quickly.</strong></p>\n\n<p><strong>Your own skills and perspectives are likely to change as you progress through your journey as a moderator. </strong></p>\n\n<p><strong>This topic will help you consider: </strong></p>\n\n<ul>\n\t<li>\n\t<p>Some of the ways moderators may access support in their role. </p>\n\t</li>\n\t<li>\n\t<p>Opportunities for further learning relevant to online mental health forums. </p>\n\t</li>\n</ul>\n\n<p><img src=\"/course-assets/ongoing-learning-overview-page.png\" alt=\"\" width=\"340\" height=\"163\" /></p>",
@@ -1639,7 +1639,7 @@
         {
           "id": "PG1696931193139",
           "type": "nav",
-          "title": "Topic 9: Ongoing Learning",
+          "title": "Topic 9: Ongoing Learning - Maintaining wellbeing",
           "hidden": false,
           "kind": "slides",
           "html": "<p><br />\nWhile rewarding, moderating an online forum can often be challenging.</p>\n\n<p>It requires a range of skills in supporting others and can sometimes involve reading and responding to potentially distressing posts.</p>\n\n<p>It’s important to consider how to maintain your own wellbeing during your time online.</p>\n\n<p><br />\n<span class=\"highlight5\">“<em>I can read something, and it can sit with me, and it can impact on my mood as well, and I always find I’m quite good at saying, ‘Go and do your self-care</em>,’” - Mental Health Forum Moderator </span></p>",
@@ -1695,7 +1695,7 @@
         {
           "id": "PG1717668401586",
           "type": "textVideo",
-          "title": "Topic 9: Ongoing Learning - Self-reflection",
+          "title": "Topic 9: Ongoing Learning - Self-reflection: Animation",
           "hidden": true,
           "kind": "media",
           "html": "<p>Watch the video and reflect on the questions within. </p>",
@@ -1713,7 +1713,7 @@
         {
           "id": "PG1693925791018",
           "type": "documentation",
-          "title": "Topic 9: Ongoing Learning - Self-reflection",
+          "title": "Topic 9: Ongoing Learning - Self-reflection: writing",
           "hidden": false,
           "kind": "reflection",
           "html": "<p>We realise different people find different ways of reflecting on learning helpful.  </p>\n\n<ul>\n\t<li>\n\t<p>Here is the first of the self-reflection exercises to consider.</p>\n\t</li>\n\t<li>\n\t<p>You can write your responses in the reflection fields below.</p>\n\t</li>\n\t<li>\n\t<p>You might find it useful to discuss each topic with colleagues or friends as well</p>\n\t</li>\n\t<li>\n\t<p>More information on the value of self-reflection to support learning is available in the resource directory<sup>1</sup>.</p>\n\t</li>\n</ul>\n\n<p><img src=\"/course-assets/selfreflect.png\" alt=\"\" width=\"200\" height=\"141\" /></p>",
