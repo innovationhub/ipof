@@ -29,6 +29,9 @@ import { useCourseProgress } from "@/hooks/use-course-progress"
 import { completedStepSet, modulePercent } from "@/lib/progress"
 import { glossaryHref } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
+
+// Bottom step nav: two equal-width buttons that grow taller when their label wraps.
+const stepNavButtonClass = "h-auto min-h-11 min-w-0 flex-1 basis-0 whitespace-normal py-2 text-center"
 import { topicColour } from "@/lib/topic-colour"
 
 function stepNavigationTitle(stepTitle: string, moduleTitle: string) {
@@ -220,29 +223,6 @@ export function ModuleReader({
                 <ProgressIndicator style={{ backgroundColor: module.colour }} />
               </ProgressTrack>
             </Progress>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Step {stepIndex + 1} of {module.steps.length}, {percent}% complete
-            </p>
-            <label
-              htmlFor={`module-step-${module.slug}`}
-              className="mt-4 block text-sm font-medium"
-            >
-              Topic overview
-            </label>
-            <select
-              id={`module-step-${module.slug}`}
-              name={`module-step-${module.slug}`}
-              value={stepIndex + 1}
-              onChange={(event) => setStep(Number(event.target.value) - 1)}
-              className="mt-2 min-h-11 w-full rounded-lg border bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-            >
-              {module.steps.map((moduleStep, index) => (
-                <option key={moduleStep.id} value={index + 1}>
-                  {index + 1}. {moduleStep.title}
-                  {completed.has(moduleStep.id) ? " ✓" : ""}
-                </option>
-              ))}
-            </select>
             <Button
               type="button"
               variant="ghost"
@@ -379,12 +359,12 @@ export function ModuleReader({
         </div>
 
         <div className="sticky bottom-0 border-t bg-background/95 px-5 py-4 backdrop-blur lg:px-10">
-          <div className="mx-auto flex max-w-6xl flex-col gap-3 min-[480px]:flex-row min-[480px]:items-center min-[480px]:justify-between">
+          <div className="mx-auto flex max-w-6xl items-stretch gap-3">
             {stepIndex > 0 ? (
               <Button
                 type="button"
                 variant="outline"
-                className="w-full min-[480px]:w-auto"
+                className={stepNavButtonClass}
                 onClick={() => setStep(stepIndex - 1)}
               >
                 <ArrowLeftIcon data-icon="inline-start" />
@@ -392,10 +372,10 @@ export function ModuleReader({
               </Button>
             ) : previousModule ? (
               <Link
-                className={buttonVariants({
-                  variant: "outline",
-                  className: "w-full min-[480px]:w-auto",
-                })}
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  stepNavButtonClass
+                )}
                 href={`/modules/${previousModule.slug}`}
               >
                 <ArrowLeftIcon data-icon="inline-start" />
@@ -403,17 +383,17 @@ export function ModuleReader({
               </Link>
             ) : (
               <Link
-                className={buttonVariants({
-                  variant: "outline",
-                  className: "w-full min-[480px]:w-auto",
-                })}
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  stepNavButtonClass
+                )}
                 href="/"
               >
                 <HomeIcon data-icon="inline-start" />
                 Training home
               </Link>
             )}
-            <Button type="button" className="w-full min-[480px]:w-auto" onClick={goNext}>
+            <Button type="button" className={stepNavButtonClass} onClick={goNext}>
               {stepIndex < module.steps.length - 1
                 ? "Next"
                 : nextModule
