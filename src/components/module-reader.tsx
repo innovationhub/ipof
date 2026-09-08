@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { useRouter, useSearchParams } from "next/navigation"
+import { useRouter } from "next/navigation"
 import {
   EmotionWheelTextExplorer,
   isEmotionWheelStep,
@@ -47,13 +47,15 @@ function stepNavigationTitle(stepTitle: string, moduleTitle: string) {
   return conciseTitle || stepTitle
 }
 
-export function ModuleReader({ module }: { module: CourseModule }) {
+export function ModuleReader({
+  module,
+  stepIndex,
+}: {
+  module: CourseModule
+  stepIndex: number
+}) {
   const router = useRouter()
-  const params = useSearchParams()
-  const { progress, markStepComplete, markStepIncomplete, markLastStep, setUiPreference } = useCourseProgress()
-  const parsedStep = Number(params.get("step") ?? "1")
-  const requestedStep = Number.isInteger(parsedStep) ? parsedStep : 1
-  const stepIndex = Math.min(Math.max(requestedStep - 1, 0), module.steps.length - 1)
+  const { progress, markStepComplete, markStepIncomplete, markLastStep } = useCourseProgress()
   const step = module.steps[stepIndex]
   const percent = modulePercent(module, progress)
   const completed = completedStepSet(progress, module.slug)
@@ -77,11 +79,15 @@ export function ModuleReader({ module }: { module: CourseModule }) {
     previousStepIdRef.current = step.id
   }, [step.id])
 
+  function stepHref(index: number) {
+    return index > 0 ? `/modules/${module.slug}/${index + 1}` : `/modules/${module.slug}`
+  }
+
   function setStep(index: number) {
     const nextIndex = Math.min(Math.max(index, 0), module.steps.length - 1)
     const nextStep = module.steps[nextIndex]
     markLastStep(module.slug, nextStep.id)
-    router.push(`/modules/${module.slug}?step=${nextIndex + 1}`)
+    router.push(stepHref(nextIndex))
   }
 
   function goNext() {
@@ -342,9 +348,7 @@ export function ModuleReader({ module }: { module: CourseModule }) {
                       className:
                         "w-full border-primary-deep/50! bg-background text-primary-text hover:border-primary-deep! hover:bg-primary/5",
                     })}
-                    href={glossaryHref(
-                      `/modules/${module.slug}?step=${stepIndex + 1}`
-                    )}
+                    href={glossaryHref(stepHref(stepIndex))}
                   >
                     <BookOpenIcon data-icon="inline-start" />
                     Search the glossary

@@ -96,9 +96,10 @@ export function Dashboard() {
   const savedStep = savedModule?.steps.find(
     (step) => step.id === progress.lastLocation?.stepId
   )
-  const primaryHref = `/modules/${targetModule.slug}${
-    savedStep ? `?step=${savedStep.order}` : ""
-  }`
+  const primaryHref =
+    savedStep && savedStep.order > 1
+      ? `/modules/${targetModule.slug}/${savedStep.order}`
+      : `/modules/${targetModule.slug}`
   const primaryLabel = savedModule
     ? `Resume ${savedModule.menuTitle.replace(/^Topic \d+:\s*/, "")}`
     : "Start Topic 1"
@@ -115,7 +116,10 @@ export function Dashboard() {
           {
             title: "References",
             description: "View the sources cited in the course.",
-            href: `/modules/topic-9-ongoing-learning?step=${references.order}`,
+            href:
+              references.order > 1
+                ? `/modules/topic-9-ongoing-learning/${references.order}`
+                : "/modules/topic-9-ongoing-learning",
             icon: QuoteIcon,
           },
         ]

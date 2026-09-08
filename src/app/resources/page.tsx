@@ -21,7 +21,10 @@ function formatFileSize(sizeBytes?: number) {
 }
 
 function resourceSourceHref(resource: ListedResource) {
-  const step = resource.sourceStepOrder ? `?step=${resource.sourceStepOrder}` : ""
+  const step =
+    resource.sourceStepOrder && resource.sourceStepOrder > 1
+      ? `/${resource.sourceStepOrder}`
+      : ""
   const anchor = resource.sourceResourceId ? `#resource-${resource.sourceResourceId}` : ""
   return `/modules/${resource.moduleSlug}${step}${anchor}`
 }
