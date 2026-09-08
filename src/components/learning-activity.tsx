@@ -440,15 +440,8 @@ function AnnotatedDiagramActivity({ step }: { step: CourseStep }) {
 function OpinionActivity({ step }: { step: CourseStep }) {
   const options = step.activityOptions ?? []
   const [selected, setSelected] = React.useState("")
-  const [showFeedback, setShowFeedback] = React.useState(false)
-  const feedbackRef = React.useRef<HTMLDivElement>(null)
 
   if (!step.activityPrompt || options.length === 0) return <SafeHtml html={step.html} />
-
-  function showNextStep() {
-    setShowFeedback(true)
-    window.requestAnimationFrame(() => feedbackRef.current?.focus())
-  }
 
   return (
     <div className="grid gap-6">
@@ -470,29 +463,16 @@ function OpinionActivity({ step }: { step: CourseStep }) {
                 name={`activity-${step.id}`}
                 value={option.id}
                 checked={selected === option.id}
-                onChange={() => {
-                  setSelected(option.id)
-                  setShowFeedback(false)
-                }}
+                onChange={() => setSelected(option.id)}
                 className="mt-1 size-4 shrink-0 accent-primary"
               />
               <span>{option.label}</span>
             </label>
           ))}
         </div>
-        <Button
-          type="button"
-          className="mt-5 bg-primary text-primary-foreground hover:bg-primary/85"
-          disabled={!selected}
-          onClick={showNextStep}
-        >
-          Show next step
-        </Button>
       </fieldset>
-      {showFeedback ? (
+      {selected ? (
         <div
-          ref={feedbackRef}
-          tabIndex={-1}
           role="status"
           aria-live="polite"
           className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-blue-950 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
