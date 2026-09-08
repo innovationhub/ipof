@@ -40,6 +40,11 @@ const STEP_TITLE_OVERRIDES = {
   PG1693925791018: "Topic 9: Ongoing Learning - Self-reflection: Writing",
 }
 
+const REMOVED_RESOURCE_STEP_IDS = new Set([
+  "PG1696935343472",
+  "PG1696935550900",
+])
+
 const appliedStepTitles = new Set()
 
 function applyStepTitleOverride(id, sourceTitle) {
@@ -718,10 +723,11 @@ function consolidateLinkedPdfResources(modules) {
 
   for (const courseModule of modules) {
     courseModule.steps = courseModule.steps.map((step) => {
-      const supportingResources = (step.linkedResourceIds ?? []).map((id) => {
+      const supportingResources = (step.linkedResourceIds ?? []).flatMap((id) => {
         const resource = resourcesById.get(id)
         if (!resource) throw new Error(`Linked PDF resource step not found: ${id}`)
         consolidatedIds.add(id)
+        if (REMOVED_RESOURCE_STEP_IDS.has(id)) return []
         return {
           id: resource.id,
           title: resource.title,

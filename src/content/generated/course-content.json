@@ -9,7 +9,7 @@
     "mediaAssetCount": 10,
     "runtimeAssetPolicyPath": "data/runtime-asset-policy.json",
     "localCourseAssetCount": 35,
-    "downloadCount": 3,
+    "downloadCount": 1,
     "externalLinkCount": 19,
     "navigation": "Historic",
     "theme": "modernandsleek",
@@ -1971,34 +1971,11 @@
           "title": "Join Our Community of Practice",
           "hidden": false,
           "kind": "html",
-          "html": "<p><span></span></p>\n\n<p>We also have a <a href=\"https://openlearning.lancs.ac.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">Community of Practice</a> (which you are welcome to join). </p>\n\n<p><br />\nThis is a place where you can talk with other moderators and share experiences and tips.</p>\n\n<p><br />\nTo join the Community of Practice follow these <a href=\"#resource-PG1696935343472\">joining instructions</a>. There are also <a href=\"#resource-PG1696935550900\">instructions to reset your password</a>.</p>",
+          "html": "<p>We also have a Community of Practice (which you are welcome to join).</p><p>This is a place where you can talk with other moderators and share experiences and tips.</p><p>To join the Community of Practice please fill out this form: <a href=\"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=PwIw7Cyj30Wy1X1i9Gdwvki8aDPi1uxAnV3l1lsQ5shUQlIwVFlDVFRJSlJJM0hQVkFLQTRIWkk5TS4u\" target=\"_blank\" rel=\"noopener noreferrer\">Community of Practice Entry Form</a></p>",
           "order": 5,
           "required": true,
-          "supportingResources": [
-            {
-              "id": "PG1696935343472",
-              "title": "Joining Instructions for Community of Practice",
-              "url": "/downloads/using-moodle-open-learning.pdf",
-              "label": "Download PDF",
-              "resourceKind": "local-download",
-              "resourceFormat": "PDF",
-              "resourceSizeBytes": 443535,
-              "resourceReviewStatus": "instructions-and-enrolment-details-pending-owner-review",
-              "accessibleSummaryHtml": "<h3>Join the Community of Practice</h3><ol><li>Open Lancaster University Open Learning and create a new account.</li><li>Read and accept the privacy notice, then use the verification link sent by email.</li><li>Open course 431 and enter the enrolment key shown in the PDF.</li><li>Select <strong>Enrol me</strong>.</li></ol><h3>Use the community page</h3><p>Announcements contain news and updates. Sections can be expanded or collapsed. The Discussions section lets members start topics and reply. Notification subscriptions can be changed for individual discussions or for the forum in its settings.</p><p><strong>Review note:</strong> Screenshots, course access and enrolment details must be confirmed by the Community of Practice owner before release.</p>"
-            },
-            {
-              "id": "PG1696935550900",
-              "title": "Reset Password for Community of Practice",
-              "url": "/downloads/reset-password-help-ipof.pdf",
-              "label": "Download PDF",
-              "resourceKind": "local-download",
-              "resourceFormat": "PDF",
-              "resourceSizeBytes": 280373,
-              "resourceReviewStatus": "instructions-pending-owner-review",
-              "accessibleSummaryHtml": "<h3>Reset your Open Learning password</h3><ol><li>Open Lancaster University Open Learning and select <strong>Log in</strong>.</li><li>Select <strong>Forgotten your username or password?</strong></li><li>Enter the email address used to register. The email address is also the username, so enter it in one search field only.</li><li>Select <strong>Search</strong> and follow the reset link sent by email.</li></ol><p><strong>Review note:</strong> The interface and instructions must be confirmed by the Community of Practice owner before release.</p>"
-            }
-          ],
-          "transcript": ""
+          "transcript": "",
+          "contentReviewStatus": "client-approved"
         },
         {
           "id": "PG1696942961967",
@@ -2038,31 +2015,11 @@
       ],
       "resources": [
         {
-          "title": "Community of Practice joining instructions",
-          "url": "/downloads/using-moodle-open-learning.pdf",
-          "type": "pdf",
-          "kind": "local-download",
-          "format": "PDF",
-          "sizeBytes": 443535,
-          "reviewStatus": "instructions-and-enrolment-details-pending-owner-review",
-          "accessibleSummaryHtml": "<h3>Join the Community of Practice</h3><ol><li>Open Lancaster University Open Learning and create a new account.</li><li>Read and accept the privacy notice, then use the verification link sent by email.</li><li>Open course 431 and enter the enrolment key shown in the PDF.</li><li>Select <strong>Enrol me</strong>.</li></ol><h3>Use the community page</h3><p>Announcements contain news and updates. Sections can be expanded or collapsed. The Discussions section lets members start topics and reply. Notification subscriptions can be changed for individual discussions or for the forum in its settings.</p><p><strong>Review note:</strong> Screenshots, course access and enrolment details must be confirmed by the Community of Practice owner before release.</p>"
-        },
-        {
-          "title": "Community of Practice password reset",
-          "url": "/downloads/reset-password-help-ipof.pdf",
-          "type": "pdf",
-          "kind": "local-download",
-          "format": "PDF",
-          "sizeBytes": 280373,
-          "reviewStatus": "instructions-pending-owner-review",
-          "accessibleSummaryHtml": "<h3>Reset your Open Learning password</h3><ol><li>Open Lancaster University Open Learning and select <strong>Log in</strong>.</li><li>Select <strong>Forgotten your username or password?</strong></li><li>Enter the email address used to register. The email address is also the username, so enter it in one search field only.</li><li>Select <strong>Search</strong> and follow the reset link sent by email.</li></ol><p><strong>Review note:</strong> The interface and instructions must be confirmed by the Community of Practice owner before release.</p>"
-        },
-        {
-          "title": "Lancaster University Open Learning",
-          "url": "https://openlearning.lancs.ac.uk/",
+          "title": "Community of Practice Entry Form",
+          "url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=PwIw7Cyj30Wy1X1i9Gdwvki8aDPi1uxAnV3l1lsQ5shUQlIwVFlDVFRJSlJJM0hQVkFLQTRIWkk5TS4u",
           "type": "link",
           "kind": "external",
-          "reviewStatus": "reachable-pending-community-owner"
+          "reviewStatus": "client-approved"
         }
       ]
     }
