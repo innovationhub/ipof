@@ -371,27 +371,23 @@ export function ModuleReader({
                 Previous
               </Button>
             ) : previousModule ? (
-              <Link
-                className={cn(
-                  buttonVariants({ variant: "outline" }),
-                  stepNavButtonClass
-                )}
-                href={`/modules/${previousModule.slug}`}
+              <Button
+                variant="outline"
+                className={stepNavButtonClass}
+                render={<Link href={`/modules/${previousModule.slug}`} />}
               >
                 <ArrowLeftIcon data-icon="inline-start" />
                 Previous module
-              </Link>
+              </Button>
             ) : (
-              <Link
-                className={cn(
-                  buttonVariants({ variant: "outline" }),
-                  stepNavButtonClass
-                )}
-                href="/"
+              <Button
+                variant="outline"
+                className={stepNavButtonClass}
+                render={<Link href="/" />}
               >
                 <HomeIcon data-icon="inline-start" />
                 Training home
-              </Link>
+              </Button>
             )}
             <Button type="button" className={stepNavButtonClass} onClick={goNext}>
               {stepIndex < module.steps.length - 1
