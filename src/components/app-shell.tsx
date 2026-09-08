@@ -86,21 +86,17 @@ function SidebarContent({
             <span className="sr-only">Hide navigation</span>
           </Button>
         ) : null}
-        <div className="relative size-24 shrink-0 overflow-hidden rounded-full bg-white">
           <Image
-            src={withToolkitBasePath("/course-assets/ipof-logo.jpg")}
+            src={withToolkitBasePath("/course-assets/ipof-log-2.svg")}
             alt="iPOF"
             width={500}
-            height={500}
-            className="absolute h-auto w-[15.75rem] max-w-none -translate-x-[8rem] -translate-y-12"
+            height={300}
+            className="h-auto w-40 shrink-0"
             unoptimized
           />
-        </div>
+
         <div>
           <p className="text-lg font-semibold leading-6">Moderator Training</p>
-          <p className="mt-1 text-xs font-medium tracking-wide text-sidebar-foreground uppercase">
-            Mental health forums
-          </p>
         </div>
       </div>
 
