@@ -107,7 +107,7 @@ function ResourceList({
                   </h3>
                   <AnalyticsResourceLink
                     className={buttonVariants({
-                      variant: "outline",
+                      variant: "resource",
                       className: "shrink-0",
                     })}
                     href={withToolkitBasePath(resource.url)}
