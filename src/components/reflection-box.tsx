@@ -268,7 +268,7 @@ export function ReflectionBox({
             ))}
           </select>
         </div>
-        <Button type="button" variant="outline" onClick={downloadAnswers}>
+        <Button type="button" variant="resource" onClick={downloadAnswers}>
           <DownloadIcon data-icon="inline-start" />
           Download answers
         </Button>
