@@ -1552,6 +1552,7 @@ test.describe("moderator toolkit", () => {
     await expect(firstParagraph).toBeVisible()
     await expect(page.getByRole("listitem").filter({ hasText: "The impact" })).toBeVisible()
 
+    await page.getByRole("button", { name: "Deterioration of mental health" }).click()
     const openAccordion = page.getByRole("region").filter({
       hasText: "This could present in different ways",
     })

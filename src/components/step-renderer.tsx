@@ -285,7 +285,7 @@ export function StepRenderer({
     return withSupportingResources(
       <div className="flex flex-col gap-5">
         <SafeHtml html={step.html} />
-        <Accordion defaultValue={step.items?.[0]?.id ? [step.items[0].id] : undefined}>
+        <Accordion>
           {(step.items ?? []).map((item) => (
             <AccordionItem key={item.id} value={item.id}>
               <AccordionTrigger className="text-base">{item.title}</AccordionTrigger>
