@@ -99,7 +99,7 @@ function ResourcePanel({
           <p className="mb-3 text-sm text-muted-foreground">{fileDetails}</p>
         ) : null}
         <AnalyticsResourceLink
-          className={buttonVariants({ variant: "outline" })}
+          className={buttonVariants({ variant: "resource" })}
           href={resource.url ? withToolkitBasePath(resource.url) : undefined}
           download={isDownload || undefined}
           target={isDownload ? undefined : "_blank"}
@@ -169,7 +169,7 @@ function MediaPlayer({ moduleSlug, step }: { moduleSlug: string; step: CourseSte
         <AlertTitle>Video hosted on Lancaster eStream</AlertTitle>
         <AlertDescription className="mt-3">
           <AnalyticsResourceLink
-            className={buttonVariants({ variant: "outline" })}
+            className={buttonVariants({ variant: "resource" })}
             href={step.externalMediaUrl}
             target="_blank"
             rel="noopener noreferrer"
