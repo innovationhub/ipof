@@ -26,7 +26,7 @@ import { Separator } from "@/components/ui/separator"
 import type { CourseModule } from "@/content/course"
 import { getNextModule, getPreviousModule } from "@/content/course"
 import { useCourseProgress } from "@/hooks/use-course-progress"
-import { completedStepSet, modulePercent, setUiPreference } from "@/lib/progress"
+import { completedStepSet, modulePercent } from "@/lib/progress"
 import { glossaryHref } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 import { topicColour } from "@/lib/topic-colour"
@@ -55,7 +55,8 @@ export function ModuleReader({
   stepIndex: number
 }) {
   const router = useRouter()
-  const { progress, markStepComplete, markStepIncomplete, markLastStep } = useCourseProgress()
+  const { progress, markStepComplete, markStepIncomplete, markLastStep, setUiPreference } =
+    useCourseProgress()
   const step = module.steps[stepIndex]
   const percent = modulePercent(module, progress)
   const completed = completedStepSet(progress, module.slug)
