@@ -97,6 +97,16 @@ export const globalEdits = [
 /** Exact replacements applied to a single step body. */
 export const stepEdits = [
   {
+    stepId: "PG1716200475183",
+    find: "it is important to acknowledge the &amp;nbsp;difficulty the user is experiencing",
+    replace: "it is important to acknowledge the difficulty the user is experiencing",
+  },
+  {
+    stepId: "PG1716210974866",
+    find: "to build a&amp;nbsp; comprehensive",
+    replace: "to build a comprehensive",
+  },
+  {
     stepId: "PG1718880905850",
     find: "Click on the headers below to access content",
     replace: "Open each section to review the topics",
@@ -105,35 +115,20 @@ export const stepEdits = [
     // The source breaks the topic name over two lines mid-phrase.
     stepId: "PG1717682230535",
     find: /The Moderator<br\s*\/?>\s*Role\./g,
-    replace: "The Moderator Role",
+    replace: "The Moderator Role.",
   },
   // The remaining end-of-topic lines carry stray stops, a doubled stop and a
   // mid-phrase line break from the source. Tidied here so each topic name
   // reads as one phrase and italicises as one run.
   {
-    stepId: "PG1717682316812",
-    find: "Mental Health on Online Forums.",
-    replace: "Mental Health on Online Forums",
-  },
-  {
     stepId: "PG1717682350799",
     find: /Through Language\.<\/span>\./,
-    replace: "Through Language</span>",
+    replace: "Through Language.</span>",
   },
   {
     stepId: "PG1717682377514",
     find: /<br\s*\/?>\s*Risk\./,
     replace: " Risk",
-  },
-  {
-    stepId: "PG1717682407037",
-    find: "Managing Challenging Situations.",
-    replace: "Managing Challenging Situations",
-  },
-  {
-    stepId: "PG1717682431002",
-    find: "Encouraging Activity.",
-    replace: "Encouraging Activity",
   },
   {
     stepId: "PG1717682475743",
