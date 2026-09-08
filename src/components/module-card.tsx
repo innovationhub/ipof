@@ -39,7 +39,7 @@ export function ModuleCard({
       style={{ borderTopColor: module.colour }}
     >
       <div
-        className="aspect-[16/9] w-full"
+        className="aspect-[16/9] w-full shrink-0 overflow-hidden"
         style={{ backgroundColor: `${module.colour}18` }}
         aria-hidden="true"
       >
@@ -65,7 +65,7 @@ export function ModuleCard({
             {module.title}
           </Link>
         </h3>
-        <p className="mt-1 text-sm leading-6 text-muted-foreground">{module.summary}</p>
+        <p className="mt-1 line-clamp-2 text-sm leading-6 text-muted-foreground">{module.summary}</p>
 
         <Progress
           value={percent}
