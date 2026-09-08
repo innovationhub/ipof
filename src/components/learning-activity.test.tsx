@@ -94,20 +94,22 @@ describe("learning activities", () => {
     await waitFor(() => expect(result).toHaveFocus())
   })
 
-  it("supports a keyboard-operable opinion choice and focuses revealed feedback", async () => {
+  it("reveals opinion feedback as soon as a choice is selected", async () => {
     const user = userEvent.setup()
     render(<LearningActivity step={opinionStep} />)
 
-    const showNextStep = screen.getByRole("button", { name: "Show next step" })
-    expect(showNextStep).toBeDisabled()
+    expect(screen.queryByRole("status")).not.toBeInTheDocument()
 
     await user.click(screen.getByRole("radio", { name: "I need to know more" }))
-    expect(showNextStep).toBeEnabled()
-    await user.click(showNextStep)
 
-    const feedback = screen.getByRole("status")
+    const feedback = await screen.findByRole("status")
     expect(feedback).toHaveTextContent("Where could you find more resources?")
-    await waitFor(() => expect(feedback).toHaveFocus())
+
+    // Changing the answer keeps the feedback in place rather than hiding it again.
+    await user.click(screen.getByRole("radio", { name: "Good" }))
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Where could you find more resources?"
+    )
   })
 
   it("routes final-question steps to the complete accessible quiz", () => {
