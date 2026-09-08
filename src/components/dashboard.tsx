@@ -250,7 +250,7 @@ export function Dashboard() {
                 </div>
                 <ResetProgressDialog className="self-start sm:self-center" />
               </div>
-              <div className="overflow-hidden rounded-xl border bg-card">
+              <div className="grid gap-4 sm:grid-cols-2">
                 {topicModules.map((module) => (
                   <ModuleCard key={module.slug} module={module} progress={progress} />
                 ))}

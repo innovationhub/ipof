@@ -33,13 +33,13 @@ export function ModuleCard({
       ? `/modules/${module.slug}/${resumeStep.order}`
       : `/modules/${module.slug}`
 
-  return (
+    return (
     <article
-      className="grid gap-4 border-b border-s-4 border-border px-4 py-5 last:border-b-0 sm:grid-cols-[6rem_minmax(0,1fr)_auto] sm:items-center sm:px-5"
-      style={{ borderInlineStartColor: module.colour }}
+      className="flex flex-col overflow-hidden rounded-xl border border-t-4 bg-card"
+      style={{ borderTopColor: module.colour }}
     >
       <div
-        className="flex h-18 items-center justify-center overflow-hidden rounded-lg"
+        className="aspect-[16/9] w-full"
         style={{ backgroundColor: `${module.colour}18` }}
         aria-hidden="true"
       >
@@ -47,54 +47,51 @@ export function ModuleCard({
           <Image
             src={withToolkitBasePath(module.illustrationUrl)}
             alt=""
-            width={120}
-            height={80}
-            className="h-full w-full object-contain p-2"
-            sizes="96px"
+            width={480}
+            height={270}
+            className="size-full object-contain p-4"
+            sizes="(min-width: 640px) 50vw, 100vw"
             unoptimized
           />
         ) : null}
       </div>
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+
+      <div className="flex flex-1 flex-col p-4">
+        <h3 className="text-lg font-semibold leading-6">
           <Link
             href={`/modules/${module.slug}`}
-            className="text-lg font-semibold text-foreground underline-offset-4 hover:underline"
+            className="text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             {module.title}
           </Link>
-          <StatusBadge status={status} />
-        </div>
-        <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">
-          {module.summary}
-        </p>
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-            <Clock3Icon aria-hidden="true" className="size-4" />
-            About {module.estimatedMinutes} minutes
+        </h3>
+        <p className="mt-1 text-sm leading-6 text-muted-foreground">{module.summary}</p>
+
+        <Progress
+          value={percent}
+          aria-label={`${module.title} progress`}
+          className="mt-auto pt-4"
+        >
+          <ProgressTrack className="h-2 bg-slate-100">
+            <ProgressIndicator style={{ backgroundColor: module.colour }} />
+          </ProgressTrack>
+          <span className="ml-auto text-sm tabular-nums text-muted-foreground">
+            {percent}%
           </span>
-          <Progress
-            value={percent}
-            aria-label={`${module.title} progress`}
-            className="min-w-40 flex-1"
+        </Progress>
+
+        <div className="mt-3 flex items-center justify-between gap-3">
+          <StatusBadge status={status} />
+          <Link
+            href={actionHref}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary-deep/20 bg-primary/5 px-3 text-sm font-medium text-primary-text hover:border-primary-deep/40 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            aria-label={`${action} ${module.title}`}
           >
-            <ProgressTrack className="h-2 bg-slate-100">
-              <ProgressIndicator style={{ backgroundColor: module.colour }} />
-            </ProgressTrack>
-            <span className="ml-auto text-sm tabular-nums text-muted-foreground">
-              {percent}%
-            </span>
-          </Progress>
+            {action}
+            <ArrowRightIcon aria-hidden="true" />
+          </Link>
         </div>
       </div>
-      <Link
-        href={actionHref}
-        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary-deep/20 bg-primary/5 px-3 text-sm font-medium text-primary-text hover:border-primary-deep/40 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:border-transparent sm:bg-transparent sm:justify-start"
-        aria-label={`${action} ${module.title}`}
-      >
-        {action}
-        <ArrowRightIcon aria-hidden="true" />
-      </Link>
     </article>
   )
 }
