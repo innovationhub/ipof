@@ -28,6 +28,7 @@ const parser = new XMLParser({
 })
 
 const STEP_TITLE_OVERRIDES = {
+  PG1709112511105: "Topic 5: What the research says",
   PG1709550999170: "Topic 4: Mental Health on Online Forums - Self-reflection: Emotions wheel",
   PG1717576999937: "Topic 4: Mental Health on Online Forums - Self-reflection: Writing",
   PG1715942280887: "Topic 6: Managing Risk - Introduction",
