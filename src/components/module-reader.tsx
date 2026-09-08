@@ -312,43 +312,6 @@ export function ModuleReader({
             </article>
 
             <aside aria-label="Learning tools" className="module-learning-tools self-start">
-              <div className="rounded-xl border border-primary/15 bg-card p-5">
-                <div className="flex items-center gap-2">
-                  <span className="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary-text">
-                    <BookOpenIcon aria-hidden="true" className="size-4" />
-                  </span>
-                  <h2 className="text-base font-semibold">Learning tools</h2>
-                </div>
-                <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  Your place and completed steps are saved on this device.
-                </p>
-                <div className="mt-4 flex flex-col gap-2">
-                  <Link
-                    className={buttonVariants({
-                      variant: "outline",
-                      className:
-                        "w-full border-primary-deep/50! bg-background text-primary-text hover:border-primary-deep! hover:bg-primary/5",
-                    })}
-                    href={glossaryHref(stepHref(stepIndex))}
-                  >
-                    <BookOpenIcon data-icon="inline-start" />
-                    Search the glossary
-                  </Link>
-                  <Button
-                    type="button"
-                    variant={stepCompleted ? "outline" : "default"}
-                    className="w-full"
-                    onClick={toggleStepComplete}
-                  >
-                    {stepCompleted ? (
-                      <Undo2Icon data-icon="inline-start" />
-                    ) : (
-                      <CheckIcon data-icon="inline-start" />
-                    )}
-                    {stepCompleted ? "Mark this step incomplete" : "Mark this step complete"}
-                  </Button>
-                </div>
-              </div>
               {emotionWheelStep ? (
                 <div className="mt-5">
                   <EmotionWheelTextExplorer stepId={step.id} />
