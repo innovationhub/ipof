@@ -15,9 +15,9 @@ An outcome records the content disposition, not final functional acceptance.
 
 - Total source components: 124
 - Migrated: 98
-- Consolidated: 21
+- Consolidated: 19
 - Replaced: 1
-- Excluded: 4
+- Excluded: 6
 
 All 124 unique site-map Link IDs exist in the pinned XML. Each is either mapped to a generated route or covered by an explicit override in `data/content-parity-overrides.json`. Consolidated entries are only valid when that override records retained learning points, prompts, feedback, media, references and downloads.
 
@@ -134,8 +134,8 @@ All 124 unique site-map Link IDs exist in the pinned XML. Each is either mapped 
 | 107 | PG1696933937399 | Join Our Community of Practice | text | visible/available | static reading/media page | migrated | /modules/topic-10-course-summary?step=5 | Preserved as a html step from the pinned XML. | src/content/generated/course-content.json |
 | 108 | PG1723125287213 | Final Quiz & Self-reflection | title | visible/available | static reading/media page | excluded | /modules/topic-10-course-summary | The redundant Final Quiz & Self-reflection title page is removed when the after-topics area becomes Topic 10; the final self-reflection content is retained in Topic 10 and the quiz remains standalone. | src/content/generated/course-content.json; src/components/module-reader.tsx; src/components/final-quiz.tsx |
 | 109 | PG1696942961967 | Final Self-reflection | documentation | visible/available | reflection/documentation form (text area); download answers | migrated | /modules/topic-10-course-summary?step=6 | Preserved as a reflection step from the pinned XML. | src/content/generated/course-content.json |
-| 110 | PG1696935343472 | Joining Instructions for Community of Practice | pdf | visible/available | PDF lightbox/link | consolidated | /modules/topic-10-course-summary?step=5#resource-PG1696935343472 | The linked lightbox PDF is retained beside the Community of Practice content rather than becoming a final-quiz step. | src/content/generated/course-content.json; public/downloads/using-moodle-open-learning.pdf |
-| 111 | PG1696935550900 | Reset Password for Community of Practice | pdf | visible/available | PDF lightbox/link | consolidated | /modules/topic-10-course-summary?step=5#resource-PG1696935550900 | The linked lightbox PDF is retained beside the Community of Practice content rather than becoming a final-quiz step. | src/content/generated/course-content.json; public/downloads/reset-password-help-ipof.pdf |
+| 110 | PG1696935343472 | Joining Instructions for Community of Practice | pdf | visible/available | PDF lightbox/link | excluded | /modules/topic-10-course-summary?step=5 | The Open Learning joining-instructions PDF is withdrawn at the content owner's request; joining the Community of Practice now runs through the client's entry form linked from the same step. | src/content/generated/course-content.json; data/runtime-asset-policy.json |
+| 111 | PG1696935550900 | Reset Password for Community of Practice | pdf | visible/available | PDF lightbox/link | excluded | /modules/topic-10-course-summary?step=5 | The Open Learning password-reset PDF is withdrawn along with the Open Learning joining route, which the entry form replaces. | src/content/generated/course-content.json; data/runtime-asset-policy.json |
 | 112 | PG1723125287214 | Final Quiz | title | visible/available | static reading/media page | excluded | /quiz | The redundant final-quiz title page is removed from the final self-reflection section; the quiz itself remains available as the standalone final quiz route. | src/content/generated/course-content.json; src/components/final-quiz.tsx |
 | 113 | PG1723122455626 | Question 1 | mcq | visible/available | multiple-choice question | migrated | /quiz | Preserved in the standalone final quiz route, outside the final self-reflection section. | src/content/generated/course-content.json; src/components/final-quiz.tsx |
 | 114 | PG1723122648545 | Question 2 | mcq | visible/available | multiple-choice question | migrated | /quiz | Preserved in the standalone final quiz route, outside the final self-reflection section. | src/content/generated/course-content.json; src/components/final-quiz.tsx |

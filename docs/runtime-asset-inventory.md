@@ -4,8 +4,8 @@ This register covers deployable course images, downloads and external destinatio
 
 ## Summary
 
-- 36 locally hosted course images
-- 3 locally hosted PDF downloads with HTML equivalents
+- 37 locally hosted course images
+- 1 locally hosted PDF downloads with HTML equivalents
 - 19 distinct governed external destinations
 - 10 obsolete player-control images excluded
 - 0 retired-host, SafeLinks or malformed destinations in generated course output
@@ -19,6 +19,7 @@ This register covers deployable course images, downloads and external destinatio
 | /course-assets/emotions-wheel.png | 1497 KB | `2914eb7f677af616fc5d1e86fbe20b5d341514f5a7949de384c5745549718c07` |
 | /course-assets/figuregreenspiral.svg | 4 KB | `d6d2a2e31d7a463032e1939d1b5b5b9186451a6378c31de5a9a610556eefc858` |
 | /course-assets/five-ways-to-wellbeing-1.png | 1828 KB | `83339622d87ffaeea414b46a9a492da5ad06a95afd9385e520f67ae2bcae40ec` |
+| /course-assets/ipof-log-2.svg | 20 KB | `1dfcaf35a54f4b67832d82451ad8ef664aa0787e3b1b7ca94153a8f561bc7c66` |
 | /course-assets/ipof-logo.jpg | 15 KB | `9f625099b770f00ff10c4e60a6f6e70287936f55ffaa049cad6b2d0425a46547` |
 | /course-assets/main-image.svg | 22 KB | `39da65eea894310a09a05ded96505871e09fc994d6f919804c7424b2db9f4a8c` |
 | /course-assets/ongoing-learning-overview-page.png | 321 KB | `a0adcacaa82370204a83d14b98703fec6e40c1fadd2dabb3d23be926146359f9` |
@@ -56,8 +57,6 @@ This register covers deployable course images, downloads and external destinatio
 | Title | Path | Format / size | Review status | Accessible HTML | SHA-256 |
 | --- | --- | --- | --- | --- | --- |
 | Five Ways to Wellbeing | /downloads/five-ways-to-wellbeing.pdf | PDF / 367 KB | technical-copy-pending-content-owner | Yes | `094205763071998e6c5745cf24e475a40a100619eff918718a393cb259987e95` |
-| Community of Practice joining instructions | /downloads/using-moodle-open-learning.pdf | PDF / 434 KB | instructions-and-enrolment-details-pending-owner-review | Yes | `adf20d817235a899b0ba9d1f2ed3b5772a081fa5db22bb8f3c08abf353d8026a` |
-| Community of Practice password reset | /downloads/reset-password-help-ipof.pdf | PDF / 274 KB | instructions-pending-owner-review | Yes | `dc60dc9e5c786bd4730904dad8cf8865085ed8bfbd0dac629f8e13eb590f78d5` |
 
 ## External destination review
 
@@ -65,6 +64,7 @@ This register covers deployable course images, downloads and external destinatio
 | --- | --- | --- | --- |
 | Brené Brown on Empathy | https://www.youtube.com/watch?v=1Evwgu369Jw | corrected-and-reachable-pending-content-owner | Current RSA YouTube video reviewed |
 | British Psychological Society guidelines and documents | https://www.bps.org.uk/guidelines-documents-library | reachable-pending-content-owner | HTTP 200 |
+| Community of Practice Entry Form | https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=PwIw7Cyj30Wy1X1i9Gdwvki8aDPi1uxAnV3l1lsQ5shUQlIwVFlDVFRJSlJJM0hQVkFLQTRIWkk5TS4u | client-approved | Form URL supplied by the client to replace the Open Learning joining route |
 | Critical Reflection for Nursing and the Helping Professions | https://books.google.co.uk/books/about/Critical_Reflection_for_Nursing_and_the.html?id=kcAPGwAACAAJ | reachable-pending-content-owner | Current bibliographic record reviewed |
 | Empathy: A Review of the Concept | https://doi.org/10.1177/1754073914558466 | publisher-page-reachable-pending-content-owner | DOI resolves to the current SAGE article |
 | Expression of empathy in a Facebook-based diabetes support group | https://doi.org/10.1016/j.dcm.2018.01.008 | publisher-page-reachable-pending-content-owner | DOI resolves to the current Elsevier article |
@@ -72,7 +72,6 @@ This register covers deployable course images, downloads and external destinatio
 | Five Ways to Wellbeing eStream page | https://estream.lancaster.ac.uk/View.aspx?id=66040~5d~uUTFHGgELN&saml=1 | client-approved | View URL supplied by the client |
 | Hub of Hope service directory | https://hubofhope.co.uk/ | reachable-pending-content-owner | HTTP 200 |
 | Improving Peer Online Forums research | https://www.lancaster.ac.uk/health-and-medicine/research/spectrum/research/ipof/ | reachable-pending-content-owner | HTTP 200 after HTTPS redirect |
-| Lancaster University Open Learning | https://openlearning.lancs.ac.uk/ | reachable-pending-community-owner | HTTP 200 |
 | Mind: how to be mentally healthy at work | https://www.mind.org.uk/information-support/tips-for-everyday-living/how-to-be-mentally-healthy-at-work/work-and-mental-health/ | broken-link-replaced-pending-content-owner | Stored destination returned 404; replaced with the current Mind guidance |
 | Mind: setting and maintaining boundaries | https://www.mind.org.uk/media/9005/top-tips-for-setting-and-maintaining-boundaries.pdf | reachable-pending-content-owner | HTTP 200 |
 | MindEd mental health learning | https://www.minded.org.uk/ | reachable-pending-content-owner | HTTP 200 |

@@ -31,6 +31,12 @@
       "reviewStatus": "replacement-interaction-copy-pending-content-owner",
       "rationale": "Replace instructions for the retired slide player with instructions for the accessible sequential sections.",
       "html": "<p>Moderators are vital to ensuring that forum users feel supported and can access the information they need.</p><p>Open each section below for practical tips on talking to people online.</p>"
+    },
+    {
+      "stepId": "PG1696933937399",
+      "reviewStatus": "client-approved",
+      "rationale": "The Community of Practice now joins via a Microsoft Forms entry form. The Open Learning link, joining-instructions PDF and password-reset PDF are withdrawn at the content owner's request.",
+      "html": "<p>We also have a Community of Practice (which you are welcome to join).</p><p>This is a place where you can talk with other moderators and share experiences and tips.</p><p>To join the Community of Practice please fill out this form: <a href=\"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=PwIw7Cyj30Wy1X1i9Gdwvki8aDPi1uxAnV3l1lsQ5shUQlIwVFlDVFRJSlJJM0hQVkFLQTRIWkk5TS4u\">Community of Practice Entry Form</a></p>"
     }
   ],
   "itemHtmlOverrides": [
@@ -93,26 +99,6 @@
       "sha256": "094205763071998e6c5745cf24e475a40a100619eff918718a393cb259987e95",
       "reviewStatus": "technical-copy-pending-content-owner",
       "accessibleSummaryHtml": "<h3>Five Ways to Wellbeing</h3><ol><li><strong>Connect:</strong> Make time to connect with friends, family, colleagues or people in your community. In-person contact can be valuable, while online contact can help people stay in touch.</li><li><strong>Be active:</strong> Physical activity can support physical and mental health, lift mood and self-esteem, help people connect and provide time outdoors. Choose activity you enjoy.</li><li><strong>Learn new skills:</strong> Learning can build confidence and connection. Try a hobby, a new task at work, cooking or a practical project.</li><li><strong>Give to others:</strong> Kind actions can benefit other people, support connection and help us feel good about ourselves.</li><li><strong>Be present:</strong> Noticing what is happening now can help manage rumination, worry and stress. Mindfulness or meditation may help if this is difficult.</li></ol>"
-    },
-    {
-      "sourcePath": "media/Forum_moderation/Using_Moodle_Open_Learning.pdf",
-      "url": "/downloads/using-moodle-open-learning.pdf",
-      "title": "Community of Practice joining instructions",
-      "format": "PDF",
-      "sizeBytes": 443535,
-      "sha256": "adf20d817235a899b0ba9d1f2ed3b5772a081fa5db22bb8f3c08abf353d8026a",
-      "reviewStatus": "instructions-and-enrolment-details-pending-owner-review",
-      "accessibleSummaryHtml": "<h3>Join the Community of Practice</h3><ol><li>Open Lancaster University Open Learning and create a new account.</li><li>Read and accept the privacy notice, then use the verification link sent by email.</li><li>Open course 431 and enter the enrolment key shown in the PDF.</li><li>Select <strong>Enrol me</strong>.</li></ol><h3>Use the community page</h3><p>Announcements contain news and updates. Sections can be expanded or collapsed. The Discussions section lets members start topics and reply. Notification subscriptions can be changed for individual discussions or for the forum in its settings.</p><p><strong>Review note:</strong> Screenshots, course access and enrolment details must be confirmed by the Community of Practice owner before release.</p>"
-    },
-    {
-      "sourcePath": "media/Forum_moderation/Reset_Password_Help_IPOF.pdf",
-      "url": "/downloads/reset-password-help-ipof.pdf",
-      "title": "Community of Practice password reset",
-      "format": "PDF",
-      "sizeBytes": 280373,
-      "sha256": "dc60dc9e5c786bd4730904dad8cf8865085ed8bfbd0dac629f8e13eb590f78d5",
-      "reviewStatus": "instructions-pending-owner-review",
-      "accessibleSummaryHtml": "<h3>Reset your Open Learning password</h3><ol><li>Open Lancaster University Open Learning and select <strong>Log in</strong>.</li><li>Select <strong>Forgotten your username or password?</strong></li><li>Enter the email address used to register. The email address is also the username, so enter it in one search field only.</li><li>Select <strong>Search</strong> and follow the reset link sent by email.</li></ol><p><strong>Review note:</strong> The interface and instructions must be confirmed by the Community of Practice owner before release.</p>"
     }
   ],
   "externalLinks": [
@@ -250,13 +236,6 @@
       "evidence": "HTTP 200"
     },
     {
-      "match": "https://openlearning.lancs.ac.uk/",
-      "url": "https://openlearning.lancs.ac.uk/",
-      "title": "Lancaster University Open Learning",
-      "reviewStatus": "reachable-pending-community-owner",
-      "evidence": "HTTP 200"
-    },
-    {
       "match": "https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/talking-therapies-and-counselling/",
       "url": "https://www.nhs.uk/mental-health/mental-health-treatments/",
       "title": "NHS mental health treatments",
@@ -269,6 +248,13 @@
       "title": "Mind: setting and maintaining boundaries",
       "reviewStatus": "reachable-pending-content-owner",
       "evidence": "HTTP 200"
+    },
+    {
+      "match": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=PwIw7Cyj30Wy1X1i9Gdwvki8aDPi1uxAnV3l1lsQ5shUQlIwVFlDVFRJSlJJM0hQVkFLQTRIWkk5TS4u",
+      "url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=PwIw7Cyj30Wy1X1i9Gdwvki8aDPi1uxAnV3l1lsQ5shUQlIwVFlDVFRJSlJJM0hQVkFLQTRIWkk5TS4u",
+      "title": "Community of Practice Entry Form",
+      "reviewStatus": "client-approved",
+      "evidence": "Form URL supplied by the client to replace the Open Learning joining route"
     }
   ]
 }

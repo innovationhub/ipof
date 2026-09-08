@@ -343,39 +343,23 @@
     },
     {
       "linkId": "PG1696935343472",
-      "outcome": "consolidated",
-      "destination": "/modules/topic-10-course-summary?step=5#resource-PG1696935343472",
-      "rationale": "The linked lightbox PDF is retained beside the Community of Practice content rather than becoming a final-quiz step.",
+      "outcome": "excluded",
+      "destination": "/modules/topic-10-course-summary?step=5",
+      "rationale": "The Open Learning joining-instructions PDF is withdrawn at the content owner's request; joining the Community of Practice now runs through the client's entry form linked from the same step.",
       "evidence": [
         "src/content/generated/course-content.json",
-        "public/downloads/using-moodle-open-learning.pdf"
-      ],
-      "retainedContent": {
-        "learningPoints": [],
-        "prompts": [],
-        "feedback": [],
-        "media": [],
-        "references": [],
-        "downloads": ["Community of Practice joining instructions PDF and accessible HTML equivalent"]
-      }
+        "data/runtime-asset-policy.json"
+      ]
     },
     {
       "linkId": "PG1696935550900",
-      "outcome": "consolidated",
-      "destination": "/modules/topic-10-course-summary?step=5#resource-PG1696935550900",
-      "rationale": "The linked lightbox PDF is retained beside the Community of Practice content rather than becoming a final-quiz step.",
+      "outcome": "excluded",
+      "destination": "/modules/topic-10-course-summary?step=5",
+      "rationale": "The Open Learning password-reset PDF is withdrawn along with the Open Learning joining route, which the entry form replaces.",
       "evidence": [
         "src/content/generated/course-content.json",
-        "public/downloads/reset-password-help-ipof.pdf"
-      ],
-      "retainedContent": {
-        "learningPoints": [],
-        "prompts": [],
-        "feedback": [],
-        "media": [],
-        "references": [],
-        "downloads": ["Community of Practice password-reset PDF and accessible HTML equivalent"]
-      }
+        "data/runtime-asset-policy.json"
+      ]
     }
   ]
 }

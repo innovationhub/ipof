@@ -184,12 +184,12 @@ describe("generated course content", () => {
     )
 
     expect(course.source.localCourseAssetCount).toBe(35)
-    expect(course.source.downloadCount).toBe(3)
+    expect(course.source.downloadCount).toBe(1)
     expect(course.source.externalLinkCount).toBe(19)
     expect(serialized).not.toMatch(
       /xerte|safelinks\.protection\.outlook|youtubeFwatch/i
     )
-    expect(downloads).toHaveLength(3)
+    expect(downloads).toHaveLength(1)
     for (const download of downloads) {
       expect(download.url).toMatch(/^\/downloads\/[^/]+\.pdf$/)
       expect(download.format).toBe("PDF")
@@ -281,10 +281,7 @@ describe("generated course content", () => {
     expect(fiveWays?.supportingResources?.map((resource) => resource.id)).toEqual([
       "PG1722412595115",
     ])
-    expect(community?.supportingResources?.map((resource) => resource.id)).toEqual([
-      "PG1696935343472",
-      "PG1696935550900",
-    ])
+    expect(community?.supportingResources).toBeUndefined()
     expect(
       allSteps.some((step) =>
         ["PG1722412595115", "PG1696935343472", "PG1696935550900"].includes(step.id)

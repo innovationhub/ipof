@@ -790,25 +790,20 @@ test.describe("moderator toolkit", () => {
     await page.setViewportSize({ width: 768, height: 900 })
     await page.goto("/modules/topic-10-course-summary/5")
 
-    const joiningInstructions = page.getByRole("link", {
-      name: "joining instructions",
-      exact: true,
+    const entryForm = page.getByRole("link", {
+      name: "Community of Practice Entry Form",
     })
-    const passwordInstructions = page.getByRole("link", {
-      name: "instructions to reset your password",
-    })
-    await expect(joiningInstructions).toHaveAttribute(
+    await expect(entryForm).toHaveAttribute(
       "href",
-      "#resource-PG1696935343472"
+      /^https:\/\/forms\.cloud\.microsoft\/Pages\/ResponsePage\.aspx\?id=/
     )
-    await expect(passwordInstructions).toHaveAttribute(
-      "href",
-      "#resource-PG1696935550900"
-    )
+    await expect(entryForm).toHaveAttribute("target", "_blank")
     await expect(
       page.getByText("Joining Instructions for Community of Practice")
-    ).toBeVisible()
-    await expect(page.getByText("Reset Password for Community of Practice")).toBeVisible()
+    ).toHaveCount(0)
+    await expect(page.getByText("Reset Password for Community of Practice")).toHaveCount(
+      0
+    )
 
     await page.goto("/modules/topic-10-course-summary")
     await expect(page.getByLabel("Topic overview").locator("option")).toHaveCount(7)
