@@ -28,14 +28,14 @@ const parser = new XMLParser({
 })
 
 const STEP_TITLE_OVERRIDES = {
-  PG1709550999170: "Topic 4: Mental Health on Online Forums - Self-reflection: emotions wheel",
+  PG1709550999170: "Topic 4: Mental Health on Online Forums - Self-reflection: Emotions wheel",
   PG1717576999937: "Topic 4: Mental Health on Online Forums - Self-reflection: Writing",
   PG1715942280887: "Topic 6: Managing Risk - Introduction",
   PG1716376031356: "Topic 8: Encouraging Activity - Introduction",
   PG1696932682988: "Topic 9: Ongoing Learning - Introduction",
   PG1696931193139: "Topic 9: Ongoing Learning - Maintaining wellbeing",
   PG1717668401586: "Topic 9: Ongoing Learning - Self-reflection: Animation",
-  PG1693925791018: "Topic 9: Ongoing Learning - Self-reflection: writing",
+  PG1693925791018: "Topic 9: Ongoing Learning - Self-reflection: Writing",
 }
 
 const appliedStepTitles = new Set()
