@@ -288,7 +288,7 @@ export function StepRenderer({
         <Accordion>
           {(step.items ?? []).map((item) => (
             <AccordionItem key={item.id} value={item.id}>
-              <AccordionTrigger className="text-base">{item.title}</AccordionTrigger>
+              <AccordionTrigger className="text-lg">{item.title}</AccordionTrigger>
               <AccordionContent>
                 <SafeHtml html={item.html} className="course-prose-accordion" />
               </AccordionContent>
