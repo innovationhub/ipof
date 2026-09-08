@@ -27,6 +27,25 @@ const parser = new XMLParser({
   trimValues: false,
 })
 
+const STEP_TITLE_OVERRIDES = {
+  PG1709550999170: "Topic 4: Mental Health on Online Forums - Self-reflection: Emotions wheel",
+  PG1717576999937: "Topic 4: Mental Health on Online Forums - Self-reflection: Writing",
+  PG1715942280887: "Topic 6: Managing Risk - Introduction",
+  PG1716376031356: "Topic 8: Encouraging Activity - Introduction",
+  PG1696932682988: "Topic 9: Ongoing Learning - Introduction",
+  PG1696931193139: "Topic 9: Ongoing Learning - Maintaining wellbeing",
+  PG1717668401586: "Topic 9: Ongoing Learning - Self-reflection: Animation",
+  PG1693925791018: "Topic 9: Ongoing Learning - Self-reflection: Writing",
+}
+
+const appliedStepTitles = new Set()
+
+function applyStepTitleOverride(id, sourceTitle) {
+  const override = STEP_TITLE_OVERRIDES[id]
+  if (override) appliedStepTitles.add(id)
+  return override ?? sourceTitle
+}
+
 const moduleColours = [
   "#4D8EFF",
   "#00AFCF",
@@ -410,7 +429,10 @@ function quizQuestions(node) {
 function stepFromNode(node, index) {
   const type = nodeType(node)
   const id = attr(node, "linkID") || `step-${index + 1}`
-  const title = cleanText(attr(node, "name")) || `${type} ${index + 1}`
+    const title = applyStepTitleOverride(
+    id,
+    cleanText(attr(node, "name")) || `${type} ${index + 1}`
+  )
   const hidden = attr(node, "hidePage") === "true"
   const linkedResourceIds = linkedPdfIdsFromNode(node)
   const base = {
@@ -1063,6 +1085,13 @@ const course = {
   modules,
   finalQuiz,
   glossary: glossaryFrom(rootAttrs["@_glossary"]),
+}
+
+const unusedStepTitles = Object.keys(STEP_TITLE_OVERRIDES).filter(
+  (id) => !appliedStepTitles.has(id)
+)
+if (unusedStepTitles.length) {
+  throw new Error(`Unused step title overrides: ${unusedStepTitles.join(", ")}`)
 }
 
 verifyGeneratedSteps(course.modules)
