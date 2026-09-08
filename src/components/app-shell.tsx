@@ -70,7 +70,7 @@ function SidebarContent({
   const onTopicsAnchor = pathname === "/" && hash === "#topics"
 
   return (
-    <div className="flex min-h-full flex-col gap-6 bg-sidebar-blue px-4 py-5 text-sidebar-foreground">
+    <div className="flex min-h-full shrink-0 flex-col gap-6 bg-sidebar-blue px-4 py-5 text-sidebar-foreground">
             <div className="relative flex flex-col items-center gap-3 text-center">
         {onCollapse ? (
           <Button
@@ -238,7 +238,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <MenuIcon />
             <span className="sr-only">Open navigation</span>
           </SheetTrigger>
-          <SheetContent side="left" className="w-[20rem] max-w-[85vw] p-0" showCloseButton>
+          <SheetContent side="left" className="w-[20rem] max-w-[85vw] bg-sidebar-blue p-0" showCloseButton>
             <SheetHeader className="sr-only">
               <SheetTitle>Navigation</SheetTitle>
               <SheetDescription>Open module, glossary, resource, and progress links.</SheetDescription>
