@@ -4,6 +4,7 @@ import { XMLParser } from "fast-xml-parser"
 import sanitizeHtml from "sanitize-html"
 
 import { verifyContentBaseline } from "./lib/content-baseline.mjs"
+import { applyContentFormatting } from "./lib/content-formatting.mjs"
 import {
   buildRuntimeAssetResolver,
   loadRuntimeAssetPolicy,
@@ -949,45 +950,6 @@ function applyTopicTenFinalReflectionAdjustment(modules) {
   modules.splice(finalModuleIndex, 1)
 }
 
-function applySourceContentAdjustments(modules) {
-  for (const step of modules.flatMap((courseModule) => courseModule.steps)) {
-    let html = step.html
-
-    if (step.id === "PG1718880905850") {
-      html = html.replace(
-        "Click on the headers below to access content",
-        "Open each section to review the topics"
-      )
-    }
-
-    step.html = html
-      .replace(
-        /Click on the headers below to access(?: the)? content\./g,
-        "Open each section to read more."
-      )
-      .replace(
-        /Click on the headers below to\s+view what support your organisation may offer\./g,
-        "Open each section to read what support your organisation may offer."
-      )
-      .replace(
-        "Click on the headers below to read quotes from people talking about why they use forums.",
-        "Open each section to read why people use forums."
-      )
-      .replace(
-        /Click on the headings\s+below to access content\./g,
-        "Open each section to read more."
-      )
-      .replace(
-        "You can enter your responses in the white box provided on the right.",
-        "You can write your responses in the reflection fields below."
-      )
-      .replace(
-        '<p>An accessible version of this image is available <a href="#resource-PG1722412595115">here.  </a></p>',
-        '<p>An accessible version of this image is available here: <a href="#resource-PG1722412595115">Five Ways to Wellbeing accessible version</a>.</p>'
-      )
-  }
-}
-
 const baseline = verifyContentBaseline(ROOT)
 const runtimeAssetPolicy = loadRuntimeAssetPolicy(ROOT)
 const xml = fs.readFileSync(SOURCE, "utf8")
@@ -1061,7 +1023,8 @@ consolidateLinkedPdfResources(modules)
 applyTopicTenFinalReflectionAdjustment(modules)
 const mediaManifest = applyMediaManifest(modules)
 const runtimeAssetSummary = applyRuntimeAssetPolicy(modules, runtimeAssetPolicy)
-applySourceContentAdjustments(modules)
+const glossary = glossaryFrom(rootAttrs["@_glossary"])
+applyContentFormatting(modules, { glossary })
 
 const course = {
   source: {
@@ -1085,7 +1048,7 @@ const course = {
     "Training for moderators of online mental health peer support forums.",
   modules,
   finalQuiz,
-  glossary: glossaryFrom(rootAttrs["@_glossary"]),
+  glossary,
 }
 
 const unusedStepTitles = Object.keys(STEP_TITLE_OVERRIDES).filter(

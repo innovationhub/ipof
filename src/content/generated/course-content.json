@@ -34,7 +34,7 @@
           "title": "Welcome",
           "hidden": false,
           "kind": "title",
-          "html": "<p><img src=\"/course-assets/main-image.svg\" alt=\"Abstract head with speech bubbles\" width=\"390\" height=\"300\"></p><p>Welcome to the Mental Health Forum Moderator Training toolkit.</p><p>The course is organised into short modules. Work through them in order or return to a module from the dashboard. Your progress is saved on this device.</p><p>Select <strong>Next</strong> to learn how to move around the course.</p>",
+          "html": "<p><img src=\"/course-assets/main-image.svg\" alt=\"Abstract head with speech bubbles\" width=\"390\" height=\"300\"></p><p>Welcome to the Mental Health <strong>Forum</strong> <strong>Moderator</strong> Training toolkit.</p><p>The course is organised into short modules. Work through them in order or return to a module from the dashboard. Your progress is saved on this device.</p><p>Select <strong>Next</strong> to learn how to move around the course.</p>",
           "order": 1,
           "required": true,
           "transcript": "",
@@ -101,7 +101,7 @@
             {
               "id": "PG1693911603294",
               "title": "Who is the training for?",
-              "html": "<p><br />\nThis training is for moderators of online mental health peer support forums. You may be an experienced moderator wanting to refresh your knowledge or a new moderator just starting out on your journey.</p>\n\n<p>Whatever your experience as a moderator, we hope you will find useful information within this course.</p>\n\n<p>We also hope this course will be helpful for anyone thinking about setting up a moderated online forum.</p>"
+              "html": "<p><br />\nThis training is for moderators of online mental health <strong>peer support</strong> forums. You may be an experienced <strong>moderator</strong> wanting to refresh your knowledge or a new moderator just starting out on your journey.</p>\n\n<p>Whatever your experience as a moderator, we hope you will find useful information within this course.</p>\n\n<p>We also hope this course will be helpful for anyone thinking about setting up a moderated online <strong>forum</strong>.</p>"
             },
             {
               "id": "PG1693911679704",
@@ -166,7 +166,7 @@
           "title": "End of Topic 1",
           "hidden": false,
           "kind": "html",
-          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><br />\nYou have completed Topic 1: Overview</span></p>",
+          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><br />\nYou have completed <em>Topic 1: Overview</em></span></p>",
           "order": 5,
           "required": true,
           "transcript": ""
@@ -211,7 +211,7 @@
           "title": "Topic 2: The Moderator Role - Introduction",
           "hidden": false,
           "kind": "html",
-          "html": "<p>Many Online Mental Health Forums (OMHFs) are overseen by moderators whose roles can include ensuring that their forums is a safe, therapeutic and engaging environment.</p>\n\n\n\n<p>Some moderators are employed or volunteer, based on their lived experience of mental health support issues and support users based on this.</p>\n\n\n\n<p>Some moderators are employed or volunteer because of their experience as practitioners with formal mental health training, bringing another type of experience to the role. </p>\n\n\n\n<p>Moderators can have both lived experience and clinical training, while in some forums, moderators might have neither. </p>",
+          "html": "<p>Many <em>Online Mental Health Forums</em> (OMHFs) are overseen by moderators whose roles can include ensuring that their forums is a safe, therapeutic and engaging environment.</p>\n\n\n\n<ul><li>Some moderators are employed or volunteer, based on their lived experience of mental health support issues and support users based on this.</li><li>Some moderators are employed or volunteer because of their experience as practitioners with formal mental health training, bringing another type of experience to the role.</li><li>Moderators can have both lived experience and clinical training, while in some forums, moderators might have neither.</li></ul>",
           "order": 2,
           "required": true,
           "transcript": ""
@@ -222,12 +222,12 @@
           "title": "Topic 2: The Moderator Role - Key aspects",
           "hidden": false,
           "kind": "accordion",
-          "html": "<p>The role of the moderator can be different in different forums, but there are some key tasks which may include: </p>\n\n<p><strong>Open each section to read more.</strong></p>",
+          "html": "<p>The role of the <strong>moderator</strong> can be different in different forums, but there are some key tasks which may include: </p>\n\n<p><strong>Open each section to read more.</strong></p>",
           "items": [
             {
               "id": "PG1717574141351",
               "title": "Providing direct support and signposting when needed",
-              "html": "<p>Responding to posts in an empathetic way that matches user needs<br />\n </p>\n\n<p>Understanding and sharing their lived expertise in a meaningful and constructive way<br />\n </p>\n\n<p>Signposting users to approved resources and services outside the forum, being mindful that some users may be outside the UK<span><span></span></span></p>"
+              "html": "<p>Responding to posts in an empathetic way that matches user needs<br />\n </p>\n\n<p>Understanding and sharing their lived expertise in a meaningful and constructive way<br />\n </p>\n\n<p>Signposting users to approved resources and services outside the <strong>forum</strong>, being mindful that some users may be outside the UK<span><span></span></span></p>"
             },
             {
               "id": "PG1717574141351-2",
@@ -250,7 +250,7 @@
           "title": "Topic 2: Animation",
           "hidden": true,
           "kind": "media",
-          "html": "<p>\n  <br />\n  The moderator role is described in this animation. \n  <br />\n   \n</p>",
+          "html": "<p>\n  <br />\n  The <strong>moderator</strong> role is described in this animation. \n  <br />\n   \n</p>",
           "mediaType": "textVideo",
           "mediaUrl": "/media/videos/moderator-role.mp4",
           "transcript": "<p><span><span><span>Welcome to topic 2, the Moderator role.</span></span></span></p>\n\n<p><span><span><span>Moderators, often called mods, are crucial in maintaining a safe, therapeutic and engaging environment.</span></span></span></p>\n\n<p><span><span><span>They come from diverse backgrounds and work differently depending on the forum they support.</span></span></span></p>\n\n<p><span><span><span>Some might draw from their own lived experiences to support users with empathy and understanding, or use formal mental health training to provide guidance.</span></span></span></p>\n\n<p><span><span><span>Moderators might be paid by an organisation or give their time voluntarily.</span></span></span></p>\n\n<p><span><span><span>They may have no formal training or lived experience of an area which they provide support, but are dedicated to helping their online communities.</span></span></span></p>\n\n<p><span><span><span>Though the role of the moderator is unique to each forum, there are some common responsibilities.</span></span></span></p>\n\n<p><span><span><span>First, moderators provide direct support and sign posting by responding to posts empathetically, addressing the unique needs of each user, sharing their lived experience in meaningful ways, and guiding users to external resources and services, keeping in mind that some users might be from outside of the UK.</span></span></span></p>\n\n<p><span><span><span>Second, they ensure the forum is a safe space by being vigilant in identifying and addressing risk of harm, managing content to ensure it aligns with community guidelines and preventing the spread of inaccurate information.</span></span></span></p>\n\n<p><span><span><span>Third, moderators contribute to and encourage a thriving online community by fostering positive conversations, managing group dynamics to ensure everyone feels heard, ensuring all posts receive appropriate responses, and making new members feel welcome.</span></span></span></p>\n\n<p><span><span><span>These responsibilities may need to be adapted based on the specific context of your forum, but the core goal remains the same, to create a supportive and safe environment for all users.</span></span></span></p>",
@@ -302,7 +302,7 @@
           "title": "Summary - Topic 2: The Moderator Role",
           "hidden": false,
           "kind": "summary",
-          "html": "<p><span>Key points for this topic:</span><br />\n </p>\n\n<ul>\n\t<li>Moderators bring a range of experiences to their varied forum contexts - it is important to understand what is expected of you in your role.<br />\n\t<br />\n\t </li>\n\t<li>Part of the role may include providing direct responses to the forum, for example by offering understanding, or directing users to helpful information.<br />\n\t<br />\n\t </li>\n\t<li>Moderators are essential maintaining a positive and sage forum culture, for example, by making sure people get timely and appropriate responses, especially when they are highly distressed.</li>\n</ul>",
+          "html": "<p><span>Key points for this topic:</span><br />\n </p>\n\n<ul>\n\t<li>Moderators bring a range of experiences to their varied <strong>forum</strong> contexts - it is important to understand what is expected of you in your role.<br />\n\t<br />\n\t </li>\n\t<li>Part of the role may include providing direct responses to the forum, for example by offering understanding, or directing users to helpful information.<br />\n\t<br />\n\t </li>\n\t<li>Moderators are essential maintaining a positive and sage forum culture, for example, by making sure people get timely and appropriate responses, especially when they are highly distressed.</li>\n</ul>",
           "order": 6,
           "required": true,
           "transcript": ""
@@ -313,7 +313,7 @@
           "title": "End of Topic 2",
           "hidden": false,
           "kind": "html",
-          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed Topic 2: The Moderator<br />\nRole.</span></span></p>",
+          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic 2: The Moderator Role</em></span></span></p>",
           "order": 7,
           "required": true,
           "transcript": ""
@@ -350,7 +350,7 @@
           "title": "Topic 3: Moderator Support - Introduction",
           "hidden": false,
           "kind": "html",
-          "html": "<p><br />\nThe moderator role can be rewarding, but it can also be challenging.</p>\n\n<p><br />\nFor those moderators who draw mainly on their lived experience, there may be an increased risk that personally significant content within the forum triggers negative emotions.</p>\n\n<p>It is essential that moderators are well supported in this role, and that this support is ongoing.</p>\n\n<p><br />\nSee Topic 9 Ongoing Learning for more information.</p>\n\n\n\n<p><img src=\"/course-assets/topic3-intro.png\" alt=\"\" width=\"300\" height=\"225\" /></p>",
+          "html": "<p><br />\nThe <strong>moderator</strong> role can be rewarding, but it can also be challenging.</p>\n\n<p><br />\nFor those moderators who draw mainly on their lived experience, there may be an increased risk that personally significant content within the <strong>forum</strong> triggers negative emotions.</p>\n\n<p>It is essential that moderators are well supported in this role, and that this support is ongoing.</p>\n\n<p><br />\nSee Topic 9 Ongoing Learning for more information.</p>\n\n\n\n<p><img src=\"/course-assets/topic3-intro.png\" alt=\"\" width=\"300\" height=\"225\" /></p>",
           "order": 2,
           "required": true,
           "transcript": ""
@@ -361,12 +361,12 @@
           "title": "Topic 3: Moderator Support - Organisational level support",
           "hidden": false,
           "kind": "accordion",
-          "html": "<p>Organisational level support varies between organisations and contexts, just as the role varies. But there are some key things that organisations can offer to enhance moderator well-being and provide support for this complex role:<br />\n<br />\n<strong>Open each section to read what support your organisation may offer.</strong></p>",
+          "html": "<p>Organisational level support varies between organisations and contexts, just as the role varies. But there are some key things that organisations can offer to enhance <strong>moderator</strong> well-being and provide support for this complex role:<br />\n<br />\n<strong>Open each section to read what support your organisation may offer.</strong></p>",
           "items": [
             {
               "id": "PG1717583168170",
               "title": "Provide training and resources",
-              "html": "<p>Provide training specific to their forum (including a focus on working in a largely anonymous online environment and mental health literacy).<br />\n </p>\n\n<p>Provide access to resources that enhance moderator knowledge and expertise, such as trusted information and links to other services.<br />\n </p>\n\n<p>Provide clear risk protocols and procedures (see Topic 6 for more information)<br />\n </p>\n\n<p>Provide accessible ways to raise and escalate issues that may occur on, and outside of, the forum.  Ensure moderators are informed of where the process is up to.<br />\n </p>\n\n<p><span><span></span></span></p>"
+              "html": "<p>Provide training specific to their <strong>forum</strong> (including a focus on working in a largely anonymous online environment and mental health literacy).<br />\n </p>\n\n<p>Provide access to resources that enhance moderator knowledge and expertise, such as trusted information and links to other services.<br />\n </p>\n\n<p>Provide clear risk protocols and procedures (see Topic 6 for more information)<br />\n </p>\n\n<p>Provide accessible ways to raise and escalate issues that may occur on, and outside of, the forum.  Ensure moderators are informed of where the process is up to.<br />\n </p>\n\n<p><span><span></span></span></p>"
             },
             {
               "id": "PG1717583168172",
@@ -376,7 +376,7 @@
             {
               "id": "PG1717584218717",
               "title": "Provide encouragement and support",
-              "html": "<p>Allow moderators flexibility to carry out the role in line with their own values and preferences. This may include encouraging moderators to develop their own style of responding on the forum.<br />\n </p>\n\n<p>Provide moderators with encouraging feedback regarding their practice.<br />\n </p>\n\n<p>Monitor moderator well-being and provide access to support, such as individual supervision and peer support from other moderators. This may also include an awareness of topics or times when moderators may not be able to moderate, and supporting the moderator in stepping back from moderation when needed. <br />\n </p>\n\n<p>Encourage moderators to monitor their own well-being self-care strategies (a valuable ethos may be \"you can't support others if you don't support yourself\").<br />\n </p>\n\n<p>Ensure moderators work as part of a team with a range of skills and experiences which is large enough to manage the amount of activity on the forum.  Working as a team also can provide continuity of care (ie, when one moderator finishes a session, they can hand over to another moderator), a network of support, and a fun social environment.</p>"
+              "html": "<p>Allow moderators flexibility to carry out the role in line with their own values and preferences. This may include encouraging moderators to develop their own style of responding on the forum.<br />\n </p>\n\n<p>Provide moderators with encouraging feedback regarding their practice.<br />\n </p>\n\n<p>Monitor moderator well-being and provide access to support, such as individual supervision and <strong>peer support</strong> from other moderators. This may also include an awareness of topics or times when moderators may not be able to moderate, and supporting the moderator in stepping back from moderation when needed. <br />\n </p>\n\n<p>Encourage moderators to monitor their own well-being self-care strategies (a valuable ethos may be \"you can't support others if you don't support yourself\").<br />\n </p>\n\n<p>Ensure moderators work as part of a team with a range of skills and experiences which is large enough to manage the amount of activity on the forum.  Working as a team also can provide continuity of care (ie, when one moderator finishes a session, they can hand over to another moderator), a network of support, and a fun social environment.</p>"
             }
           ],
           "order": 3,
@@ -389,7 +389,7 @@
           "title": "Topic 3: Moderator Support - Support from other moderators",
           "hidden": false,
           "kind": "html",
-          "html": "<p>It can also be helpful for moderators to offer peer support to each other, and for this to be encouraged by the organisation. When other moderators are struggling, highlighting role boundaries and support options can make a real difference.</p>\n\n\n\n<p><img src=\"/course-assets/topic3-support-from-mods.png\" alt=\"\" width=\"400\" height=\"251\" /></p>",
+          "html": "<p>It can also be helpful for moderators to offer <strong>peer support</strong> to each other, and for this to be encouraged by the organisation. When other moderators are struggling, highlighting role boundaries and support options can make a real difference.</p>\n\n\n\n<p><img src=\"/course-assets/topic3-support-from-mods.png\" alt=\"\" width=\"400\" height=\"251\" /></p>",
           "order": 4,
           "required": true,
           "transcript": ""
@@ -400,12 +400,12 @@
           "title": "Topic 3: Moderator Support - Self-care strategies",
           "hidden": false,
           "kind": "slides",
-          "html": "<p><br />\nAs well as engaging in support offered by forum organisations, moderators can also monitor their own well-being and practise self-care strategies. These strategies might range from something simple, such as taking drinks breaks during your shift, to speaking to a colleague for advice after a session.</p>\n\n\n\n<p><img src=\"/course-assets/figuregreenspiral.svg\" alt=\"Abstract figure and spiral shape\" width=\"250\" height=\"286\" /></p>",
+          "html": "<p><br />\nAs well as engaging in support offered by <strong>forum</strong> organisations, moderators can also monitor their own well-being and practise self-care strategies. These strategies might range from something simple, such as taking drinks breaks during your shift, to speaking to a colleague for advice after a session.</p>\n\n\n\n<p><img src=\"/course-assets/figuregreenspiral.svg\" alt=\"Abstract figure and spiral shape\" width=\"250\" height=\"286\" /></p>",
           "items": [
             {
               "id": "PG1718011827299",
               "title": "Some examples of key self-care strategies are:",
-              "html": "<p><span></span></p>\n\n<p>Taking regular breaks.<br />\n<br />\nSwitching off when not working - if you're working from home, plan to leave the house during breaks, or leave your work laptop in another room when you finish your shift.<br />\n<br />\nHaving a designated forum email, so your personal email is kept separate.<br />\n<br />\nLeaving on time<br />\n<br />\nHobbies<br />\n<br />\nStepping back from moderating when needed<br />\n<br />\nBoundary setting, including not working overtime or long hours.<br />\n<br />\nFor more information on setting and maintaining boundaries, please see this information from <a href=\"https://www.mind.org.uk/media/9005/top-tips-for-setting-and-maintaining-boundaries.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Mind</a>. Please note that it is important to try and avoid working in a way that may lead to future burnout and it may be helpful to make a list of your self-care strategies <u>before </u>they are needed.<br />\n<br />\nFor further support for users and moderators, please see <a href=\"https://hubofhope.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">Mental Health Support Network provided by Chasing the Stigma - the Hub of Hope.</a></p>\n\n<p><br />\nFor further reading on moderator support, please see recent research into users' experiences and recommendations for support: <a href=\"https://doi.org/10.2196/58891\" target=\"_blank\" rel=\"noopener noreferrer\">Robinson et al (Preprint) Understanding the needs of moderators in online mental health forums: a realist synthesis and recommendations for support.</a></p>"
+              "html": "<p><span></span></p>\n\n<p>Taking regular breaks.<br />\n<br />\nSwitching off when not working - if you're working from home, plan to leave the house during breaks, or leave your work laptop in another room when you finish your shift.<br />\n<br />\nHaving a designated forum email, so your personal email is kept separate.<br />\n<br />\nLeaving on time<br />\n<br />\nHobbies<br />\n<br />\nStepping back from moderating when needed<br />\n<br />\nBoundary setting, including not working overtime or long hours.<br />\n<br />\nFor more information on setting and maintaining boundaries, please see this information from <a href=\"https://www.mind.org.uk/media/9005/top-tips-for-setting-and-maintaining-boundaries.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Mind</a>. Please note that it is important to try and avoid working in a way that may lead to future burnout and it may be helpful to make a list of your self-care strategies <u>before </u>they are needed.<br />\n<br />\nFor further support for users and moderators, please see <a href=\"https://hubofhope.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">Mental Health Support Network provided by Chasing the Stigma - the Hub of Hope.</a></p>\n\n<p><br />\nFor further reading on <strong>moderator</strong> support, please see recent research into users' experiences and recommendations for support: <a href=\"https://doi.org/10.2196/58891\" target=\"_blank\" rel=\"noopener noreferrer\">Robinson et al (Preprint) Understanding the needs of moderators in online mental health forums: a realist synthesis and recommendations for support.</a></p>"
             }
           ],
           "order": 5,
@@ -465,7 +465,7 @@
           "title": "Summary - Topic 3 Moderator Support",
           "hidden": false,
           "kind": "summary",
-          "html": "<p><span>Key points for this topic:</span></p>\n\n\n\n<ul>\n\t<li>The moderator role is highly skilled and can be challenging. Thinking about how to look after yourself before difficulties arise can be helpful if/when they occur.<br />\n\t<br />\n\t </li>\n\t<li>Ensure that you are aware fo the support offered by your organisation. This may include support from peers, senior colleagues, or in the form of ongoing training.<br />\n\t<br />\n\t </li>\n\t<li>Taking a reflective approach to moderation by, for example, being consciously area of the impact of the role on your wellbeing, is important to maintaining a positive work-life balance,</li>\n</ul>",
+          "html": "<p><span>Key points for this topic:</span></p>\n\n\n\n<ul>\n\t<li>The <strong>moderator</strong> role is highly skilled and can be challenging. Thinking about how to look after yourself before difficulties arise can be helpful if/when they occur.<br />\n\t<br />\n\t </li>\n\t<li>Ensure that you are aware fo the support offered by your organisation. This may include support from peers, senior colleagues, or in the form of ongoing training.<br />\n\t<br />\n\t </li>\n\t<li>Taking a reflective approach to moderation by, for example, being consciously area of the impact of the role on your wellbeing, is important to maintaining a positive work-life balance,</li>\n</ul>",
           "order": 8,
           "required": true,
           "transcript": ""
@@ -476,7 +476,7 @@
           "title": "End of Topic 3",
           "hidden": false,
           "kind": "html",
-          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed Topic 3: Moderator Support</span></span></p>",
+          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic 3: Moderator Support</em></span></span></p>",
           "order": 9,
           "required": true,
           "transcript": ""
@@ -611,7 +611,7 @@
             {
               "id": "PG1708337136299",
               "title": "Who are forums for?",
-              "html": "<p><br />\nSome forums are open to anyone, whilst others can only be accessed by joining the community.</p>\n\n<p><br />\nThe majority require members to be anonymous and have moderators who work to support the community.</p>\n\n<p><br />\nThe role of the moderator varies across forums.</p>\n\n<p><br />\nThe moderator plays a crucial role in how the forum works, and most importantly, how safe the members feel.<span><span> </span></span></p>"
+              "html": "<p><br />\nSome forums are open to anyone, whilst others can only be accessed by joining the community.</p>\n\n<p><br />\nThe majority require members to be anonymous and have moderators who work to support the community.</p>\n\n<p><br />\nThe role of the <strong>moderator</strong> varies across forums.</p>\n\n<p><br />\nThe moderator plays a crucial role in how the <strong>forum</strong> works, and most importantly, how safe the members feel.<span><span> </span></span></p>"
             },
             {
               "id": "PG1708337189872",
@@ -706,7 +706,7 @@
           "title": "Topic 4: Mental Health on Online Forums - Negative Impacts of forums",
           "hidden": false,
           "kind": "html",
-          "html": "<p>There can also be some negative impacts of forums, and these are what moderators are working hard to prevent:</p>\n\n<p><br />\nBeing ignored<br />\n </p>\n\n<p>Feeling isolated<br />\n </p>\n\n<p>Feeling misunderstood<br />\n </p>\n\n<p>Being misinformed<br />\n </p>\n\n<p>Being bullied<br />\n </p>\n\n<p>Taking on too much responsibility for other people<br />\n </p>\n\n<p>Worrying about other people in the forum</p>\n\n<p><br />\n<br />\nCan you think of any others?</p>",
+          "html": "<p>There can also be some negative impacts of forums, and these are what moderators are working hard to prevent:</p>\n\n<p><br />\nBeing ignored<br />\n </p>\n\n<p>Feeling isolated<br />\n </p>\n\n<p>Feeling misunderstood<br />\n </p>\n\n<p>Being misinformed<br />\n </p>\n\n<p>Being bullied<br />\n </p>\n\n<p>Taking on too much responsibility for other people<br />\n </p>\n\n<p>Worrying about other people in the <strong>forum</strong></p>\n\n<p><br />\n<br />\nCan you think of any others?</p>",
           "order": 10,
           "required": true,
           "transcript": ""
@@ -717,7 +717,7 @@
           "title": "Topic 4: Mental Health on Online Forums - Self-reflection: Introduction",
           "hidden": false,
           "kind": "html",
-          "html": "<p>Being a moderator requires a thorough understanding of mental health.<br />\n </p>\n\n<p>This includes awareness  of your own mental health and wellbeing.  It is important to be tuned in to how you are feeling now, and to understand what influences this day-to-day.</p>\n\n<p><br />\nThis self-reflection requires practice and support. The questions here are designed to help with this.<br />\n </p>\n\n<p><img src=\"/course-assets/topic4-self-refl-intro.png\" alt=\"\" width=\"300\" height=\"240\" /></p>",
+          "html": "<p>Being a <strong>moderator</strong> requires a thorough understanding of mental health.<br />\n </p>\n\n<p>This includes awareness  of your own mental health and wellbeing.  It is important to be tuned in to how you are feeling now, and to understand what influences this day-to-day.</p>\n\n<p><br />\nThis self-reflection requires practice and support. The questions here are designed to help with this.<br />\n </p>\n\n<p><img src=\"/course-assets/topic4-self-refl-intro.png\" alt=\"\" width=\"300\" height=\"240\" /></p>",
           "order": 11,
           "required": true,
           "transcript": ""
@@ -773,7 +773,7 @@
           "title": "Topic 4: Mental Health on Online Forums - Self-reflection: Writing",
           "hidden": false,
           "kind": "reflection",
-          "html": "<p><strong>Additional question </strong></p>\n\n\n\n<p>If you are already working on a specific forum, then it may be helpful to consider the further questions on this page and the next.</p>",
+          "html": "<p><strong>Additional question </strong></p>\n\n\n\n<p>If you are already working on a specific <strong>forum</strong>, then it may be helpful to consider the further questions on this page and the next.</p>",
           "prompts": [
             {
               "id": "PG1717576999947",
@@ -834,7 +834,7 @@
           "title": "End of Topic 4",
           "hidden": false,
           "kind": "html",
-          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed Topic 4: <span>Mental Health on Online Forums.</span></span></span></p>",
+          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic 4: </em><span><em>Mental Health on Online Forums</em></span></span></span></p>",
           "order": 16,
           "required": true,
           "transcript": ""
@@ -907,7 +907,7 @@
           "title": "Topic 5: Expressing Empathy Through Language - Self-reflection 1",
           "hidden": false,
           "kind": "html",
-          "html": "<p><span><span><span><span><span><b><span><span>Here is the task from Dr Elena Semino’s presentation.  </span></span></b></span></span></span></span></span><span><span><span><span><span><b><span><span>Click through the slides to read ChatGPT’s response and answer the question at the end. </span></span></b></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>In January 2024, Chat GPT 3.5 (an artificial intelligence chatbot) was given the following prompt:</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><i><span><span>Write a response from a moderator to a user on a mental health online forum, showing empathy for the problems the user is having.</span></span></i></span></span></span></span></p>\n\n<p><br />\n<span><span><span><span><span><span></span></span></span></span></span></span><strong><span><span><span><span><span><span>Subject: Your Well-being Matters to Us</span></span></span></span></span></span></strong></p>\n\n<p><span><span><span><span><span><span>Dear [User],</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>I hope this message finds you in a moment of calm amidst the challenges you're currently facing. Firstly, I want to express my deepest empathy for the difficulties you've shared on our forum. It takes tremendous courage to open up about personal struggles, and I want to assure you that you are not alone.</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>It's evident that you're navigating some heavy emotions, and I want to acknowledge the strength it takes to reach out for support. Your well-being is of utmost importance to us, and our community is here to offer a safe space where you can express yourself without judgment.</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>Remember, it's okay not to be okay. Seeking help is a sign of resilience, and you've taken a positive step by sharing your thoughts and feelings here. Our forum is filled with individuals who understand the challenges you're going through, and many have found solace in connecting with others who share similar experiences.</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>While we may not have all the answers, our community is here to provide support, encouragement, and a listening ear. If you ever feel comfortable, consider elaborating on your experiences, and you may find that others have valuable insights to share.</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>Additionally, if you are in immediate distress, please reach out to a mental health professional or a trusted individual in your life. You don't have to face these challenges alone, and there are people who care about you.</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>Thank you for being a part of our community, and please remember that your well-being is our top priority. If there's anything specific, you'd like assistance with or if you just need someone to talk to, don't hesitate to reach out.</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>Wishing you strength and peace on your journey,</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>[Your Forum Moderator Username]</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span></span></span></span></span></span></span></p>",
+          "html": "<p><span><span><span><span><span><b><span><span>Here is the task from Dr Elena Semino’s presentation.  </span></span></b></span></span></span></span></span><span><span><span><span><span><b><span><span>Click through the slides to read ChatGPT’s response and answer the question at the end. </span></span></b></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>In January 2024, Chat GPT 3.5 (an artificial intelligence chatbot) was given the following prompt:</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><i><span><span>Write a response from a moderator to a user on a mental health online forum, showing empathy for the problems the user is having.</span></span></i></span></span></span></span></p>\n\n<p><br />\n<span><span><span><span><span><span></span></span></span></span></span></span><strong><span><span><span><span><span><span>Subject: Your Well-being Matters to Us</span></span></span></span></span></span></strong></p>\n\n<p><span><span><span><span><span><span>Dear [User],</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>I hope this message finds you in a moment of calm amidst the challenges you're currently facing. Firstly, I want to express my deepest empathy for the difficulties you've shared on our <strong>forum</strong>. It takes tremendous courage to open up about personal struggles, and I want to assure you that you are not alone.</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>It's evident that you're navigating some heavy emotions, and I want to acknowledge the strength it takes to reach out for support. Your well-being is of utmost importance to us, and our community is here to offer a safe space where you can express yourself without judgment.</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>Remember, it's okay not to be okay. Seeking help is a sign of <strong>resilience</strong>, and you've taken a positive step by sharing your thoughts and feelings here. Our forum is filled with individuals who understand the challenges you're going through, and many have found solace in connecting with others who share similar experiences.</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>While we may not have all the answers, our community is here to provide support, encouragement, and a listening ear. If you ever feel comfortable, consider elaborating on your experiences, and you may find that others have valuable insights to share.</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>Additionally, if you are in immediate distress, please reach out to a mental health professional or a trusted individual in your life. You don't have to face these challenges alone, and there are people who care about you.</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>Thank you for being a part of our community, and please remember that your well-being is our top priority. If there's anything specific, you'd like assistance with or if you just need someone to talk to, don't hesitate to reach out.</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>Wishing you strength and peace on your journey,</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span>[Your Forum <strong>Moderator</strong> Username]</span></span></span></span></span></span></p>\n\n<p><span><span><span><span><span><span></span></span></span></span></span></span></p>",
           "order": 3,
           "required": true,
           "transcript": ""
@@ -929,7 +929,7 @@
           "title": "Summary - Topic 5: Expressing Empathy Through Language",
           "hidden": false,
           "kind": "summary",
-          "html": "<p><span>Key points for this topic:</span></p>\n\n\n\n<ul>\n\t<li>Empathy involves seeing and/or experiencing a situation from someone else's perspective.<br />\n\t<br />\n\t </li>\n\t<li>Empathy can make people feel understood, validated and connected.<br />\n\t<br />\n\t </li>\n\t<li>Online forums can facilitate empathy empathy by bringing together people with similar experiences and the desire/need for social bonds.<br />\n\t<br />\n\t </li>\n\t<li>Empathy can be elicited and expressed in a range of different ways.<br />\n\t<br />\n\t </li>\n\t<li>Expressing empathy can involve acknowledging others' feelings, expressing interest, concern and understand, and sharing similar experiences.<br />\n\t<br />\n\t </li>\n\t<li>Expressing empathy appropriately and effectively requires knowledge of the characteristics of each specific forum and its users.<span></span><span><span><span><span><span><span><span></span></span></span></span></span></span></span><span><span><span><span><span><span></span></span></span></span></span></span></li>\n</ul>",
+          "html": "<p><span>Key points for this topic:</span></p>\n\n\n\n<ul>\n\t<li>Empathy involves seeing and/or experiencing a situation from someone else's perspective.<br />\n\t<br />\n\t </li>\n\t<li>Empathy can make people feel understood, validated and connected.<br />\n\t<br />\n\t </li>\n\t<li>Online forums can facilitate empathy empathy by bringing together people with similar experiences and the desire/need for social bonds.<br />\n\t<br />\n\t </li>\n\t<li>Empathy can be elicited and expressed in a range of different ways.<br />\n\t<br />\n\t </li>\n\t<li>Expressing empathy can involve acknowledging others' feelings, expressing interest, concern and understand, and sharing similar experiences.<br />\n\t<br />\n\t </li>\n\t<li>Expressing empathy appropriately and effectively requires knowledge of the characteristics of each specific <strong>forum</strong> and its users.<span></span><span><span><span><span><span><span><span></span></span></span></span></span></span></span><span><span><span><span><span><span></span></span></span></span></span></span></li>\n</ul>",
           "order": 5,
           "required": true,
           "transcript": ""
@@ -940,7 +940,7 @@
           "title": "End of Topic 5",
           "hidden": false,
           "kind": "html",
-          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed Topic 5: <span><span>Expressing</span><span> Empathy</span><span> Through Language.</span>.</span></span></span></p>",
+          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic 5: </em><span><span><em>Expressing</em></span><span><em> Empathy</em></span><span><em> Through Language</em></span></span></span></span></p>",
           "order": 6,
           "required": true,
           "transcript": ""
@@ -977,7 +977,7 @@
           "title": "Topic 6: Managing Risk - Introduction",
           "hidden": false,
           "kind": "html",
-          "html": "<p>As a moderator, it is important to review forum activity to ensure that it adheres to the rules of the forum. This helps maintain a safe community for all. This topic will cover:</p>\n\n<p><br />\nIdentifying concerning activity<br />\n </p>\n\n<p>Managing concerns and risk by following an escalation process<br />\n </p>\n\n<p>Why it is important for all moderators to be fully trained in risk management<br />\n </p>\n\n<p>Moderator supervision using an agreed framework</p>\n\n\n\n<p>We know that forums will have different ways of identifying and categorising risk. It is important for you to follow your own forum's guidelines and adapt the information here to your specific role.</p>\n\n<p><img src=\"/course-assets/2yellowhands.svg\" alt=\"\" width=\"400\" height=\"117\" /></p>",
+          "html": "<p>As a <strong>moderator</strong>, it is important to review <strong>forum</strong> activity to ensure that it adheres to the rules of the forum. This helps maintain a safe community for all. This topic will cover:</p>\n\n<ul><li>Identifying concerning activity</li><li>Managing concerns and risk by following an escalation process</li><li>Why it is important for all moderators to be fully trained in risk management</li><li>Moderator supervision using an agreed framework</li><li>We know that forums will have different ways of identifying and categorising risk. It is important for you to follow your own forum's guidelines and adapt the information here to your specific role.</li></ul>\n\n<p><img src=\"/course-assets/2yellowhands.svg\" alt=\"\" width=\"400\" height=\"117\" /></p>",
           "order": 2,
           "required": true,
           "transcript": ""
@@ -1011,7 +1011,7 @@
             {
               "id": "PG1716199561497",
               "title": "Deterioration of mental health",
-              "html": "<p><br />\nThis could present in different ways, for example a forum member may:</p>\n\n<ul>\n\t<li>be posting more or less often than usual,</li>\n\t<li>be visiting the site during night hours,</li>\n\t<li>may have changed language they use</li>\n\t<li>mentioned that they have been struggling recently</li>\n</ul>\n\n<p>These could all be signs that a person is experiencing a decline in mental health,and may benefit from additional support from the moderation team, such as signposting to relevant services.</p>"
+              "html": "<p><br />\nThis could present in different ways, for example a <strong>forum</strong> member may:</p>\n\n<ul>\n\t<li>be posting more or less often than usual,</li>\n\t<li>be visiting the site during night hours,</li>\n\t<li>may have changed language they use</li>\n\t<li>mentioned that they have been struggling recently</li>\n</ul>\n\n<p>These could all be signs that a person is experiencing a decline in mental health,and may benefit from additional support from the moderation team, such as signposting to relevant services.</p>"
             },
             {
               "id": "PG1716199559275",
@@ -1044,7 +1044,7 @@
             {
               "id": "PG1716200475183",
               "title": "What is an escalation risk protocol, and why it is useful on peer support forums",
-              "html": "<p><br />\nA risk or escalation protocol is a process that a moderator can follow to help categorise a concern (or example a low, medium or high risk), and be guided on actions to take to support the person in the situation.<span><span><span><span><span><span></span></span></span></span></span></span></p>\n\n<p><br />\nA risk protocol should take into consideration the type of moderation role you have, such as clinical or volunteer, as this may impact the recommended next steps.</p>\n\n\n\n<blockquote>\n<p><span><i>If somebody creates content in the community, which is within balance but quite concerning, we will patriciate in that thread and say to the community, 'Hey, we see this'; to the member: 'We're really concerned about you. We're going to reach out directly', and we will also invite the community to offer other support and ideas for navigating this. 'We've got this, but you've got this too and let's help this person together' - </i>mental health forum moderator.</span></p>\n</blockquote>\n\n<p><i> </i></p>"
+              "html": "<p><br />\nA risk or escalation protocol is a process that a <strong>moderator</strong> can follow to help categorise a concern (or example a low, medium or high risk), and be guided on actions to take to support the person in the situation.<span><span><span><span><span><span></span></span></span></span></span></span></p>\n\n<p><br />\nA risk protocol should take into consideration the type of moderation role you have, such as clinical or volunteer, as this may impact the recommended next steps.</p>\n\n\n\n<blockquote>\n<p><span><i>If somebody creates content in the community, which is within balance but quite concerning, we will patriciate in that thread and say to the community, 'Hey, we see this'; to the member: 'We're really concerned about you. We're going to reach out directly', and we will also invite the community to offer other support and ideas for navigating this. 'We've got this, but you've got this too and let's help this person together' - </i>mental health <strong>forum</strong> moderator.</span></p>\n</blockquote>\n\n<p><i> </i></p>"
             },
             {
               "id": "PG1716200476965",
@@ -1064,7 +1064,7 @@
             {
               "id": "PG1716201221414",
               "title": "Making members aware of the risk",
-              "html": "<p><br />\nIt is important to let users know if their concerns have been escalated or labelled as \"risk\".<br />\n<br />\nIf there is a concern that doesn't rise to the level of a risk, it is important to acknowledge the  difficulty the user is experiencing, even if no action can or should be taken.  <br />\n </p>\n\n\n\n\n<p>Sometimes, your response to a user might increase their distress, so it's important to consider carefully how to respond.</p>\n\n<p><span><span><span><span></span></span></span></span>It may be appropriate to work privately with the user to determine intent behind the posts before acting on the forum, for example, via private message.</p>"
+              "html": "<p><br />\nIt is important to let users know if their concerns have been escalated or labelled as \"risk\".<br />\n<br />\nIf there is a concern that doesn't rise to the level of a risk, it is important to acknowledge the  difficulty the user is experiencing, even if no action can or should be taken.  <br />\n </p>\n\n\n\n\n<p>Sometimes, your response to a user might increase their distress, so it's important to consider carefully how to respond.</p>\n\n<p><span><span><span><span></span></span></span></span>It may be appropriate to work privately with the user to determine intent behind the posts before acting on the forum, for example, via <strong>private message</strong>.</p>"
             },
             {
               "id": "PG1722847875827",
@@ -1087,7 +1087,7 @@
             {
               "id": "PG1716202340242",
               "title": "Types of moderation role",
-              "html": "<p>Forums may have different types of moderators as covered in Topic 2, moderators can:</p>\n\n<ul>\n\t<li>Be volunteers or employees</li>\n\t<li>Moderate based on their own lived experience of mental health issues</li>\n\t<li>Moderate based on their clinical training</li>\n</ul>\n\n<p>It is important that moderators have sufficient understanding of their role, processes and boundaries via training and discussions, to ensure they are comfortable moderating forums.</p>\n\n<p>For example, on some forums, moderators may have responsibility for identifying and flagging risks to other staff, who will then manage the wider escalation.</p>\n\n<p>Other forums may have different processes.</p>\n\n<p>Understanding your individual forum's rules and moderation roles is therefore imperative.</p>"
+              "html": "<p>Forums may have different types of moderators as covered in Topic 2, moderators can:</p>\n\n<ul>\n\t<li>Be volunteers or employees</li>\n\t<li>Moderate based on their own lived experience of mental health issues</li>\n\t<li>Moderate based on their clinical training</li>\n</ul>\n\n<p>It is important that moderators have sufficient understanding of their role, processes and boundaries via training and discussions, to ensure they are comfortable moderating forums.</p>\n\n<p>For example, on some forums, moderators may have responsibility for identifying and flagging risks to other staff, who will then manage the wider escalation.</p>\n\n<p>Other forums may have different processes.</p>\n\n<p>Understanding your individual <strong>forum</strong>'s rules and moderation roles is therefore imperative.</p>"
             },
             {
               "id": "PG1716202335932",
@@ -1097,7 +1097,7 @@
             {
               "id": "PG1716202338180",
               "title": "Refresher training if required",
-              "html": "<p><br />\nRefresher training may be useful to reiterate processes which may not have been used for a while, or that have changed over time.<br />\n<br />\nFor example, there may not have been an escalation  whilst a moderator has been online for a few months, and therefore moderators may have forgotten how to manage risks.</p>"
+              "html": "<p><br />\nRefresher training may be useful to reiterate processes which may not have been used for a while, or that have changed over time.<br />\n<br />\nFor example, there may not have been an escalation  whilst a <strong>moderator</strong> has been online for a few months, and therefore moderators may have forgotten how to manage risks.</p>"
             },
             {
               "id": "PG1716203016984",
@@ -1112,7 +1112,7 @@
             {
               "id": "PG1716210972812",
               "title": "Technologies and functions that could help manage concerns and risk",
-              "html": "<p>Some forums may have functions or processes which could be utilised by moderators to manage concerns or risk. For example:</p>\n\n<ul>\n\t<li>Draft posts or 'pre-moderation' - before publicly posting, it may be useful for the post to be drafted and made live once reviewed by the moderator.<br />\n\t </li>\n\t<li>Posts editing - it may be necessary to edit posts if they are not currently in line with forum guidance or rule, however it is important to notify the user if a post has been edited and why.<span><span></span></span><br />\n\t </li>\n\t<li>Temporary bans - where users post content that break forum rules moderators could use a temporary ban to limit users' access to the forum.<br />\n\t </li>\n\t<li>Shadow bans - this function restricts the visibility of a user's forum activity so that the wider community is not exposed to rule-breaking content.</li>\n</ul>"
+              "html": "<p>Some forums may have functions or processes which could be utilised by moderators to manage concerns or risk. For example:</p>\n\n<ul>\n\t<li>Draft posts or '<strong>pre-moderation</strong>' - before publicly posting, it may be useful for the post to be drafted and made live once reviewed by the moderator.<br />\n\t </li>\n\t<li>Posts editing - it may be necessary to edit posts if they are not currently in line with forum guidance or rule, however it is important to notify the user if a post has been edited and why.<span><span></span></span><br />\n\t </li>\n\t<li>Temporary bans - where users post content that break forum rules moderators could use a temporary ban to limit users' access to the forum.<br />\n\t </li>\n\t<li>Shadow bans - this function restricts the visibility of a user's forum activity so that the wider community is not exposed to rule-breaking content.</li>\n</ul>"
             },
             {
               "id": "PG1716210974866",
@@ -1135,7 +1135,7 @@
             {
               "id": "PG1716213831382",
               "title": "The importance of having a buddy/supervisor to discuss any concerns",
-              "html": "<p><br />\nBeing able to discuss difficult situations with another member of forum staff or colleague can be very helpful. This could be a \"buddy\" - someone who is in a similar role to you - or a more experienced colleague such as a team leader or supervisor.<br />\n<br />\nThis opportunity can greatly improve a new moderator's confidence and learning. It should also mean that the responses and actions taken by the new moderator are appropriate and helpful, and will have a positive impact on users.</p>"
+              "html": "<p><br />\nBeing able to discuss difficult situations with another member of <strong>forum</strong> staff or colleague can be very helpful. This could be a \"buddy\" - someone who is in a similar role to you - or a more experienced colleague such as a team leader or supervisor.<br />\n<br />\nThis opportunity can greatly improve a new <strong>moderator</strong>'s confidence and learning. It should also mean that the responses and actions taken by the new moderator are appropriate and helpful, and will have a positive impact on users.</p>"
             },
             {
               "id": "PG1716213827680",
@@ -1182,7 +1182,7 @@
           "title": "Summary - Topic 6: Managing Risk",
           "hidden": false,
           "kind": "summary",
-          "html": "<p><span>Key points for this topic:</span></p>\n\n\n\n<ul>\n\t<li>There are varying levels of risk and concern that can occur on a forum.<br />\n\t<br />\n\t </li>\n\t<li>It is important to be able to review a risk/concern, assess the severity of the situation, and determine the action response and escalation.<br />\n\t<br />\n\t </li>\n\t<li>Sufficient training must be provided to equip moderators with the appropriate tools to carry out the role.<br />\n\t<br />\n\t </li>\n\t<li>It is a good idea to have a moderation supervisor/buddy so they can support decision-making.<span></span><span><span><span><span><span><span><span></span></span></span></span></span></span></span><span><span><span><span><span><span></span></span></span></span></span></span></li>\n</ul>",
+          "html": "<p><span>Key points for this topic:</span></p>\n\n\n\n<ul>\n\t<li>There are varying levels of risk and concern that can occur on a <strong>forum</strong>.<br />\n\t<br />\n\t </li>\n\t<li>It is important to be able to review a risk/concern, assess the severity of the situation, and determine the action response and escalation.<br />\n\t<br />\n\t </li>\n\t<li>Sufficient training must be provided to equip moderators with the appropriate tools to carry out the role.<br />\n\t<br />\n\t </li>\n\t<li>It is a good idea to have a moderation supervisor/buddy so they can support decision-making.<span></span><span><span><span><span><span><span><span></span></span></span></span></span></span></span><span><span><span><span><span><span></span></span></span></span></span></span></li>\n</ul>",
           "order": 9,
           "required": true,
           "transcript": ""
@@ -1193,7 +1193,7 @@
           "title": "End of Topic 6",
           "hidden": false,
           "kind": "html",
-          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed Topic 6: <span><span>Managing</span><span><br />\nRisk.</span></span></span></span></p>",
+          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic 6: </em><span><span><em>Managing</em></span><span><em> Risk</em></span></span></span></span></p>",
           "order": 10,
           "required": true,
           "transcript": ""
@@ -1230,7 +1230,7 @@
           "title": "Topic 7: Managing Challenging Situations - Outline",
           "hidden": false,
           "kind": "html",
-          "html": "<p><span><span><span><span></span></span></span></span>Understanding what challenges may occur on forums, and what can be done in those situations, can help ensure a forum is used appropriately and has a positive impact on its members.</p>\n\n\n\n<p>A challenging situation may be an instance where there is difficulty on a forum that is unrelated to the risk situations described in the previous topic, for instance, disputes between forum members, It is important to have processes to manage such situations.</p>\n\n\n\n<p><img src=\"/course-assets/process.png\" alt=\"abstract of figure holding large arrow to represent challenges\" width=\"700\" height=\"138\" /></p>",
+          "html": "<p><span><span><span><span></span></span></span></span>Understanding what challenges may occur on forums, and what can be done in those situations, can help ensure a <strong>forum</strong> is used appropriately and has a positive impact on its members.</p>\n\n\n\n<p>A challenging situation may be an instance where there is difficulty on a forum that is unrelated to the risk situations described in the previous topic, for instance, disputes between forum members, It is important to have processes to manage such situations.</p>\n\n\n\n<p><img src=\"/course-assets/process.png\" alt=\"abstract of figure holding large arrow to represent challenges\" width=\"700\" height=\"138\" /></p>",
           "order": 2,
           "required": true,
           "transcript": ""
@@ -1259,7 +1259,7 @@
           "title": "Topic 7: Managing Challenging Situations - Examples 1",
           "hidden": false,
           "kind": "accordion",
-          "html": "<blockquote>\n<p><span><i>It’s really important that we’ve got a moderation team that is fair and transparent but also easy, accessible. If you message  moderators you, should expect a reply because that’s what they’re there for” - </i>Mental health forum moderator<i>.</i></span><i> </i></p>\n<i></i></blockquote>\n\n<p><i> </i><strong>Examples of posts/activity which may be considered a challenging situation. Open each section to read more.</strong></p>",
+          "html": "<blockquote>\n<p><span><i>It’s really important that we’ve got a moderation team that is fair and transparent but also easy, accessible. If you message  moderators you, should expect a reply because that’s what they’re there for” - </i>Mental health <strong>forum</strong> <strong>moderator</strong><i>.</i></span><i> </i></p>\n<i></i></blockquote>\n\n<p><i> </i><strong>Examples of posts/activity which may be considered a challenging situation. Open each section to read more.</strong></p>",
           "items": [
             {
               "id": "PG1716302336918",
@@ -1279,7 +1279,7 @@
             {
               "id": "PG1716299095302-4",
               "title": "Problematic behaviours on forums",
-              "html": "<p><span><span><span><span><span></span></span></span></span></span>Protocols for managing problematic behaviours are important for ensuring the forum operates as per the guidance. Problematic behaviours could include using aggressive language or consistently posting inappropriate content. If members are posting derogatory comments or exhibiting trolling behaviours, such as bombarding the community with irrelevant posts, the content should be removed, and the rules reiterated to the the member. Their access to the forum may also need to be restricted.</p>\n\n<p><br />\n<strong>Possible solutions:</strong></p>\n\n<ul>\n\t<li>If there is a forum user that exhibits problematic behaviour, it may be helpful to keep an eye on their posts, not engaging with them too much. Eventually, they may need to be de-activated or paused from using the forum.<br />\n\t </li>\n\t<li>Account access may need to be reviewed.<br />\n\t </li>\n\t<li>It may be possible that they user is not suitable for forum and would benefit from different support.</li>\n</ul>"
+              "html": "<p><span><span><span><span><span></span></span></span></span></span>Protocols for managing problematic behaviours are important for ensuring the forum operates as per the guidance. Problematic behaviours could include using aggressive language or consistently posting inappropriate content. If members are posting derogatory comments or exhibiting <strong>trolling</strong> behaviours, such as bombarding the community with irrelevant posts, the content should be removed, and the rules reiterated to the the member. Their access to the forum may also need to be restricted.</p>\n\n<p><br />\n<strong>Possible solutions:</strong></p>\n\n<ul>\n\t<li>If there is a forum user that exhibits problematic behaviour, it may be helpful to keep an eye on their posts, not engaging with them too much. Eventually, they may need to be de-activated or paused from using the forum.<br />\n\t </li>\n\t<li>Account access may need to be reviewed.<br />\n\t </li>\n\t<li>It may be possible that they user is not suitable for forum and would benefit from different support.</li>\n</ul>"
             },
             {
               "id": "PG1716299095303",
@@ -1346,7 +1346,7 @@
           "title": "Summary - Topic 7: Managing Challenging Situations",
           "hidden": false,
           "kind": "summary",
-          "html": "<p><span>Key points for this topic:</span><br />\n </p>\n\n<ul>\n\t<li>There are many kinds of potentially challenging situations that could occur on online mental health forums. These could include rule breaking, disagreements between users or moderators, and safeguarding issues. <br />\n\t<br />\n\t </li>\n\t<li>Effectively managing challenging situations is essential, not just for user safety, but also to protect moderator wellbeing.<br />\n\t<br />\n\t </li>\n\t<li>It is important for moderators to feel prepared to address these issues as they arise. Seeking support from colleagues and referring to pre-specified protocols can help, where available.</li>\n</ul>\n\n<p><img src=\"/course-assets/topic7-summary.png\" alt=\"\" width=\"300\" height=\"181\" /></p>",
+          "html": "<p><span>Key points for this topic:</span><br />\n </p>\n\n<ul>\n\t<li>There are many kinds of potentially challenging situations that could occur on <em>online mental health forums</em>. These could include rule breaking, disagreements between users or moderators, and safeguarding issues. <br />\n\t<br />\n\t </li>\n\t<li>Effectively managing challenging situations is essential, not just for user safety, but also to protect <strong>moderator</strong> wellbeing.<br />\n\t<br />\n\t </li>\n\t<li>It is important for moderators to feel prepared to address these issues as they arise. Seeking support from colleagues and referring to pre-specified protocols can help, where available.</li>\n</ul>\n\n<p><img src=\"/course-assets/topic7-summary.png\" alt=\"\" width=\"300\" height=\"181\" /></p>",
           "order": 6,
           "required": true,
           "transcript": ""
@@ -1357,7 +1357,7 @@
           "title": "End of Topic 7",
           "hidden": false,
           "kind": "html",
-          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed Topic <span>7: Managing Challenging Situations.</span><span><span></span></span></span></span></p>",
+          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic </em><span><em>7: Managing Challenging Situations</em></span><span><span></span></span></span></span></p>",
           "order": 7,
           "required": true,
           "transcript": ""
@@ -1394,7 +1394,7 @@
           "title": "Topic 8: Encouraging Activity - Introduction",
           "hidden": false,
           "kind": "html",
-          "html": "<p>This topic will help you to:</p>\n\n<ul>\n\t<li>learn tips and tricks for encouraging activity on your forums</li>\n\t<li>become familiar with ways to support users when responding to them directly.</li>\n</ul>\n\n<p>Remember that moderators have quite different roles.</p>\n\n<p>The information here is based on the views of moderators and users from a range of forums.</p>\n\n<p>If you decide to use any of these strategies, first make sure that they are consistent with your specific responsibilities and your forum’s rules.</p>\n\n\n\n\n\n<blockquote>\n<span><em><span>I'm quite a frequent person on the platform, hopefully it positively impacts them just by making them feel heard, so I’ll add comments and add a ‘like’ so they know they’re not posting to no one, someone’s listening to them and there’s someone around - </span></em><span>Mental health forum moderator.</span></span>\n</blockquote>",
+          "html": "<p>This topic will help you to:</p>\n\n<ul>\n\t<li>learn tips and tricks for encouraging activity on your forums</li>\n\t<li>become familiar with ways to support users when responding to them directly.</li>\n</ul>\n\n<p>Remember that moderators have quite different roles.</p>\n\n<p>The information here is based on the views of moderators and users from a range of forums.</p>\n\n<p>If you decide to use any of these strategies, first make sure that they are consistent with your specific responsibilities and your <strong>forum</strong>’s rules.</p>\n\n\n\n\n\n<blockquote>\n<span><em><span>I'm quite a frequent person on the platform, hopefully it positively impacts them just by making them feel heard, so I’ll add comments and add a ‘like’ so they know they’re not posting to no one, someone’s listening to them and there’s someone around - </span></em><span>Mental health forum <strong>moderator</strong>.</span></span>\n</blockquote>",
           "order": 2,
           "required": true,
           "transcript": ""
@@ -1420,7 +1420,7 @@
             {
               "id": "PG1710408995151",
               "title": "Make a ‘Check In’ thread",
-              "html": "<p><br />\n<br />\nA thread in which people share how they’re feeling.<br />\n<br />\nThis could help get people into the habit of posting to the forum regularly. <br />\n<br />\n </p>\n\n<p><img src=\"/course-assets/topic8-forum-active-slide3.png\" alt=\"\" width=\"240\" height=\"132\" /></p>"
+              "html": "<p><br />\n<br />\nA <strong>thread</strong> in which people share how they’re feeling.<br />\n<br />\nThis could help get people into the habit of posting to the <strong>forum</strong> regularly. <br />\n<br />\n </p>\n\n<p><img src=\"/course-assets/topic8-forum-active-slide3.png\" alt=\"\" width=\"240\" height=\"132\" /></p>"
             },
             {
               "id": "PG1710408995153",
@@ -1435,7 +1435,7 @@
             {
               "id": "PG1710408995155",
               "title": "Post within existing threads",
-              "html": "<p><span><span><span></span></span></span><span></span><br />\n<br />\nPosting in threads can sometimes ‘bump’ the conversation up the list of posts that users see on a forum.<br />\n<br />\nThis can improve the thread’s visibility.<br />\n<br />\n </p>\n\n<p><img src=\"/course-assets/topic8-forum-active-slide6.png\" alt=\"\" width=\"220\" height=\"161\" /></p>"
+              "html": "<p><span><span><span></span></span></span><span></span><br />\n<br />\nPosting in threads can sometimes ‘<strong>bump</strong>’ the conversation up the list of posts that users see on a forum.<br />\n<br />\nThis can improve the thread’s visibility.<br />\n<br />\n </p>\n\n<p><img src=\"/course-assets/topic8-forum-active-slide6.png\" alt=\"\" width=\"220\" height=\"161\" /></p>"
             }
           ],
           "order": 3,
@@ -1449,7 +1449,7 @@
           "title": "Topic 8: Encouraging Activity - Making the forum accessible",
           "hidden": false,
           "kind": "slides",
-          "html": "<p><span></span><br />\nForums are used by a broad range of people, often  with diverse backgrounds and perspectives.</p>\n\n<p>It is important to think about how moderators can help to make forums accessible and welcoming places for all of those who want to use their site.  </p>\n\n<p>While you may not be aware of the backgrounds of those posting to or viewing the forum, you may wish to consider the following strategies to promote forum accessibility: </p>",
+          "html": "<p><span></span><br />\nForums are used by a broad range of people, often  with diverse backgrounds and perspectives.</p>\n\n<p>It is important to think about how moderators can help to make forums accessible and welcoming places for all of those who want to use their site.  </p>\n\n<p>While you may not be aware of the backgrounds of those posting to or viewing the <strong>forum</strong>, you may wish to consider the following strategies to promote forum accessibility: </p>",
           "items": [
             {
               "id": "PG1696844097552",
@@ -1469,7 +1469,7 @@
             {
               "id": "PG1696928094040",
               "title": "Draw on the team’s experience",
-              "html": "<p>Your moderator team may include people from diverse backgrounds, with a variety of life experiences.</p>\n\n<p><br />\nYou’re also experts on your own forum and user-base.</p>\n\n<p><br />\nConsider a group discussion about how you can work together to promote the accessibility of the platform.  </p>\n\n\n\n<p><img src=\"/course-assets/topic8-forum-access-slide4.png\" alt=\"\" width=\"220\" height=\"125\" /></p>"
+              "html": "<p>Your <strong>moderator</strong> team may include people from diverse backgrounds, with a variety of life experiences.</p>\n\n<p><br />\nYou’re also experts on your own forum and user-base.</p>\n\n<p><br />\nConsider a group discussion about how you can work together to promote the accessibility of the platform.  </p>\n\n\n\n<p><img src=\"/course-assets/topic8-forum-access-slide4.png\" alt=\"\" width=\"220\" height=\"125\" /></p>"
             }
           ],
           "order": 4,
@@ -1482,7 +1482,7 @@
           "title": "Topic 8: Encouraging Activity - Tips for talking to people online",
           "hidden": false,
           "kind": "slides",
-          "html": "<p>Moderators are vital to ensuring that forum users feel supported and can access the information they need.</p><p>Open each section below for practical tips on talking to people online.</p>",
+          "html": "<p>Moderators are vital to ensuring that <strong>forum</strong> users feel supported and can access the information they need.</p><p>Open each section below for practical tips on talking to people online.</p>",
           "items": [
             {
               "id": "PG1694700326217",
@@ -1522,7 +1522,7 @@
             {
               "id": "PG1696928322467",
               "title": "Consider personal disclosure",
-              "html": "<p><br />\nSharing your own views and experiences can help to build connection and trust with others.<br />\n<br />\nHowever, consider how much of yourself you wish to share online, and whether this is allowed in your specific moderator role.  </p>"
+              "html": "<p><br />\nSharing your own views and experiences can help to build connection and trust with others.<br />\n<br />\nHowever, consider how much of yourself you wish to share online, and whether this is allowed in your specific <strong>moderator</strong> role.  </p>"
             },
             {
               "id": "PG1696928405618",
@@ -1564,7 +1564,7 @@
           "title": "Topic 8: Encouraging Activity - Self-reflection",
           "hidden": false,
           "kind": "reflection",
-          "html": "<p><br />\nTake some time to reflect on how you might encourage activity in your forum. <br />\n </p>",
+          "html": "<p><br />\nTake some time to reflect on how you might encourage activity in your <strong>forum</strong>. <br />\n </p>",
           "prompts": [
             {
               "id": "PG1694768907767",
@@ -1583,7 +1583,7 @@
           "title": "Summary - Topic 8: Encouraging Activity",
           "hidden": false,
           "kind": "summary",
-          "html": "<p>Key points for this topic:<br />\n </p>\n\n<ul>\n\t<li>Moderators can try a range of strategies for promoting forum activity, including starting discussions about interesting topics and posting within forum conversations.<br />\n\t<br />\n\t </li>\n\t<li>Moderators are essential for ensuring that forums feel like welcoming places for people with diverse perspectives.<br />\n\t<br />\n\t </li>\n\t<li>Moderators should try to make sure that users get timely, relevant and supportive forum responses.<br />\n\t<br />\n\t </li>\n</ul>",
+          "html": "<p>Key points for this topic:<br />\n </p>\n\n<ul>\n\t<li>Moderators can try a range of strategies for promoting <strong>forum</strong> activity, including starting discussions about interesting topics and posting within forum conversations.<br />\n\t<br />\n\t </li>\n\t<li>Moderators are essential for ensuring that forums feel like welcoming places for people with diverse perspectives.<br />\n\t<br />\n\t </li>\n\t<li>Moderators should try to make sure that users get timely, relevant and supportive forum responses.<br />\n\t<br />\n\t </li>\n</ul>",
           "order": 8,
           "required": true,
           "transcript": ""
@@ -1594,7 +1594,7 @@
           "title": "End of Topic 8",
           "hidden": false,
           "kind": "html",
-          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed Topic <span><span>8: Encouraging Activity.</span></span><span><span></span></span></span></span></p>",
+          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic </em><span><span><em>8: Encouraging Activity</em></span></span><span><span></span></span></span></span></p>",
           "order": 9,
           "required": true,
           "transcript": ""
@@ -1631,7 +1631,7 @@
           "title": "Topic 9: Ongoing Learning - Introduction",
           "hidden": false,
           "kind": "html",
-          "html": "<p><strong>The online world moves quickly.</strong></p>\n\n<p><strong>Your own skills and perspectives are likely to change as you progress through your journey as a moderator. </strong></p>\n\n<p><strong>This topic will help you consider: </strong></p>\n\n<ul>\n\t<li>\n\t<p>Some of the ways moderators may access support in their role. </p>\n\t</li>\n\t<li>\n\t<p>Opportunities for further learning relevant to online mental health forums. </p>\n\t</li>\n</ul>\n\n<p><img src=\"/course-assets/ongoing-learning-overview-page.png\" alt=\"\" width=\"340\" height=\"163\" /></p>",
+          "html": "<p><strong>The online world moves quickly.</strong></p>\n\n<p><strong>Your own skills and perspectives are likely to change as you progress through your journey as a moderator. </strong></p>\n\n<p><strong>This topic will help you consider: </strong></p>\n\n<ul>\n\t<li>\n\t<p>Some of the ways moderators may access support in their role. </p>\n\t</li>\n\t<li>\n\t<p>Opportunities for further learning relevant to <em>online mental health forums</em>. </p>\n\t</li>\n</ul>\n\n<p><img src=\"/course-assets/ongoing-learning-overview-page.png\" alt=\"\" width=\"340\" height=\"163\" /></p>",
           "order": 2,
           "required": true,
           "transcript": ""
@@ -1642,7 +1642,7 @@
           "title": "Topic 9: Ongoing Learning - Maintaining wellbeing",
           "hidden": false,
           "kind": "slides",
-          "html": "<p><br />\nWhile rewarding, moderating an online forum can often be challenging.</p>\n\n<p>It requires a range of skills in supporting others and can sometimes involve reading and responding to potentially distressing posts.</p>\n\n<p>It’s important to consider how to maintain your own wellbeing during your time online.</p>\n\n<p><br />\n<span class=\"highlight5\">“<em>I can read something, and it can sit with me, and it can impact on my mood as well, and I always find I’m quite good at saying, ‘Go and do your self-care</em>,’” - Mental Health Forum Moderator </span></p>",
+          "html": "<p><br />\nWhile rewarding, moderating an online <strong>forum</strong> can often be challenging.</p>\n\n<p>It requires a range of skills in supporting others and can sometimes involve reading and responding to potentially distressing posts.</p>\n\n<p>It’s important to consider how to maintain your own wellbeing during your time online.</p>\n\n<p><br />\n<span class=\"highlight5\">“<em>I can read something, and it can sit with me, and it can impact on my mood as well, and I always find I’m quite good at saying, ‘Go and do your self-care</em>,’” - Mental Health Forum <strong>Moderator</strong> </span></p>",
           "items": [
             {
               "id": "PG1696931306130",
@@ -1685,7 +1685,7 @@
             {
               "id": "PG1723036201797",
               "title": "Make use of resources",
-              "html": "<p>There is a range of free online resources available from reputable sources that may be relevant to your role: </p>\n\n<ul>\n\t<li>\n\t<p><a href=\"https://www.minded.org.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">MIND ED</a> is an e-learning platform hosted by NHS England. It features a range of training materials developed by mental health organisations that moderators may find helpful, such as content on specific mental health difficulties, cyberbullying, online risks, and data protection. </p>\n\t</li>\n\t<li>\n\t<p><a href=\"https://learn.nes.nhs.scot/64773\" target=\"_blank\" rel=\"noopener noreferrer\">NHS Education for Scotland</a> also have freely accessible learning resources, including recent elearning on suicide prevention.</p>\n\t</li>\n\t<li>\n\t<p><a href=\"https://www.samaritans.org/about-samaritans/research-policy/internet-suicide/online-safety-resources/\" target=\"_blank\" rel=\"noopener noreferrer\">The Samaritans </a>have published advice for talking about suicide safely online </p>\n\t</li>\n\t<li>\n\t<p>The <a href=\"https://www.mind.org.uk/information-support/tips-for-everyday-living/how-to-be-mentally-healthy-at-work/work-and-mental-health/\" target=\"_blank\" rel=\"noopener noreferrer\">Mind</a> website includes tips for looking after yourself at work </p>\n\t</li>\n\t<li>\n\t<p>The <a href=\"https://www.bps.org.uk/guidelines-documents-library\" target=\"_blank\" rel=\"noopener noreferrer\">British Psychological Society</a> documents library has a range of detailed information on mental health topics, including reports on understanding depression, psychosis and bipolar disorder.</p>\n\t</li>\n\t<li>\n\t<p>The team that developed this training recently published research into moderator experiences and provides recommendations for moderator support.<span><span><span><span><span><span><span></span></span></span></span></span></span></span></p>\n\t</li>\n\t<li>\n\t<p><a href=\"https://books.google.co.uk/books/about/Critical_Reflection_for_Nursing_and_the.html?id=kcAPGwAACAAJ\" target=\"_blank\" rel=\"noopener noreferrer\">Further reading</a> on reflective practice for healthcare professionals</p>\n\t</li>\n\t<li>\n\t<p><a href=\"https://modelthinkers.com/mental-model/what-so-what-now-what\" target=\"_blank\" rel=\"noopener noreferrer\">A worksheet</a> to help with reflective practice based on the \"What? So What? Now What?\" model.</p>\n\t</li>\n\t<li>\n\t<p><a href=\"https://hubofhope.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">The Hub of Hope</a> - an up-to-date directory of local mental health services (UK only).<span><span><span><span><span><span><span></span></span></span></span></span></span></span></p>\n\t</li>\n</ul>"
+              "html": "<p>There is a range of free online resources available from reputable sources that may be relevant to your role: </p>\n\n<ul>\n\t<li>\n\t<p><a href=\"https://www.minded.org.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">MIND ED</a> is an e-learning platform hosted by NHS England. It features a range of training materials developed by mental health organisations that moderators may find helpful, such as content on specific mental health difficulties, cyberbullying, online risks, and data protection. </p>\n\t</li>\n\t<li>\n\t<p><a href=\"https://learn.nes.nhs.scot/64773\" target=\"_blank\" rel=\"noopener noreferrer\">NHS Education for Scotland</a> also have freely accessible learning resources, including recent elearning on suicide prevention.</p>\n\t</li>\n\t<li>\n\t<p><a href=\"https://www.samaritans.org/about-samaritans/research-policy/internet-suicide/online-safety-resources/\" target=\"_blank\" rel=\"noopener noreferrer\">The Samaritans </a>have published advice for talking about suicide safely online </p>\n\t</li>\n\t<li>\n\t<p>The <a href=\"https://www.mind.org.uk/information-support/tips-for-everyday-living/how-to-be-mentally-healthy-at-work/work-and-mental-health/\" target=\"_blank\" rel=\"noopener noreferrer\">Mind</a> website includes tips for looking after yourself at work </p>\n\t</li>\n\t<li>\n\t<p>The <a href=\"https://www.bps.org.uk/guidelines-documents-library\" target=\"_blank\" rel=\"noopener noreferrer\">British Psychological Society</a> documents library has a range of detailed information on mental health topics, including reports on understanding <strong>depression</strong>, <strong>psychosis</strong> and bipolar disorder.</p>\n\t</li>\n\t<li>\n\t<p>The team that developed this training recently published research into <strong>moderator</strong> experiences and provides recommendations for moderator support.<span><span><span><span><span><span><span></span></span></span></span></span></span></span></p>\n\t</li>\n\t<li>\n\t<p><a href=\"https://books.google.co.uk/books/about/Critical_Reflection_for_Nursing_and_the.html?id=kcAPGwAACAAJ\" target=\"_blank\" rel=\"noopener noreferrer\">Further reading</a> on reflective practice for healthcare professionals</p>\n\t</li>\n\t<li>\n\t<p><a href=\"https://modelthinkers.com/mental-model/what-so-what-now-what\" target=\"_blank\" rel=\"noopener noreferrer\">A worksheet</a> to help with reflective practice based on the \"What? So What? Now What?\" model.</p>\n\t</li>\n\t<li>\n\t<p><a href=\"https://hubofhope.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">The Hub of Hope</a> - an up-to-date directory of local mental health services (UK only).<span><span><span><span><span><span><span></span></span></span></span></span></span></span></p>\n\t</li>\n</ul>"
             }
           ],
           "order": 4,
@@ -1735,7 +1735,7 @@
           "title": "Summary: Topic 9: Ongoing Learning",
           "hidden": false,
           "kind": "summary",
-          "html": "<p>Key points for this topic: </p>\n\n<ul>\n\t<li>\n\t<p>The moderator role plays out in an ever-changing online environment. Ongoing learning and support are important for ensuring moderators are best placed to work safely and effectively. <br />\n\t </p>\n\t</li>\n\t<li>\n\t<p>Organisations vary on the support and training they provide. Fully explore the options available in your specific role.<br />\n\t </p>\n\t</li>\n\t<li>\n\t<p>Take the lead with your own learning by reflective on areas of interest, or topics that you could learn more about. </p>\n\t</li>\n</ul>",
+          "html": "<p>Key points for this topic: </p>\n\n<ul>\n\t<li>\n\t<p>The <strong>moderator</strong> role plays out in an ever-changing online environment. Ongoing learning and support are important for ensuring moderators are best placed to work safely and effectively. <br />\n\t </p>\n\t</li>\n\t<li>\n\t<p>Organisations vary on the support and training they provide. Fully explore the options available in your specific role.<br />\n\t </p>\n\t</li>\n\t<li>\n\t<p>Take the lead with your own learning by reflective on areas of interest, or topics that you could learn more about. </p>\n\t</li>\n</ul>",
           "order": 7,
           "required": true,
           "transcript": ""
@@ -1746,7 +1746,7 @@
           "title": "End of Topic 9",
           "hidden": false,
           "kind": "html",
-          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed Topic 9 <span><span>: <span>Ongoing Learning.</span></span></span></span></span></p>",
+          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic 9</em><span><span><em>: </em><span><em>Ongoing Learning</em></span></span></span></span></span></p>",
           "order": 8,
           "required": true,
           "transcript": ""
@@ -1757,7 +1757,7 @@
           "title": "References",
           "hidden": false,
           "kind": "html",
-          "html": "<p><span>Please find links here to useful resources and further reading.</span></p>\n\n<p><span><strong>References:</strong><br />\n<br />\nRolfe, G., Freshwater, D., &amp; Jasper, M. (2001). Critical reflection for nursing and the helping professions: A user's guide. <a href=\"https://books.google.co.uk/books/about/Critical_Reflection_for_Nursing_and_the.html?id=kcAPGwAACAAJ\" target=\"_blank\" rel=\"noopener noreferrer\">Critical Reflection for Nursing and the Helping Professions</a></span></p>\n\n<p><span>Cuff, B. M., Brown, S. J., Taylor, L., &amp; Howat, D. J. (2016). Empathy: A review of the concept. <i>Emotion review</i>, <i>8</i>(2), 144-153. <a href=\"https://doi.org/10.1177/1754073914558466\" target=\"_blank\" rel=\"noopener noreferrer\">Empathy: A Review of the Concept</a><br />\n<br />\nPounds, G., Hunt, D., &amp; Koteyko, N. (2018). Expression of empathy in a Facebook-based diabetes support group. <i>Discourse, context &amp; media</i>, <i>25</i>, 34-43. <a href=\"https://doi.org/10.1016/j.dcm.2018.01.008\" target=\"_blank\" rel=\"noopener noreferrer\">Expression of empathy in a Facebook-based diabetes support group</a><br />\n<br />\nRobinson et al. (2024). Understanding the needs of moderators in online mental health forums: a realist synthesis and recommendations for support (Preprint). <a href=\"https://doi.org/10.2196/58891\" target=\"_blank\" rel=\"noopener noreferrer\">Understanding the Needs of Moderators in Online Mental Health Forums</a></span></p>",
+          "html": "<p><span>Please find links here to useful resources and further reading.</span></p>\n\n<p><span><strong>References:</strong><br />\n<br />\nRolfe, G., Freshwater, D., &amp; Jasper, M. (2001). Critical reflection for nursing and the helping professions: A user's guide. <a href=\"https://books.google.co.uk/books/about/Critical_Reflection_for_Nursing_and_the.html?id=kcAPGwAACAAJ\" target=\"_blank\" rel=\"noopener noreferrer\">Critical Reflection for Nursing and the Helping Professions</a></span></p>\n\n<p><span>Cuff, B. M., Brown, S. J., Taylor, L., &amp; Howat, D. J. (2016). Empathy: A review of the concept. <i>Emotion review</i>, <i>8</i>(2), 144-153. <a href=\"https://doi.org/10.1177/1754073914558466\" target=\"_blank\" rel=\"noopener noreferrer\">Empathy: A Review of the Concept</a><br />\n<br />\nPounds, G., Hunt, D., &amp; Koteyko, N. (2018). Expression of empathy in a Facebook-based diabetes support group. <i>Discourse, context &amp; media</i>, <i>25</i>, 34-43. <a href=\"https://doi.org/10.1016/j.dcm.2018.01.008\" target=\"_blank\" rel=\"noopener noreferrer\">Expression of empathy in a Facebook-based diabetes support group</a><br />\n<br />\nRobinson et al. (2024). Understanding the needs of moderators in <em>online mental health forums</em>: a realist synthesis and recommendations for support (Preprint). <a href=\"https://doi.org/10.2196/58891\" target=\"_blank\" rel=\"noopener noreferrer\">Understanding the Needs of Moderators in Online Mental Health Forums</a></span></p>",
           "order": 9,
           "required": true,
           "transcript": ""
@@ -1768,7 +1768,7 @@
           "title": "Resources",
           "hidden": false,
           "kind": "html",
-          "html": "<p><span>Please find links here to useful resources and further reading.</span></p>\n\n<p><span><strong>Resources:</strong></span></p>\n\n<p><span><strong>Overview Self-reflection:</strong><br />\nWhat, so what, now what? Future Learn. <a href=\"https://www.futurelearn.com/info/courses/career-smart-sell-yourself/0/steps/25057\" target=\"_blank\" rel=\"noopener noreferrer\">What? So what? Now what?</a></span></p>\n\n<p><span>RSA Youtube Video by Brené Brown: Empathy versus Sympathy. <a href=\"https://www.youtube.com/watch?v=1Evwgu369Jw\" target=\"_blank\" rel=\"noopener noreferrer\">Brené Brown on Empathy</a><br />\n<br />\n<a href=\"https://www.minded.org.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">MIND ED</a> is an e-learning platform hosted by NHS England. It features a range of training materials developed by mental health organisations that moderators may find helpful, such as content on specific mental health difficulties, cyberbullying, online risks, and data protection.<br />\n<br />\n<a href=\"https://learn.nes.nhs.scot/64773\" target=\"_blank\" rel=\"noopener noreferrer\">NHS Education for Scotland</a> also have freely accessible learning resources, including recent elearning on suicide prevention.<br />\n<br />\n<a href=\"https://www.samaritans.org/about-samaritans/research-policy/internet-suicide/online-safety-resources/\" target=\"_blank\" rel=\"noopener noreferrer\">The Samaritans</a> have published advice for talking about suicide safely online<br />\n<br />\n<a href=\"https://www.mind.org.uk/information-support/tips-for-everyday-living/how-to-be-mentally-healthy-at-work/work-and-mental-health/\" target=\"_blank\" rel=\"noopener noreferrer\">The Mind</a> website includes tips for looking after yourself at work<br />\n<br />\n<a href=\"https://www.bps.org.uk/guidelines-documents-library\" target=\"_blank\" rel=\"noopener noreferrer\">The British Psychological Society</a> documents library has a range of detailed information on mental health topics, including reports on understanding depression, psychosis and bipolar disorder. The team that developed this training recently published research into moderator experiences and provides recommendations for moderator support.<br />\n<br />\n<a href=\"https://books.google.co.uk/books/about/Critical_Reflection_for_Nursing_and_the.html?id=kcAPGwAACAAJ\" target=\"_blank\" rel=\"noopener noreferrer\">Further reading </a>on reflective practice for healthcare professionals.<br />\n<br />\n<a href=\"https://modelthinkers.com/mental-model/what-so-what-now-what\" target=\"_blank\" rel=\"noopener noreferrer\">A worksheet</a> to help with reflective practice based on the \"What? So What? Now What?\" model.<br />\n<br />\n<a href=\"https://hubofhope.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">The Hub of Hope</a> - an up-to-date directory of local mental health services (UK only).</span></p>",
+          "html": "<p><span>Please find links here to useful resources and further reading.</span></p>\n\n<p><span><strong>Resources:</strong></span></p>\n\n<p><span><strong>Overview Self-reflection:</strong><br />\nWhat, so what, now what? Future Learn. <a href=\"https://www.futurelearn.com/info/courses/career-smart-sell-yourself/0/steps/25057\" target=\"_blank\" rel=\"noopener noreferrer\">What? So what? Now what?</a></span></p>\n\n<p><span>RSA Youtube Video by Brené Brown: Empathy versus Sympathy. <a href=\"https://www.youtube.com/watch?v=1Evwgu369Jw\" target=\"_blank\" rel=\"noopener noreferrer\">Brené Brown on Empathy</a><br />\n<br />\n<a href=\"https://www.minded.org.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">MIND ED</a> is an e-learning platform hosted by NHS England. It features a range of training materials developed by mental health organisations that moderators may find helpful, such as content on specific mental health difficulties, cyberbullying, online risks, and data protection.<br />\n<br />\n<a href=\"https://learn.nes.nhs.scot/64773\" target=\"_blank\" rel=\"noopener noreferrer\">NHS Education for Scotland</a> also have freely accessible learning resources, including recent elearning on suicide prevention.<br />\n<br />\n<a href=\"https://www.samaritans.org/about-samaritans/research-policy/internet-suicide/online-safety-resources/\" target=\"_blank\" rel=\"noopener noreferrer\">The Samaritans</a> have published advice for talking about suicide safely online<br />\n<br />\n<a href=\"https://www.mind.org.uk/information-support/tips-for-everyday-living/how-to-be-mentally-healthy-at-work/work-and-mental-health/\" target=\"_blank\" rel=\"noopener noreferrer\">The Mind</a> website includes tips for looking after yourself at work<br />\n<br />\n<a href=\"https://www.bps.org.uk/guidelines-documents-library\" target=\"_blank\" rel=\"noopener noreferrer\">The British Psychological Society</a> documents library has a range of detailed information on mental health topics, including reports on understanding <strong>depression</strong>, <strong>psychosis</strong> and bipolar disorder. The team that developed this training recently published research into <strong>moderator</strong> experiences and provides recommendations for moderator support.<br />\n<br />\n<a href=\"https://books.google.co.uk/books/about/Critical_Reflection_for_Nursing_and_the.html?id=kcAPGwAACAAJ\" target=\"_blank\" rel=\"noopener noreferrer\">Further reading </a>on reflective practice for healthcare professionals.<br />\n<br />\n<a href=\"https://modelthinkers.com/mental-model/what-so-what-now-what\" target=\"_blank\" rel=\"noopener noreferrer\">A worksheet</a> to help with reflective practice based on the \"What? So What? Now What?\" model.<br />\n<br />\n<a href=\"https://hubofhope.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">The Hub of Hope</a> - an up-to-date directory of local mental health services (UK only).</span></p>",
           "order": 10,
           "required": true,
           "transcript": ""
@@ -1896,7 +1896,7 @@
           "title": "Well done!",
           "hidden": false,
           "kind": "html",
-          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span>Congratulations on getting to the final module.  </span></p>\n\n<p><span>This module contains a brief review of the key topics you have covered as well as space to reflect on what you have learnt.</span></p>\n\n<p><span>We hope that whether you are an experienced moderator or someone who is new to this role you have learnt information useful for your work.</span></p>\n\n<p><span>Moderators play a crucial role in supporting people with mental health challenges.</span></p>\n\n<p><span>Many moderators say that seeing the impact of their work on others is what keeps them motivated to carry on with this challenging work.  </span></p>",
+          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span>Congratulations on getting to the final module.  </span></p>\n\n<p><span>This module contains a brief review of the key topics you have covered as well as space to reflect on what you have learnt.</span></p>\n\n<p><span>We hope that whether you are an experienced <strong>moderator</strong> or someone who is new to this role you have learnt information useful for your work.</span></p>\n\n<p><span>Moderators play a crucial role in supporting people with mental health challenges.</span></p>\n\n<p><span>Many moderators say that seeing the impact of their work on others is what keeps them motivated to carry on with this challenging work.  </span></p>",
           "order": 2,
           "required": true,
           "transcript": ""
@@ -1907,7 +1907,7 @@
           "title": "What have we covered?",
           "hidden": false,
           "kind": "accordion",
-          "html": "<p>This training covered areas that our co-design team of moderators, forum users, clinicians and academic thought would be useful.</p>\n\n<p>We have covered:<br />\n<br />\n<strong>Open each section to review the topics</strong>.</p>",
+          "html": "<p>This training covered areas that our co-design team of moderators, <strong>forum</strong> users, clinicians and academic thought would be useful.</p>\n\n<p>We have covered:<br />\n<br />\n<strong>Open each section to review the topics</strong>.</p>",
           "items": [
             {
               "id": "PG1718881060093",
@@ -1917,7 +1917,7 @@
             {
               "id": "PG1718881104137",
               "title": "Support for moderators",
-              "html": "<p>This reviewed how organisations can support moderators, as well as peer support and self-care approaches.  </p>"
+              "html": "<p>This reviewed how organisations can support moderators, as well as <strong>peer support</strong> and self-care approaches.  </p>"
             },
             {
               "id": "PG1718881106193",
@@ -1960,7 +1960,7 @@
           "title": "What have we covered?",
           "hidden": false,
           "kind": "html",
-          "html": "<p><br />\nThis training covered areas that our co-design team of moderators, forum users, clinicians and academic thought would be useful.</p>\n\n<p>We have covered:</p>\n\n<ul>\n\t<li>\n\t<p><strong>The moderator role</strong> – this highlighted the  range of tasks covered by moderators in providing support, making the forum a safe space and promoting a flourishing online community </p>\n\t</li>\n\t<li>\n\t<p><strong>Support for moderators</strong>- this reviewed how organisations can support moderators, as well as peer support and self-care approaches.  </p>\n\t</li>\n\t<li>\n\t<p><strong>Mental health on online forums</strong> – this provided information on how mental health can vary and who might be vulnerable to mental health challenges. It also noted how forums can be one aspect of support for people with these challenges.  </p>\n\t</li>\n\t<li>\n\t<p><strong>Expressing empathy through language</strong> – this described what empathy is and how it helps people. Suggestions were made as to how express empathy on online forums and the importance of tailoring this to the specific nature of each forum and its users.  </p>\n\t</li>\n\t<li>\n\t<p><strong>Managing risk</strong> – this reviewed the range of risks that might be seen on forums and options for how to deal with them. It also highlighted the importance of training and support for moderators in addressing risk.  </p>\n\t</li>\n\t<li>\n\t<p><strong>Managing challenging situations</strong> – this reviewed a range of challenging situations moderators might experience and options for how to deal with these. </p>\n\t</li>\n\t<li>\n\t<p><strong>Encouraging activity</strong> – different strategies for promoting activity on forums were summarised highlighting the important role of moderators in providing timely relevant and supportive forum responses.  </p>\n\t</li>\n\t<li>\n\t<p><strong>Ongoing learning</strong> - this highlighted the importance of ongoing learning and support for moderators. Options for this noted were external and online resources, organisational training, and the benefits of reflexive practice.   </p>\n\t</li>\n</ul>",
+          "html": "<p><br />\nThis training covered areas that our co-design team of moderators, <strong>forum</strong> users, clinicians and academic thought would be useful.</p>\n\n<p>We have covered:</p>\n\n<ul>\n\t<li>\n\t<p><strong>The moderator role</strong> – this highlighted the  range of tasks covered by moderators in providing support, making the forum a safe space and promoting a flourishing online community </p>\n\t</li>\n\t<li>\n\t<p><strong>Support for moderators</strong>- this reviewed how organisations can support moderators, as well as <strong>peer support</strong> and self-care approaches.  </p>\n\t</li>\n\t<li>\n\t<p><strong>Mental health on online forums</strong> – this provided information on how mental health can vary and who might be vulnerable to mental health challenges. It also noted how forums can be one aspect of support for people with these challenges.  </p>\n\t</li>\n\t<li>\n\t<p><strong>Expressing empathy through language</strong> – this described what empathy is and how it helps people. Suggestions were made as to how express empathy on online forums and the importance of tailoring this to the specific nature of each forum and its users.  </p>\n\t</li>\n\t<li>\n\t<p><strong>Managing risk</strong> – this reviewed the range of risks that might be seen on forums and options for how to deal with them. It also highlighted the importance of training and support for moderators in addressing risk.  </p>\n\t</li>\n\t<li>\n\t<p><strong>Managing challenging situations</strong> – this reviewed a range of challenging situations moderators might experience and options for how to deal with these. </p>\n\t</li>\n\t<li>\n\t<p><strong>Encouraging activity</strong> – different strategies for promoting activity on forums were summarised highlighting the important role of moderators in providing timely relevant and supportive forum responses.  </p>\n\t</li>\n\t<li>\n\t<p><strong>Ongoing learning</strong> - this highlighted the importance of ongoing learning and support for moderators. Options for this noted were external and online resources, organisational training, and the benefits of reflexive practice.   </p>\n\t</li>\n</ul>",
           "order": 4,
           "required": true,
           "transcript": ""

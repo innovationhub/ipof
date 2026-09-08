@@ -2,6 +2,11 @@ import { describe, expect, it } from "vitest"
 
 import { allResources, course, finalQuiz, glossary, modules, topicModules } from "@/content/course"
 
+/** Copy assertions ignore inline formatting added by the content formatting rules. */
+function plainText(html = "") {
+  return html.replace(/<[^>]*>/g, "")
+}
+
 describe("generated course content", () => {
   it("contains the migrated module set and glossary", () => {
     expect(course.source.templateId).toBe("2880")
@@ -106,9 +111,11 @@ describe("generated course content", () => {
 
     expect(consolidatedIds.every((id) => !stepIds.has(id))).toBe(true)
     expect(
-      modules
-        .find((courseModule) => courseModule.slug === "topic-1-overview")
-        ?.steps.find((step) => step.id === "PG1717669555498")?.html
+      plainText(
+        modules
+          .find((courseModule) => courseModule.slug === "topic-1-overview")
+          ?.steps.find((step) => step.id === "PG1717669555498")?.html
+      )
     ).toContain("please watch the animation")
   })
 
@@ -137,10 +144,10 @@ describe("generated course content", () => {
           step.supportingResources?.length
       )
 
-    expect(positiveImpacts?.html).toContain("Feeling understood")
-    expect(positiveImpacts?.html).toContain("Having the opportunity to help others")
-    expect(negativeImpacts?.html).toContain("Being misinformed")
-    expect(negativeImpacts?.html).toContain("Worrying about other people in the forum")
+    expect(plainText(positiveImpacts?.html)).toContain("Feeling understood")
+    expect(plainText(positiveImpacts?.html)).toContain("Having the opportunity to help others")
+    expect(plainText(negativeImpacts?.html)).toContain("Being misinformed")
+    expect(plainText(negativeImpacts?.html)).toContain("Worrying about other people in the forum")
     expect(topicFour?.steps).toHaveLength(16)
     expect(
       modules

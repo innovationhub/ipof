@@ -198,6 +198,10 @@
     @apply font-medium text-primary-text underline;
   }
 
+  .course-prose .course-line-lg {
+    @apply text-lg leading-7;
+  }
+
   .course-prose table {
     @apply my-5 w-full border-collapse overflow-hidden text-left text-sm;
   }
