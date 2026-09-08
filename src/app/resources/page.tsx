@@ -91,16 +91,38 @@ function ResourceList({
           return (
             <li
               key={`${resource.title}-${resource.url}`}
-              className="grid gap-3 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6"
+              className="py-5"
             >
               <div className="min-w-0">
-                <h3 className="flex items-start gap-2 font-semibold">
-                  <FileTextIcon
-                    aria-hidden="true"
-                    className="mt-0.5 size-5 shrink-0 text-primary-text"
-                  />
-                  <span className="break-words">{resource.title}</span>
-                </h3>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <h3 className="flex min-w-0 items-start gap-2 font-semibold">
+                    <FileTextIcon
+                      aria-hidden="true"
+                      className="mt-0.5 size-5 shrink-0 text-primary-text"
+                    />
+                    <span className="break-words">{resource.title}</span>
+                  </h3>
+                  <AnalyticsResourceLink
+                    className={buttonVariants({
+                      variant: "outline",
+                      className: "shrink-0",
+                    })}
+                    href={withToolkitBasePath(resource.url)}
+                    download={isDownload || undefined}
+                    target={isDownload ? undefined : "_blank"}
+                    rel={isDownload ? undefined : "noopener noreferrer"}
+                    event={isDownload ? "resource_download" : "resource_open"}
+                    resourceId={analyticsResourceId(resource.url)}
+                    moduleId={resource.moduleSlug}
+                  >
+                    {isDownload ? (
+                      <DownloadIcon data-icon="inline-start" />
+                    ) : (
+                      <ExternalLinkIcon data-icon="inline-start" />
+                    )}
+                    {isDownload ? "Download" : "Open"}
+                  </AnalyticsResourceLink>
+                </div>
                 <p className="mt-1 text-sm leading-6 text-muted-foreground">
                   {isDownload
                     ? [resource.format, formatFileSize(resource.sizeBytes)]
@@ -121,26 +143,6 @@ function ResourceList({
                   </p>
                 ) : null}
               </div>
-              <AnalyticsResourceLink
-                className={buttonVariants({
-                  variant: "outline",
-                  className: "w-full justify-self-start sm:w-auto sm:justify-self-end",
-                })}
-                href={withToolkitBasePath(resource.url)}
-                download={isDownload || undefined}
-                target={isDownload ? undefined : "_blank"}
-                rel={isDownload ? undefined : "noopener noreferrer"}
-                event={isDownload ? "resource_download" : "resource_open"}
-                resourceId={analyticsResourceId(resource.url)}
-                moduleId={resource.moduleSlug}
-              >
-                {isDownload ? (
-                  <DownloadIcon data-icon="inline-start" />
-                ) : (
-                  <ExternalLinkIcon data-icon="inline-start" />
-                )}
-                {isDownload ? "Download" : "Open"}
-              </AnalyticsResourceLink>
             </li>
           )
         })}
