@@ -33,6 +33,8 @@ import { cn } from "@/lib/utils"
 // Bottom step nav: two equal-width buttons that grow taller when their label wraps.
 const stepNavButtonClass = "h-auto min-h-11 min-w-0 flex-1 basis-0 whitespace-normal py-2 text-center"
 import { topicColour } from "@/lib/topic-colour"
+import { withToolkitBasePath } from "@/lib/base-path"
+import Image from "next/image"
 
 function stepNavigationTitle(stepTitle: string, moduleTitle: string) {
   if (stepTitle === moduleTitle) return "Overview"
@@ -289,17 +291,38 @@ export function ModuleReader({
             )}
           >
             <article className="module-step-heading min-w-0">
-              <p className="text-sm font-semibold text-primary-text">
-                {topicLabel} <span aria-hidden="true">·</span>{" "}
-                <span className="whitespace-nowrap">Step {stepIndex + 1} of {module.steps.length}</span>
-              </p>
-              <h1
-                ref={stepHeadingRef}
-                tabIndex={-1}
-                className="mt-2 text-3xl font-bold leading-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-4xl"
-              >
-                {step.title}
-              </h1>
+                            <div className="flex items-center gap-3 sm:gap-4">
+                <div
+                  className="size-14 shrink-0 overflow-hidden rounded-lg sm:size-20"
+                  style={{ backgroundColor: `${module.colour}18` }}
+                  aria-hidden="true"
+                >
+                  {module.illustrationUrl ? (
+                    <Image
+                      src={withToolkitBasePath(module.illustrationUrl)}
+                      alt=""
+                      width={160}
+                      height={160}
+                      className="size-full object-contain p-1.5 sm:p-2"
+                      sizes="(min-width: 640px) 80px, 56px"
+                      unoptimized
+                    />
+                  ) : null}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-primary-text">
+                    {topicLabel} <span aria-hidden="true">·</span>{" "}
+                    <span className="whitespace-nowrap">Step {stepIndex + 1} of {module.steps.length}</span>
+                  </p>
+                  <h1
+                    ref={stepHeadingRef}
+                    tabIndex={-1}
+                    className="mt-2 text-3xl font-bold leading-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-4xl"
+                  >
+                    {step.title}
+                  </h1>
+                </div>
+              </div>
               {topicColour(module.slug) ? (
                 <Separator
                   className="my-6 !h-1.5 rounded-full border-0"
