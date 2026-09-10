@@ -205,19 +205,6 @@ export function Dashboard() {
               Work through ten short topics, including the course summary and final
               self-reflection, then choose whether to complete the quiz.
             </p>
-          </div>
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link className={buttonVariants({ size: "lg" })} href={primaryHref}>
-              {primaryLabel}
-              <ArrowRightIcon data-icon="inline-end" />
-            </Link>
-            <a
-              href="#topics"
-              className={buttonVariants({ variant: "outline", size: "lg" })}
-            >
-              View all topics
-            </a>
-          </div>
           <ul className="mt-7 flex flex-col gap-2 border-t pt-5 text-sm text-muted-foreground sm:flex-row sm:flex-wrap sm:gap-x-7 sm:gap-y-3">
             <li className="flex items-center gap-2">
               <ListChecksIcon aria-hidden="true" className="size-4 text-primary-text" />
@@ -232,6 +219,19 @@ export function Dashboard() {
               Saves on this device
             </li>
           </ul>
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link className={buttonVariants({ size: "lg" })} href={primaryHref}>
+              {primaryLabel}
+              <ArrowRightIcon data-icon="inline-end" />
+            </Link>
+            <a
+              href="#topics"
+              className={buttonVariants({ variant: "outline", size: "lg" })}
+            >
+              View all topics
+            </a>
+          </div>
         </div>
       </header>
 
