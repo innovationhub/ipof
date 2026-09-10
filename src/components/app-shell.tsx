@@ -220,7 +220,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <header className="app-mobile-header sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-card/95 px-4 backdrop-blur lg:hidden">
         <Link href="/" className="flex items-center gap-2 font-semibold text-foreground">
           <Image
-            src={withToolkitBasePath("/course-assets/ipof-logo.jpg")}
+            src={withToolkitBasePath("/illustrations/ipof-logo-2.png")}
             alt=""
             width={500}
             height={500}

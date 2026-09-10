@@ -313,7 +313,7 @@
           "title": "End of Topic 2",
           "hidden": false,
           "kind": "html",
-          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic 2: The Moderator Role</em></span></span></p>",
+          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic 2: The Moderator Role</em>.</span></span></p>",
           "order": 7,
           "required": true,
           "transcript": ""
@@ -405,7 +405,7 @@
             {
               "id": "PG1718011827299",
               "title": "Some examples of key self-care strategies are:",
-              "html": "<p><span></span></p>\n\n<p>Taking regular breaks.<br />\n<br />\nSwitching off when not working - if you're working from home, plan to leave the house during breaks, or leave your work laptop in another room when you finish your shift.<br />\n<br />\nHaving a designated forum email, so your personal email is kept separate.<br />\n<br />\nLeaving on time<br />\n<br />\nHobbies<br />\n<br />\nStepping back from moderating when needed<br />\n<br />\nBoundary setting, including not working overtime or long hours.<br />\n<br />\nFor more information on setting and maintaining boundaries, please see this information from <a href=\"https://www.mind.org.uk/media/9005/top-tips-for-setting-and-maintaining-boundaries.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Mind</a>. Please note that it is important to try and avoid working in a way that may lead to future burnout and it may be helpful to make a list of your self-care strategies <u>before </u>they are needed.<br />\n<br />\nFor further support for users and moderators, please see <a href=\"https://hubofhope.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">Mental Health Support Network provided by Chasing the Stigma - the Hub of Hope.</a></p>\n\n<p><br />\nFor further reading on <strong>moderator</strong> support, please see recent research into users' experiences and recommendations for support: <a href=\"https://doi.org/10.2196/58891\" target=\"_blank\" rel=\"noopener noreferrer\">Robinson et al (Preprint) Understanding the needs of moderators in online mental health forums: a realist synthesis and recommendations for support.</a></p>"
+              "html": "<p><span></span></p>\n\n<ul><li>Taking regular breaks.</li><li>Switching off when not working - if you're working from home, plan to leave the house during breaks, or leave your work laptop in another room when you finish your shift.</li><li>Having a designated forum email, so your personal email is kept separate.</li><li>Leaving on time</li><li>Hobbies</li><li>Stepping back from moderating when needed</li><li>Boundary setting, including not working overtime or long hours.</li></ul><p>\n<br />\nFor more information on setting and maintaining boundaries, please see this information from <a href=\"https://www.mind.org.uk/media/9005/top-tips-for-setting-and-maintaining-boundaries.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Mind</a>. Please note that it is important to try and avoid working in a way that may lead to future burnout and it may be helpful to make a list of your self-care strategies <u>before </u>they are needed.<br />\n<br />\nFor further support for users and moderators, please see <a href=\"https://hubofhope.co.uk/\" target=\"_blank\" rel=\"noopener noreferrer\">Mental Health Support Network provided by Chasing the Stigma - the Hub of Hope.</a></p>\n\n<p><br />\nFor further reading on <strong>moderator</strong> support, please see recent research into users' experiences and recommendations for support: <a href=\"https://doi.org/10.2196/58891\" target=\"_blank\" rel=\"noopener noreferrer\">Robinson et al (Preprint) Understanding the needs of moderators in online mental health forums: a realist synthesis and recommendations for support.</a></p>"
             }
           ],
           "order": 5,
@@ -834,7 +834,7 @@
           "title": "End of Topic 4",
           "hidden": false,
           "kind": "html",
-          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic 4: </em><span><em>Mental Health on Online Forums</em></span></span></span></p>",
+          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic 4: </em><span><em>Mental Health on Online Forums</em>.</span></span></span></p>",
           "order": 16,
           "required": true,
           "transcript": ""
@@ -940,7 +940,7 @@
           "title": "End of Topic 5",
           "hidden": false,
           "kind": "html",
-          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic 5: </em><span><span><em>Expressing</em></span><span><em> Empathy</em></span><span><em> Through Language</em></span></span></span></span></p>",
+          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic 5: </em><span><span><em>Expressing</em></span><span><em> Empathy</em></span><span><em> Through Language</em>.</span></span></span></span></p>",
           "order": 6,
           "required": true,
           "transcript": ""
@@ -1357,7 +1357,7 @@
           "title": "End of Topic 7",
           "hidden": false,
           "kind": "html",
-          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic </em><span><em>7: Managing Challenging Situations</em></span><span><span></span></span></span></span></p>",
+          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic </em><span><em>7: Managing Challenging Situations</em>.</span><span><span></span></span></span></span></p>",
           "order": 7,
           "required": true,
           "transcript": ""
@@ -1594,7 +1594,7 @@
           "title": "End of Topic 8",
           "hidden": false,
           "kind": "html",
-          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic </em><span><span><em>8: Encouraging Activity</em></span></span><span><span></span></span></span></span></p>",
+          "html": "<p><img src=\"/course-assets/welldone.png\" alt=\"Well done banner\" width=\"600\" height=\"250\" /></p>\n\n<p><span><span>You have completed <em>Topic </em><span><span><em>8: Encouraging Activity</em>.</span></span><span><span></span></span></span></span></p>",
           "order": 9,
           "required": true,
           "transcript": ""

@@ -56,7 +56,15 @@ export const bulletPhrases = [
   "Managing concerns and risk by following an escalation process",
   "Why it is important for all moderators to be fully trained in risk management",
   "Moderator supervision using an agreed framework",
-  "We know that forums will have different ways of identifying and categorising risk. It is important for you to follow your own forum's guidelines and adapt the information here to your specific role."
+  "We know that forums will have different ways of identifying and categorising risk. It is important for you to follow your own forum's guidelines and adapt the information here to your specific role.",
+
+  "Taking regular breaks.",
+  "Switching off when not working - if you're working from home, plan to leave the house during breaks, or leave your work laptop in another room when you finish your shift.",
+  "Having a designated forum email, so your personal email is kept separate.",
+  "Leaving on time",
+  "Hobbies",
+  "Stepping back from moderating when needed",
+  "Boundary setting, including not working overtime or long hours.",
 ]
 
 /** Phrases whose line is rendered a step larger. */
@@ -96,16 +104,16 @@ export const globalEdits = [
 
 /** Exact replacements applied to a single step body. */
 export const stepEdits = [
-  {
-    stepId: "PG1716200475183",
-    find: "it is important to acknowledge the &amp;nbsp;difficulty the user is experiencing",
-    replace: "it is important to acknowledge the difficulty the user is experiencing",
-  },
-  {
-    stepId: "PG1716210974866",
-    find: "to build a&amp;nbsp; comprehensive",
-    replace: "to build a comprehensive",
-  },
+  // {
+  //   stepId: "PG1716200475183",
+  //   find: /acknowledge the\s+difficulty the user is experiencing/,
+  //   replace: "acknowledge the difficulty the user is experiencing",
+  // },
+  // {
+  //   stepId: "PG1716210974866",
+  //   find: /to build a\s+comprehensive/,
+  //   replace: "to build a comprehensive",
+  // },
   {
     stepId: "PG1718880905850",
     find: "Click on the headers below to access content",
@@ -383,17 +391,41 @@ export function formatHtml(
 }
 
 /**
- * Bolds the first mention of each glossary term in nested content (accordion
- * and slide sections), sharing the step's bolded-term set so a term already
- * bolded in the step body is not bolded again in its sections. Only the
- * glossary rule runs here; phrase and line rules stay on the step body.
+ * Formats nested content (accordion and slide sections). Runs the step edits,
+ * line rules and glossary bolding, sharing the step's bolded-term set so a term
+ * already bolded in the step body is not bolded again in its sections.
  */
 export function formatNestedHtml(
   html,
-  { glossaryTerms = [], boldedTerms = new Set(), onApplied = () => {} } = {}
+  {
+    rules = formattingRules,
+    glossaryTerms = [],
+    boldedTerms = new Set(),
+    stepId,
+    onApplied = () => {},
+  } = {}
 ) {
   if (!html) return html
-  return applyGlossaryBold(html, glossaryTerms, boldedTerms, onApplied)
+  let next = html
+
+  // if (stepId === "PG1716200475183" || stepId === "PG1716210974866") {
+  //   const i = Math.max(next.indexOf("difficulty"), next.indexOf("comprehensive"))
+  //   if (i >= 0) console.log(stepId, JSON.stringify(next.slice(Math.max(0, i - 90), i + 30)))
+  // }
+
+  for (const rule of rules.stepEdits ?? []) {
+    if (rule.stepId !== stepId) continue
+    next = applyEdit(next, rule, () => onApplied(rule))
+  }
+  next = applyLineRules(
+    next,
+    {
+      bulletPhrases: rules.bulletPhrases ?? [],
+      largeTextPhrases: rules.largeTextPhrases ?? [],
+    },
+    onApplied
+  )
+  return applyGlossaryBold(next, glossaryTerms, boldedTerms, onApplied)
 }
 
 /**
@@ -437,7 +469,13 @@ export function applyContentFormatting(
 
       for (const item of step.items ?? []) {
         if (typeof item.html !== "string") continue
-        item.html = formatNestedHtml(item.html, { glossaryTerms, boldedTerms, onApplied })
+                item.html = formatNestedHtml(item.html, {
+          rules,
+          glossaryTerms,
+          boldedTerms,
+          stepId: step.id,
+          onApplied,
+        })
       }
     }
   }
