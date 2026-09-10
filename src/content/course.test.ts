@@ -246,7 +246,6 @@ describe("generated course content", () => {
       "Course Summary",
       "Well done!",
       "What have we covered?",
-      "What have we covered?",
       "Join Our Community of Practice",
       "Final Self-reflection",
       "Final quiz",
@@ -304,7 +303,7 @@ describe("generated course content", () => {
     const diagram = steps.find((step) => step.type === "annotatedDiagram")
     const opinion = steps.find((step) => step.type === "opinion")
 
-    expect(accordions).toHaveLength(12)
+    expect(accordions).toHaveLength(11)
     expect(accordions.every((step) => (step.items?.length ?? 0) > 0)).toBe(true)
     expect(sequentialSlides).toHaveLength(5)
     expect(sequentialSlides.every((step) => (step.items?.length ?? 0) > 0)).toBe(true)
