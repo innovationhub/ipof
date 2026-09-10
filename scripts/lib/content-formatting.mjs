@@ -120,6 +120,17 @@ export const stepEdits = [
     find: /The Moderator<br\s*\/?>\s*Role\./g,
     replace: "The Moderator Role.",
   },
+  {
+    stepId: "PG1696933937399",
+    find: "<p>We also have a Community of Practice (which you are welcome to join).</p><p>This is a place where you can talk with other moderators and share experiences and tips.</p>",
+    replace:
+      "<p>We have worked with Hyfon to create a community of practice. Hyfon are building a connected network of peer support hosts, moderators, and practitioners who believe in the power of lived experience to make a difference. This is a professional space for people who guide, facilitate, and sustain peer-led communities, a place to share practice, exchange ideas, and strengthen collective impact.</p><p>By joining Hyfon, you'll connect with others who understand the challenges and rewards of facilitating peer support. You'll gain access to shared learning, resources, and discussions designed to help you create safe, inclusive, and effective spaces for others.</p>",
+  },
+  {
+    stepId: "PG1696933937399",
+    find: "To join the Community of Practice please fill out this form:",
+    replace: "To join Hyfon please fill out this form:",
+  },
   // The remaining end-of-topic lines carry stray stops, a doubled stop and a
   // mid-phrase line break from the source. Tidied here so each topic name
   // reads as one phrase and italicises as one run.
