@@ -115,11 +115,6 @@ export const stepEdits = [
   //   replace: "to build a comprehensive",
   // },
   {
-    stepId: "PG1718880905850",
-    find: "Click on the headers below to access content",
-    replace: "Open each section to review the topics",
-  },
-  {
     // The source breaks the topic name over two lines mid-phrase.
     stepId: "PG1717682230535",
     find: /The Moderator<br\s*\/?>\s*Role\./g,

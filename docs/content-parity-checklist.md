@@ -14,8 +14,8 @@ An outcome records the content disposition, not final functional acceptance.
 ## Outcome summary
 
 - Total source components: 124
-- Migrated: 98
-- Consolidated: 19
+- Migrated: 97
+- Consolidated: 20
 - Replaced: 1
 - Excluded: 6
 
@@ -129,11 +129,11 @@ All 124 unique site-map Link IDs exist in the pinned XML. Each is either mapped 
 | 102 | PG1731497835615 | Resources | text | visible/available | static reading/media page | migrated | /modules/topic-9-ongoing-learning?step=10 | Preserved as a html step from the pinned XML. | src/content/generated/course-content.json |
 | 103 | PG1696933674998 | Course Summary | title | visible/available | static reading/media page | migrated | /modules/topic-10-course-summary?step=1 | Preserved as a title step from the pinned XML. | src/content/generated/course-content.json |
 | 104 | PG1694617605080 | Well done! | text | visible/available | static reading/media page | migrated | /modules/topic-10-course-summary?step=2 | Preserved as a html step from the pinned XML. | src/content/generated/course-content.json |
-| 105 | PG1718880905850 | What have we covered? | list | visible/available | expandable list/accordion items | migrated | /modules/topic-10-course-summary?step=3 | Preserved as a accordion step from the pinned XML. | src/content/generated/course-content.json |
-| 106 | PG1696933832901 | What have we covered? | text | visible/available | static reading/media page | migrated | /modules/topic-10-course-summary?step=4 | Preserved as a html step from the pinned XML. | src/content/generated/course-content.json |
-| 107 | PG1696933937399 | Join Our Community of Practice | text | visible/available | static reading/media page | migrated | /modules/topic-10-course-summary?step=5 | Preserved as a html step from the pinned XML. | src/content/generated/course-content.json |
+| 105 | PG1718880905850 | What have we covered? | list | visible/available | expandable list/accordion items | consolidated | /modules/topic-10-course-summary?step=3 | One of two 'What have we covered?' pages. The accordion version duplicated the retained bullet-point page (PG1696933832901), which recaps the same eight topics in full. | src/content/generated/course-content.json |
+| 106 | PG1696933832901 | What have we covered? | text | visible/available | static reading/media page | migrated | /modules/topic-10-course-summary?step=3 | Preserved as a html step from the pinned XML. | src/content/generated/course-content.json |
+| 107 | PG1696933937399 | Join Our Community of Practice | text | visible/available | static reading/media page | migrated | /modules/topic-10-course-summary?step=4 | Preserved as a html step from the pinned XML. | src/content/generated/course-content.json |
 | 108 | PG1723125287213 | Final Quiz & Self-reflection | title | visible/available | static reading/media page | excluded | /modules/topic-10-course-summary | The redundant Final Quiz & Self-reflection title page is removed when the after-topics area becomes Topic 10; the final self-reflection content is retained in Topic 10 and the quiz remains standalone. | src/content/generated/course-content.json; src/components/module-reader.tsx; src/components/final-quiz.tsx |
-| 109 | PG1696942961967 | Final Self-reflection | documentation | visible/available | reflection/documentation form (text area); download answers | migrated | /modules/topic-10-course-summary?step=6 | Preserved as a reflection step from the pinned XML. | src/content/generated/course-content.json |
+| 109 | PG1696942961967 | Final Self-reflection | documentation | visible/available | reflection/documentation form (text area); download answers | migrated | /modules/topic-10-course-summary?step=5 | Preserved as a reflection step from the pinned XML. | src/content/generated/course-content.json |
 | 110 | PG1696935343472 | Joining Instructions for Community of Practice | pdf | visible/available | PDF lightbox/link | excluded | /modules/topic-10-course-summary?step=5 | The Open Learning joining-instructions PDF is withdrawn at the content owner's request; joining the Community of Practice now runs through the client's entry form linked from the same step. | src/content/generated/course-content.json; data/runtime-asset-policy.json |
 | 111 | PG1696935550900 | Reset Password for Community of Practice | pdf | visible/available | PDF lightbox/link | excluded | /modules/topic-10-course-summary?step=5 | The Open Learning password-reset PDF is withdrawn along with the Open Learning joining route, which the entry form replaces. | src/content/generated/course-content.json; data/runtime-asset-policy.json |
 | 112 | PG1723125287214 | Final Quiz | title | visible/available | static reading/media page | excluded | /quiz | The redundant final-quiz title page is removed from the final self-reflection section; the quiz itself remains available as the standalone final quiz route. | src/content/generated/course-content.json; src/components/final-quiz.tsx |

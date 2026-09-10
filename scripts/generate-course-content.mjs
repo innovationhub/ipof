@@ -41,6 +41,9 @@ const STEP_TITLE_OVERRIDES = {
   PG1693925791018: "Topic 9: Ongoing Learning - Self-reflection: Writing",
 }
 
+const REMOVED_STEP_IDS = new Set(["PG1718880905850"])
+const removedSteps = new Set()
+
 const REMOVED_RESOURCE_STEP_IDS = new Set([
   "PG1696935343472",
   "PG1696935550900",
@@ -996,7 +999,13 @@ const modules = starts.map((start, moduleIndex) => {
       return true
     })
 
-  const visibleSteps = rawSteps.filter((step) => !step.hidden || step.kind === "media")
+  const visibleSteps = rawSteps.filter((step) => {
+    if (REMOVED_STEP_IDS.has(step.id)) {
+      removedSteps.add(step.id)
+      return false
+    }
+    return !step.hidden || step.kind === "media"
+  })
   const steps = visibleSteps.map((step, index) => ({
     ...step,
     order: index + 1,

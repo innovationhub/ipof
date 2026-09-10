@@ -2,6 +2,32 @@
   "schemaVersion": 1,
   "overrides": [
     {
+      "linkId": "PG1718880905850",
+      "outcome": "consolidated",
+      "destination": "/modules/topic-10-course-summary?step=3",
+      "rationale": "One of two 'What have we covered?' pages. The accordion version duplicated the retained bullet-point page (PG1696933832901), which recaps the same eight topics in full.",
+      "evidence": [
+        "src/content/generated/course-content.json"
+      ],
+      "retainedContent": {
+        "learningPoints": [
+          "The moderator role",
+          "Support for moderators",
+          "Mental health on online forums",
+          "Expressing empathy through language",
+          "Managing risk",
+          "Managing challenging situations",
+          "Encouraging activity",
+          "Ongoing learning"
+        ],
+        "prompts": [],
+        "feedback": [],
+        "media": [],
+        "references": [],
+        "downloads": []
+      }
+    },
+    {
       "linkId": "PG1709547765015",
       "outcome": "replaced",
       "destination": "/",

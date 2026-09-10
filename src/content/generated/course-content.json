@@ -1902,66 +1902,13 @@
           "transcript": ""
         },
         {
-          "id": "PG1718880905850",
-          "type": "list",
-          "title": "What have we covered?",
-          "hidden": false,
-          "kind": "accordion",
-          "html": "<p>This training covered areas that our co-design team of moderators, <strong>forum</strong> users, clinicians and academic thought would be useful.</p>\n\n<p>We have covered:<br />\n<br />\n<strong>Open each section to review the topics</strong>.</p>",
-          "items": [
-            {
-              "id": "PG1718881060093",
-              "title": "The moderator role",
-              "html": "<p>This highlighted the  range of tasks covered by moderators in providing support, making the forum a safe space, and promoting a flourishing online community. </p>"
-            },
-            {
-              "id": "PG1718881104137",
-              "title": "Support for moderators",
-              "html": "<p>This reviewed how organisations can support moderators, as well as <strong>peer support</strong> and self-care approaches.  </p>"
-            },
-            {
-              "id": "PG1718881106193",
-              "title": "Mental health on online forums",
-              "html": "<p>This provided information on how mental health can vary and who might be vulnerable to mental health challenges. It also noted how forums can be one aspect of support for people with these challenges.  </p>"
-            },
-            {
-              "id": "PG1718881107945",
-              "title": "Expressing empathy through language",
-              "html": "<p>This described what empathy is and how it helps people. Suggestions were made as to how express empathy on online forums and the importance of tailoring this to the specific nature of each forum and its users.  </p>"
-            },
-            {
-              "id": "PG1718881186210",
-              "title": "Managing risk",
-              "html": "<p>This reviewed the range of risks that might be seen on forums and options for how to deal with them. It also highlighted the importance of training and support for moderators in addressing risk.  </p>"
-            },
-            {
-              "id": "PG1718881189024",
-              "title": "Managing challenging situations",
-              "html": "<p>This reviewed a range of challenging situations moderators might experience and options for how to deal with these. </p>"
-            },
-            {
-              "id": "PG1718881242820",
-              "title": "Encouraging activity",
-              "html": "<p>different strategies for promoting activity on forums were summarised highlighting the important role of moderators in providing timely relevant and supportive forum responses.  </p>"
-            },
-            {
-              "id": "PG1718881244469",
-              "title": "Ongoing learning",
-              "html": "<p>this highlighted the importance of ongoing learning and support for moderators. Options for this noted were external and online resources, organisational training, and the benefits of reflexive practice.   </p>"
-            }
-          ],
-          "order": 3,
-          "required": true,
-          "transcript": ""
-        },
-        {
           "id": "PG1696933832901",
           "type": "text",
           "title": "What have we covered?",
           "hidden": false,
           "kind": "html",
           "html": "<p><br />\nThis training covered areas that our co-design team of moderators, <strong>forum</strong> users, clinicians and academic thought would be useful.</p>\n\n<p>We have covered:</p>\n\n<ul>\n\t<li>\n\t<p><strong>The moderator role</strong> – this highlighted the  range of tasks covered by moderators in providing support, making the forum a safe space and promoting a flourishing online community </p>\n\t</li>\n\t<li>\n\t<p><strong>Support for moderators</strong>- this reviewed how organisations can support moderators, as well as <strong>peer support</strong> and self-care approaches.  </p>\n\t</li>\n\t<li>\n\t<p><strong>Mental health on online forums</strong> – this provided information on how mental health can vary and who might be vulnerable to mental health challenges. It also noted how forums can be one aspect of support for people with these challenges.  </p>\n\t</li>\n\t<li>\n\t<p><strong>Expressing empathy through language</strong> – this described what empathy is and how it helps people. Suggestions were made as to how express empathy on online forums and the importance of tailoring this to the specific nature of each forum and its users.  </p>\n\t</li>\n\t<li>\n\t<p><strong>Managing risk</strong> – this reviewed the range of risks that might be seen on forums and options for how to deal with them. It also highlighted the importance of training and support for moderators in addressing risk.  </p>\n\t</li>\n\t<li>\n\t<p><strong>Managing challenging situations</strong> – this reviewed a range of challenging situations moderators might experience and options for how to deal with these. </p>\n\t</li>\n\t<li>\n\t<p><strong>Encouraging activity</strong> – different strategies for promoting activity on forums were summarised highlighting the important role of moderators in providing timely relevant and supportive forum responses.  </p>\n\t</li>\n\t<li>\n\t<p><strong>Ongoing learning</strong> - this highlighted the importance of ongoing learning and support for moderators. Options for this noted were external and online resources, organisational training, and the benefits of reflexive practice.   </p>\n\t</li>\n</ul>",
-          "order": 4,
+          "order": 3,
           "required": true,
           "transcript": ""
         },
@@ -1972,7 +1919,7 @@
           "hidden": false,
           "kind": "html",
           "html": "<p>We also have a Community of Practice (which you are welcome to join).</p><p>This is a place where you can talk with other moderators and share experiences and tips.</p><p>To join the Community of Practice please fill out this form: <a href=\"https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=PwIw7Cyj30Wy1X1i9Gdwvki8aDPi1uxAnV3l1lsQ5shUQlIwVFlDVFRJSlJJM0hQVkFLQTRIWkk5TS4u\" target=\"_blank\" rel=\"noopener noreferrer\">Community of Practice Entry Form</a></p>",
-          "order": 5,
+          "order": 4,
           "required": true,
           "transcript": "",
           "contentReviewStatus": "client-approved"
@@ -1997,7 +1944,7 @@
             }
           ],
           "instructions": "Click the download button to save a copy of your answers",
-          "order": 6,
+          "order": 5,
           "required": true,
           "transcript": ""
         },
@@ -2008,7 +1955,7 @@
           "hidden": false,
           "kind": "html",
           "html": "<p>You have reached the end of Topic 10. You can now choose to complete the final quiz.</p><p><a href=\"/quiz\">Go to final quiz</a></p>",
-          "order": 7,
+          "order": 6,
           "required": true,
           "transcript": ""
         }
