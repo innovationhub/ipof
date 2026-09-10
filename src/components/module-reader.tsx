@@ -32,7 +32,6 @@ import { cn } from "@/lib/utils"
 
 // Bottom step nav: two equal-width buttons that grow taller when their label wraps.
 const stepNavButtonClass = "h-auto min-h-11 min-w-0 flex-1 basis-0 whitespace-normal py-2 text-center"
-import { topicColour } from "@/lib/topic-colour"
 import { withToolkitBasePath } from "@/lib/base-path"
 import Image from "next/image"
 
@@ -323,10 +322,10 @@ export function ModuleReader({
                   </h1>
                 </div>
               </div>
-              {topicColour(module.slug) ? (
+              {module.colour ? (
                 <Separator
                   className="my-6 !h-1.5 rounded-full border-0"
-                  style={{ backgroundColor: topicColour(module.slug) }}
+                  style={{ backgroundColor: module.colour }}
                 />
               ) : (
                 <Separator className="my-6" />
