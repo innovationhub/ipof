@@ -261,6 +261,17 @@ export function FinalQuizContent() {
                     (option) => option.correct && !selectedIds.includes(option.id)
                   )
                 : []
+            // checks for repeated feedback messages and removes duplicates
+            const feedbackMessages = Array.from(
+              new Set(
+                selectedIds
+                  .map(
+                    (optionId) =>
+                      question.options.find((item) => item.id === optionId)?.feedback
+                  )
+                  .filter((feedback): feedback is string => Boolean(feedback))
+              )
+            )
 
             return (
               <fieldset
@@ -327,12 +338,9 @@ export function FinalQuizContent() {
                       )}
                       {correct ? "Correct" : "Not quite"}
                     </h2>
-                    {selectedIds.map((optionId) => {
-                      const option = question.options.find((item) => item.id === optionId)
-                      return option?.feedback ? (
-                        <p key={optionId} className="mt-2 text-sm">{option.feedback}</p>
-                      ) : null
-                    })}
+                    {feedbackMessages.map((feedback) => (
+                      <p key={feedback} className="mt-2 text-sm">{feedback}</p>
+                    ))}
                     {missedCorrectOptions.length > 0 ? (
                       <p className="mt-2 text-sm">
                         This question needs every appropriate response. You missed{" "}
