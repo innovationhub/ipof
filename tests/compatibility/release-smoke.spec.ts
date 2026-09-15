@@ -35,7 +35,7 @@ test.describe("release compatibility smoke", () => {
     )
     await expectAccessiblePage(page, "/glossary", "Glossary")
     await expectAccessiblePage(page, "/resources", "Resources")
-    await expectAccessiblePage(page, "/quiz", "Final quiz")
+    await expectAccessiblePage(page, "/quiz", "Quiz and Feedback")
     await expectAccessiblePage(page, "/accessibility", "Accessibility statement")
   })
 

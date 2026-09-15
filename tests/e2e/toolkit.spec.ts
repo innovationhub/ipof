@@ -1007,7 +1007,7 @@ test.describe("moderator toolkit", () => {
     await expect(page.getByRole("link", { name: "Go to final quiz" })).toHaveCount(0)
     await page.goto("/modules/topic-10-course-summary/7")
     await page.getByRole("link", { name: "Go to final quiz" }).click()
-    await expect(page.getByRole("heading", { name: "Final quiz" })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Quiz and Feedback" })).toBeVisible()
   })
 
   test("limits private reflection answers by characters and lines", async ({ page }) => {
@@ -1230,7 +1230,7 @@ test.describe("moderator toolkit", () => {
     await page.getByRole("button", { name: "Review answers" }).click()
     await expect(page.locator("fieldset")).toHaveCount(10)
     await expect(
-      page.getByRole("heading", { level: 1, name: "Final quiz" })
+      page.getByRole("heading", { level: 1, name: "Quiz and Feedback" })
     ).toBeFocused()
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
     const quizCompleteAlert = page
