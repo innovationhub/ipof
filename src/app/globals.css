@@ -377,6 +377,7 @@
   .app-primary-sidebar,
   .app-mobile-header,
   .certificate-actions,
+  .certificate-feedback,
   .quiz-page-heading {
     display: none !important;
   }

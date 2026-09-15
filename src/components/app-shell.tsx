@@ -39,7 +39,7 @@ const navItems = [
   { href: "/#topics", label: "Topics", icon: BookOpenIcon, activePrefix: "/modules" },
   { href: "/glossary", label: "Glossary", icon: BookOpenIcon },
   { href: "/resources", label: "Resources", icon: FileTextIcon },
-  { href: "/quiz", label: "Quiz", icon: HelpCircleIcon },
+  { href: "/quiz", label: "Quiz and Feedback", icon: HelpCircleIcon },
   { href: "/accessibility", label: "Accessibility", icon: InfoIcon },
   { href: "/about", label: "About", icon: InfoIcon },
 ]
