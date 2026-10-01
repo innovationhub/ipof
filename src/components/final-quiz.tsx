@@ -86,6 +86,20 @@ export function FinalQuizContent() {
   const resultRef = React.useRef<HTMLDivElement>(null)
   const certificateRef = React.useRef<HTMLElement>(null)
   const matchingFeedbackRef = React.useRef<HTMLDivElement>(null)
+  const [announcement, setAnnouncement] = React.useState("")
+
+  // Several quiz buttons remove themselves when pressed, so the screen reader has nothing
+  // to read. Announce what changed, clearing first so a repeated message is read again.
+  function announce(message: string) {
+    setAnnouncement("")
+    window.requestAnimationFrame(() => setAnnouncement(message))
+  }
+
+  function focusFirstOption(inputName: string) {
+    focusAfterUpdate(() =>
+      document.querySelector<HTMLInputElement>(`input[name="${inputName}"]`)
+    )
+  }
 
   const allMultipleChoiceSubmitted = finalQuizQuestions.every((question) =>
     submitted.has(question.id)
@@ -145,7 +159,9 @@ export function FinalQuizContent() {
     focusAfterUpdate(() => feedbackRefs.current[questionId])
   }
 
-  function retryQuestion(questionId: string) {
+  function retryQuestion(questionId: string, questionNumber: number) {
+    focusFirstOption(questionId)
+    announce(`Question ${questionNumber} cleared. Choose your answer again.`)
     setAnswers((current) => {
       const next = { ...current }
       delete next[questionId]
@@ -169,7 +185,34 @@ export function FinalQuizContent() {
     focusAfterUpdate(() => matchingFeedbackRef.current)
   }
 
+  function situationLetter(situationId: string) {
+    return String.fromCharCode(97 + finalQuizMatches.findIndex((match) => match.id === situationId))
+  }
+
+  function chooseMatch(situationId: string, answerId: string) {
+    const displacedSituationId = Object.entries(matchSelections).find(
+      ([otherSituationId, selectedAnswerId]) =>
+        otherSituationId !== situationId && selectedAnswerId === answerId
+    )?.[0]
+    setMatchSelections((current) => ({
+      ...Object.fromEntries(
+        Object.entries(current).filter(
+          ([otherSituationId, selectedAnswerId]) =>
+            otherSituationId === situationId || selectedAnswerId !== answerId
+        )
+      ),
+      [situationId]: answerId,
+    }))
+    if (displacedSituationId) {
+      announce(
+        `This response was removed from situation ${situationLetter(displacedSituationId)}. Choose a new response for it.`
+      )
+    }
+  }
+
   function retryMatching() {
+    focusFirstOption(`match-${finalQuizMatches[0].id}`)
+    announce(`Question ${totalQuestionCount} cleared. Choose your matches again.`)
     setMatchSelections({})
     setMatchingAttempts(0)
     setLastMatchingCorrect(0)
@@ -185,10 +228,8 @@ export function FinalQuizContent() {
     setMatchingFinished(false)
     beginQuizRetake(crypto.randomUUID())
     setReviewingCompletedAnswers(false)
-    window.scrollTo({
-      top: 0,
-      behavior: "auto",
-    })
+    focusQuizTopAfterUpdate()
+    announce("Quiz restarted. All answers have been cleared.")
   }
 
   const savedPassingAttempt =
@@ -219,9 +260,16 @@ export function FinalQuizContent() {
     beginQuizRetake(crypto.randomUUID())
   }, [progress.quizInProgress, progress.quizAttempt, passingAttempt, beginQuizRetake])
 
+  const liveRegion = (
+    <div aria-live="polite" aria-atomic="true" className="sr-only">
+      {announcement}
+    </div>
+  )
+
   if (passingAttempt) {
     return (
       <>
+        {liveRegion}
         <CompletionCertificate
           ref={certificateRef}
           attempt={passingAttempt}
@@ -237,6 +285,7 @@ export function FinalQuizContent() {
               ? () => {
                   setReviewingCompletedAnswers(true)
                   focusQuizTopAfterUpdate()
+                  announce("Showing your answers from your last attempt.")
                 }
               : undefined
           }
@@ -248,6 +297,7 @@ export function FinalQuizContent() {
 
   return (
     <div className="quiz-layout-grid gap-6">
+      {liveRegion}
       <section aria-label="Quiz questions">
         <div>
           {finalQuizQuestions.map((question, index) => {
@@ -274,20 +324,23 @@ export function FinalQuizContent() {
             )
 
             return (
+              // The legend is repeated by screen readers on every option, so it stays short and
+              // the question is given once through the visible heading and the description.
               <fieldset
                 key={question.id}
+                aria-describedby={`${question.id}-prompt ${question.id}-instruction`}
                 className="border-t py-7 first:border-t-0 first:pt-0"
               >
-                <legend className="max-w-prose px-1 font-semibold">
-                  {index + 1}. {question.prompt}
+                <legend className="sr-only">
+                  Question {index + 1} of {totalQuestionCount}
                 </legend>
+                <h2 id={`${question.id}-prompt`} className="max-w-prose px-1 font-semibold">
+                  {index + 1}. {question.prompt}
+                </h2>
                 <p id={`${question.id}-instruction`} className="mt-2 text-sm text-muted-foreground">
                   {multiple ? "Select all answers that apply." : "Select one answer."}
                 </p>
-                <div
-                  aria-describedby={`${question.id}-instruction`}
-                  className="mt-4 divide-y border-y"
-                >
+                <div className="mt-4 divide-y border-y">
                   {(optionOrder[question.id] ?? question.options).map((option) => (
                     <label
                       key={option.id}
@@ -330,14 +383,14 @@ export function FinalQuizContent() {
                         : "border-red-200 bg-red-50 text-red-950"
                     }`}
                   >
-                    <h2 className="flex items-center gap-2 font-semibold">
+                    <h3 className="flex items-center gap-2 font-semibold">
                       {correct ? (
                         <CheckCircle2Icon aria-hidden="true" className="size-5" />
                       ) : (
                         <XCircleIcon aria-hidden="true" className="size-5" />
                       )}
                       {correct ? "Correct" : "Not quite"}
-                    </h2>
+                    </h3>
                     {feedbackMessages.map((feedback) => (
                       <p key={feedback} className="mt-2 text-sm">{feedback}</p>
                     ))}
@@ -354,7 +407,7 @@ export function FinalQuizContent() {
                       type="button"
                       variant="outline"
                       className="mt-3"
-                      onClick={() => retryQuestion(question.id)}
+                      onClick={() => retryQuestion(question.id, index + 1)}
                     >
                       <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
                       Retry question
@@ -365,12 +418,20 @@ export function FinalQuizContent() {
             )
           })}
 
-          <fieldset className="border-t py-7">
-            <legend className="px-1 font-semibold">
-              10. Match each forum situation to the appropriate response
+          <fieldset
+            aria-describedby="final-quiz-matching-prompt final-quiz-matching-instruction"
+            className="border-t py-7"
+          >
+            <legend className="sr-only">
+              Question {totalQuestionCount} of {totalQuestionCount}
             </legend>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Choose one response for each situation. You have up to three attempts.
+            <h2 id="final-quiz-matching-prompt" className="px-1 font-semibold">
+              {totalQuestionCount}. Match each forum situation to the appropriate response
+            </h2>
+            <p id="final-quiz-matching-instruction" className="mt-2 text-sm text-muted-foreground">
+              Choose one response for each situation. Each response can only be used once, so
+              choosing a response already used for another situation removes it from that
+              situation. You have up to three attempts.
             </p>
             <div className="mt-4 grid gap-5">
               {finalQuizMatches.map((match, index) => (
@@ -379,45 +440,50 @@ export function FinalQuizContent() {
                   className="grid gap-3"
                   data-testid={`match-situation-${index + 1}`}
                 >
-                  <h2 id={`${match.id}-label`} className="text-sm font-semibold">
+                  <h3 id={`${match.id}-prompt`} className="text-sm font-semibold">
                     {String.fromCharCode(97 + index)}. {match.prompt}
-                  </h2>
+                  </h3>
                   <div
                     role="radiogroup"
-                    aria-labelledby={`${match.id}-label`}
+                    aria-label={`Responses for situation ${String.fromCharCode(97 + index)}`}
+                    aria-describedby={`${match.id}-prompt`}
                     className="grid gap-2"
                   >
-                    {matchAnswerOrder.map((answer) => (
-                      <label
-                        key={answer.id}
-                        className={`flex cursor-pointer items-start gap-3 rounded-lg border bg-card p-3 text-sm leading-6 transition-colors ${
-                          matchSelections[match.id] === answer.id
-                            ? "border-primary bg-primary/8"
-                            : "hover:bg-muted/70"
-                        } has-disabled:cursor-not-allowed has-disabled:opacity-55`}
-                      >
-                        <input
-                          type="radio"
-                          name={`match-${match.id}`}
-                          value={answer.id}
-                          checked={matchSelections[match.id] === answer.id}
-                          disabled={matchingFinished}
-                          onChange={() =>
-                            setMatchSelections((current) => ({
-                              ...Object.fromEntries(
-                                Object.entries(current).filter(
-                                  ([situationId, selectedAnswerId]) =>
-                                    situationId === match.id || selectedAnswerId !== answer.id
-                                )
-                              ),
-                              [match.id]: answer.id,
-                            }))
-                          }
-                          className="mt-1 size-4 shrink-0 accent-primary"
-                        />
-                        <span className="min-w-0">{answer.answer}</span>
-                      </label>
-                    ))}
+                    {matchAnswerOrder.map((answer) => {
+                      const usedForSituationId = Object.entries(matchSelections).find(
+                        ([otherSituationId, selectedAnswerId]) =>
+                          otherSituationId !== match.id && selectedAnswerId === answer.id
+                      )?.[0]
+                      return (
+                        <label
+                          key={answer.id}
+                          className={`flex cursor-pointer items-start gap-3 rounded-lg border bg-card p-3 text-sm leading-6 transition-colors ${
+                            matchSelections[match.id] === answer.id
+                              ? "border-primary bg-primary/8"
+                              : "hover:bg-muted/70"
+                          } has-disabled:cursor-not-allowed has-disabled:opacity-55`}
+                        >
+                          <input
+                            type="radio"
+                            name={`match-${match.id}`}
+                            value={answer.id}
+                            checked={matchSelections[match.id] === answer.id}
+                            disabled={matchingFinished}
+                            onChange={() => chooseMatch(match.id, answer.id)}
+                            className="mt-1 size-4 shrink-0 accent-primary"
+                          />
+                          <span className="min-w-0">
+                            {answer.answer}
+                            {usedForSituationId && !matchingFinished ? (
+                              <span className="sr-only">
+                                {" "}
+                                (currently used for situation {situationLetter(usedForSituationId)})
+                              </span>
+                            ) : null}
+                          </span>
+                        </label>
+                      )
+                    })}
                   </div>
                   {matchingFinished ? (
                     <span className="rounded-md bg-muted px-3 py-2 font-normal">
@@ -447,9 +513,9 @@ export function FinalQuizContent() {
                 aria-live="polite"
                 className="mt-4 rounded-lg border bg-muted p-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               >
-                <h2 className="font-semibold">
+                <h3 className="font-semibold">
                   {lastMatchingCorrect} of 3 matches correct
-                </h2>
+                </h3>
                 <p className="mt-1 text-sm">
                   Attempt {matchingAttempts} of {finalQuizMatchingMaxAttempts}.
                   {!matchingFinished ? " Change your selections and try again." : ""}

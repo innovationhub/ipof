@@ -283,6 +283,58 @@ test.describe("moderator toolkit", () => {
     ).toHaveAttribute("href", "mailto:digital.marcomms@berkshire.nhs.uk")
   })
 
+  test("skips to topic content or topic steps from a topic page", async ({ page, isMobile }) => {
+    test.skip(isMobile, "viewport widths are set explicitly below")
+
+    for (const viewport of [
+      { width: 1280, height: 1000 },
+      { width: 768, height: 900 },
+    ]) {
+      await page.setViewportSize(viewport)
+      await page.goto("/modules/topic-2-the-moderator-role/5")
+      const heading = page.getByRole("heading", { level: 1 })
+      await expect(heading).toBeVisible()
+
+      await page.keyboard.press("Tab")
+      const contentLink = page.getByRole("link", { name: "Skip to topic content" })
+      await expect(contentLink).toBeFocused()
+      await expect(page.getByRole("link", { name: "Skip to main content" })).toHaveCount(0)
+      await contentLink.press("Enter")
+      await expect(heading).toBeFocused()
+
+      await page.goto("/modules/topic-2-the-moderator-role/5")
+      await expect(heading).toBeVisible()
+      await page.keyboard.press("Tab")
+      await page.keyboard.press("Tab")
+      const stepsLink = page.getByRole("link", { name: "Skip to topic steps" })
+      await expect(stepsLink).toBeFocused()
+      await stepsLink.press("Enter")
+
+      if (viewport.width >= 1280) {
+        await expect(
+          page.getByRole("navigation", { name: "Topic 2: The Moderator Role steps" })
+        ).toBeFocused()
+      } else {
+        await expect(page.getByRole("button", { name: "Step completion" })).toBeFocused()
+      }
+    }
+  })
+
+  test("starts keyboard navigation at the skip links after clicking into a topic", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "desktop pointer navigation")
+
+    await page.goto("/")
+    await page.locator("main a[href*='/modules/']").first().click()
+    await expect(page).toHaveURL(/\/modules\//)
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+
+    await page.keyboard.press("Tab")
+    await expect(page.getByRole("link", { name: "Skip to topic content" })).toBeFocused()
+  })
+
   test("opens a module and persists local progress", async ({ page }) => {
     await page.goto("/modules/topic-1-overview")
 
@@ -475,6 +527,27 @@ test.describe("moderator toolkit", () => {
     await expect(
       page.getByText(/^(title|html|accordion|media|reflection)$/)
     ).toHaveCount(0)
+  })
+
+  test("announces the new page heading without the site name suffix", async ({ page }) => {
+    await page.goto("/")
+    await followMainNavigation(page, "Glossary")
+    await expect(page).toHaveURL(/\/glossary/)
+
+    await expect(page.getByTestId("route-announcer")).toHaveText(
+      (await page.getByRole("heading", { level: 1 }).innerText()).trim()
+    )
+    await expect(page.getByTestId("route-announcer")).not.toContainText("Moderator Training")
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          document
+            .querySelector("next-route-announcer")
+            ?.shadowRoot?.getElementById("__next-route-announcer__")
+            ?.getAttribute("aria-live")
+        )
+      )
+      .toBe("off")
   })
 
   test("resumes the exact saved step in a new browser page", async ({ page, context }) => {
@@ -1259,6 +1332,40 @@ test.describe("moderator toolkit", () => {
     await expect(page.locator("fieldset")).toHaveCount(10)
   })
 
+  test("keeps quiz group names short so options do not repeat the question", async ({ page }) => {
+    await page.goto("/quiz")
+
+    const firstQuestion = page.getByRole("group", { name: "Question 1 of 10" })
+    await expect(firstQuestion).toBeVisible()
+    await expect(firstQuestion).toHaveAccessibleDescription(/^1\. .+Select one answer\.$/)
+    await expect(firstQuestion.getByRole("heading", { level: 2 })).toHaveText(/^1\. /)
+
+    const matching = page.getByRole("group", { name: "Question 10 of 10" })
+    await expect(matching.getByRole("radiogroup", { name: "Responses for situation a" }))
+      .toHaveAccessibleDescription(/^a\. /)
+  })
+
+  test("announces quiz button results and keeps focus on the quiz", async ({ page }) => {
+    await page.goto("/quiz")
+
+    const firstQuestion = page.getByRole("group", { name: "Question 1 of 10" })
+    await firstQuestion.getByRole("radio").first().check()
+    await firstQuestion.getByRole("button", { name: "Check answer" }).click()
+    await firstQuestion.getByRole("button", { name: "Retry question" }).click()
+
+    await expect(firstQuestion.getByRole("radio").first()).toBeFocused()
+    const announcer = page.locator('[aria-live="polite"]').filter({
+      hasText: "Question 1 cleared. Choose your answer again.",
+    })
+    await expect(announcer).toHaveCount(1)
+
+    await page.getByRole("button", { name: "Restart whole quiz" }).click()
+    await expect(page.getByRole("heading", { level: 1, name: "Quiz and Feedback" })).toBeFocused()
+    await expect(
+      page.locator('[aria-live="polite"]').filter({ hasText: "Quiz restarted." })
+    ).toHaveCount(1)
+  })
+
   test("explains an incomplete answer on final quiz question 9", async ({ page }) => {
     await page.goto("/quiz")
 
@@ -1289,8 +1396,18 @@ test.describe("moderator toolkit", () => {
         .locator('[data-testid="match-situation-1"]')
         .getByRole("radio", { name: q10ResponseTextById.PG1723109857354 })
     ).toBeChecked()
+    await expect(
+      matching
+        .locator('[data-testid="match-situation-2"]')
+        .getByRole("radio", { name: q10ResponseTextById.PG1723109857354 })
+    ).toHaveAccessibleName(/\(currently used for situation a\)$/)
 
     await chooseQ10Match(matching, 1, "PG1723109857354")
+    await expect(
+      page.locator('[aria-live="polite"]').filter({
+        hasText: "This response was removed from situation a.",
+      })
+    ).toHaveCount(1)
 
     await expect(
       matching
