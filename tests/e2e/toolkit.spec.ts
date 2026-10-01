@@ -283,6 +283,58 @@ test.describe("moderator toolkit", () => {
     ).toHaveAttribute("href", "mailto:digital.marcomms@berkshire.nhs.uk")
   })
 
+  test("skips to topic content or topic steps from a topic page", async ({ page, isMobile }) => {
+    test.skip(isMobile, "viewport widths are set explicitly below")
+
+    for (const viewport of [
+      { width: 1280, height: 1000 },
+      { width: 768, height: 900 },
+    ]) {
+      await page.setViewportSize(viewport)
+      await page.goto("/modules/topic-2-the-moderator-role/5")
+      const heading = page.getByRole("heading", { level: 1 })
+      await expect(heading).toBeVisible()
+
+      await page.keyboard.press("Tab")
+      const contentLink = page.getByRole("link", { name: "Skip to topic content" })
+      await expect(contentLink).toBeFocused()
+      await expect(page.getByRole("link", { name: "Skip to main content" })).toHaveCount(0)
+      await contentLink.press("Enter")
+      await expect(heading).toBeFocused()
+
+      await page.goto("/modules/topic-2-the-moderator-role/5")
+      await expect(heading).toBeVisible()
+      await page.keyboard.press("Tab")
+      await page.keyboard.press("Tab")
+      const stepsLink = page.getByRole("link", { name: "Skip to topic steps" })
+      await expect(stepsLink).toBeFocused()
+      await stepsLink.press("Enter")
+
+      if (viewport.width >= 1280) {
+        await expect(
+          page.getByRole("navigation", { name: "Topic 2: The Moderator Role steps" })
+        ).toBeFocused()
+      } else {
+        await expect(page.getByRole("button", { name: "Step completion" })).toBeFocused()
+      }
+    }
+  })
+
+  test("starts keyboard navigation at the skip links after clicking into a topic", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "desktop pointer navigation")
+
+    await page.goto("/")
+    await page.locator("main a[href*='/modules/']").first().click()
+    await expect(page).toHaveURL(/\/modules\//)
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+
+    await page.keyboard.press("Tab")
+    await expect(page.getByRole("link", { name: "Skip to topic content" })).toBeFocused()
+  })
+
   test("opens a module and persists local progress", async ({ page }) => {
     await page.goto("/modules/topic-1-overview")
 

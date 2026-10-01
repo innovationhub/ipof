@@ -30,6 +30,20 @@ import { completedStepSet, modulePercent } from "@/lib/progress"
 import { glossaryHref } from "@/lib/navigation"
 import { cn } from "@/lib/utils"
 
+// Set when the learner moves between steps with Previous/Next or the step list, so the
+// next step's heading takes focus instead of the app shell resetting focus to the top.
+let headingFocusPending = false
+
+function requestHeadingFocus() {
+  headingFocusPending = true
+}
+
+function takeHeadingFocusRequest() {
+  const pending = headingFocusPending
+  headingFocusPending = false
+  return pending
+}
+
 // Bottom step nav: two equal-width buttons that grow taller when their label wraps.
 const stepNavButtonClass = "h-auto min-h-11 min-w-0 flex-1 basis-0 whitespace-normal py-2 text-center"
 import { withToolkitBasePath } from "@/lib/base-path"
@@ -70,7 +84,6 @@ export function ModuleReader({
   const topicLabel = module.menuTitle.match(/^Topic \d+/)?.[0] ?? module.menuTitle
   const emotionWheelStep = isEmotionWheelStep(step)
   const stepHeadingRef = React.useRef<HTMLHeadingElement>(null)
-  const previousStepIdRef = React.useRef(step.id)
   const stepNavCollapsed = progress.ui?.stepNavCollapsed ?? false
 
   React.useEffect(() => {
@@ -78,10 +91,9 @@ export function ModuleReader({
   }, [markLastStep, module.slug, step.id])
 
   React.useEffect(() => {
-    if (previousStepIdRef.current !== step.id) {
+    if (takeHeadingFocusRequest()) {
       stepHeadingRef.current?.focus({ preventScroll: true })
     }
-    previousStepIdRef.current = step.id
   }, [step.id])
 
   function stepHref(index: number) {
@@ -92,6 +104,7 @@ export function ModuleReader({
     const nextIndex = Math.min(Math.max(index, 0), module.steps.length - 1)
     const nextStep = module.steps[nextIndex]
     markLastStep(module.slug, nextStep.id)
+    requestHeadingFocus()
     router.push(stepHref(nextIndex))
   }
 
@@ -102,6 +115,7 @@ export function ModuleReader({
       return
     }
     if (nextModule) {
+      requestHeadingFocus()
       router.push(`/modules/${nextModule.slug}`)
       return
     }
@@ -147,7 +161,12 @@ export function ModuleReader({
             </p>
           </div>
 
-          <nav aria-label={`${module.title} steps`} className="overflow-y-auto p-4">
+          <nav
+            aria-label={`${module.title} steps`}
+            data-skip-target="topic-steps"
+            tabIndex={-1}
+            className="overflow-y-auto p-4 outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50"
+          >
             <ol className="flex flex-col gap-1">
               {module.steps.map((moduleStep, index) => {
                 const active = index === stepIndex
@@ -201,6 +220,7 @@ export function ModuleReader({
               size="sm"
               aria-expanded={false}
               aria-controls="module-step-nav"
+              data-skip-target="topic-steps"
               onClick={() => setUiPreference({ stepNavCollapsed: false })}
             >
               <PanelLeftOpenIcon data-icon="inline-start" />
@@ -231,12 +251,14 @@ export function ModuleReader({
               className="mt-3 w-full justify-between"
               aria-expanded={!stepNavCollapsed}
               aria-controls={`module-step-list-${module.slug}`}
+              data-skip-target="topic-steps"
               onClick={() => setUiPreference({ stepNavCollapsed: !stepNavCollapsed })}
             >
               Step completion
               <ChevronDownIcon className={cn("size-4 transition-transform", stepNavCollapsed && "-rotate-90")} />
             </Button>
             <ol
+              id={`module-step-list-${module.slug}`}
               aria-label={`${module.title} step completion status`}
               className="mt-3 max-h-72 overflow-y-auto rounded-lg border bg-background p-2"
               
@@ -316,7 +338,9 @@ export function ModuleReader({
                   <h1
                     ref={stepHeadingRef}
                     tabIndex={-1}
-                    className="mt-2 text-3xl font-bold leading-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-4xl"
+                    data-skip-target="topic-content"
+                    data-route-focus
+                    className="mt-2 scroll-mt-20 text-3xl font-bold leading-tight outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-4xl"
                   >
                     {step.title}
                   </h1>

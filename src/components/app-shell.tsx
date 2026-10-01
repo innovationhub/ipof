@@ -174,19 +174,71 @@ function SidebarContent({
   )
 }
 
+function focusSkipTarget(target: string) {
+  const candidates = document.querySelectorAll<HTMLElement>(`[data-skip-target="${target}"]`)
+  const visible = Array.from(candidates).find((element) => element.getClientRects().length > 0)
+  if (!visible) return false
+  visible.focus()
+  return true
+}
+
+function SkipLink({
+  href,
+  target,
+  children,
+}: {
+  href: string
+  target?: string
+  children: React.ReactNode
+}) {
+  return (
+    <a
+      href={href}
+      onClick={(event) => {
+        if (target && focusSkipTarget(target)) event.preventDefault()
+      }}
+      className="fixed top-3 left-3 z-50 -translate-y-24 rounded-lg bg-foreground px-4 py-3 font-semibold text-background shadow-lg focus-visible:translate-y-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring"
+    >
+      {children}
+    </a>
+  )
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname()
   const { isLoaded, progress, storageMessage, storageStatus, setUiPreference } = useCourseProgress()
   const sidebarCollapsed = isLoaded && (progress.ui?.sidebarCollapsed ?? false)
   const [navigationOpen, setNavigationOpen] = useState(false)
+  const onTopicPage = pathname.startsWith("/modules/")
+  const routeStartRef = React.useRef<HTMLDivElement>(null)
+  const previousPathnameRef = React.useRef(pathname)
+
+  // Client-side navigation keeps the browser's Tab position where the user clicked.
+  // Reset it to the top so the next Tab reaches the skip links, unless the new page
+  // has already moved focus somewhere deliberate (marked with data-route-focus).
+  useEffect(() => {
+    if (previousPathnameRef.current === pathname) return
+    previousPathnameRef.current = pathname
+    const active = document.activeElement
+    if (active instanceof HTMLElement && active.dataset.routeFocus !== undefined) return
+    routeStartRef.current?.focus({ preventScroll: true })
+  }, [pathname])
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
-      <a
-        href="#main-content"
-        className="fixed top-3 left-3 z-50 -translate-y-24 rounded-lg bg-foreground px-4 py-3 font-semibold text-background shadow-lg focus-visible:translate-y-0 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring"
-      >
-        Skip to main content
-      </a>
+      <div ref={routeStartRef} tabIndex={-1} className="outline-none" />
+      {onTopicPage ? (
+        <>
+          <SkipLink href="#main-content" target="topic-content">
+            Skip to topic content
+          </SkipLink>
+          <SkipLink href="#main-content" target="topic-steps">
+            Skip to topic steps
+          </SkipLink>
+        </>
+      ) : (
+        <SkipLink href="#main-content">Skip to main content</SkipLink>
+      )}
       <aside
         id="primary-navigation"
         aria-label="Primary navigation"
