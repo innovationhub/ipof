@@ -1332,6 +1332,19 @@ test.describe("moderator toolkit", () => {
     await expect(page.locator("fieldset")).toHaveCount(10)
   })
 
+  test("keeps quiz group names short so options do not repeat the question", async ({ page }) => {
+    await page.goto("/quiz")
+
+    const firstQuestion = page.getByRole("group", { name: "Question 1 of 10" })
+    await expect(firstQuestion).toBeVisible()
+    await expect(firstQuestion).toHaveAccessibleDescription(/^1\. .+Select one answer\.$/)
+    await expect(firstQuestion.getByRole("heading", { level: 2 })).toHaveText(/^1\. /)
+
+    const matching = page.getByRole("group", { name: "Question 10 of 10" })
+    await expect(matching.getByRole("radiogroup", { name: "Responses for situation a" }))
+      .toHaveAccessibleDescription(/^a\. /)
+  })
+
   test("explains an incomplete answer on final quiz question 9", async ({ page }) => {
     await page.goto("/quiz")
 

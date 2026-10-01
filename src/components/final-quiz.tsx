@@ -274,20 +274,23 @@ export function FinalQuizContent() {
             )
 
             return (
+              // The legend is repeated by screen readers on every option, so it stays short and
+              // the question is given once through the visible heading and the description.
               <fieldset
                 key={question.id}
+                aria-describedby={`${question.id}-prompt ${question.id}-instruction`}
                 className="border-t py-7 first:border-t-0 first:pt-0"
               >
-                <legend className="max-w-prose px-1 font-semibold">
-                  {index + 1}. {question.prompt}
+                <legend className="sr-only">
+                  Question {index + 1} of {totalQuestionCount}
                 </legend>
+                <h2 id={`${question.id}-prompt`} className="max-w-prose px-1 font-semibold">
+                  {index + 1}. {question.prompt}
+                </h2>
                 <p id={`${question.id}-instruction`} className="mt-2 text-sm text-muted-foreground">
                   {multiple ? "Select all answers that apply." : "Select one answer."}
                 </p>
-                <div
-                  aria-describedby={`${question.id}-instruction`}
-                  className="mt-4 divide-y border-y"
-                >
+                <div className="mt-4 divide-y border-y">
                   {(optionOrder[question.id] ?? question.options).map((option) => (
                     <label
                       key={option.id}
@@ -330,14 +333,14 @@ export function FinalQuizContent() {
                         : "border-red-200 bg-red-50 text-red-950"
                     }`}
                   >
-                    <h2 className="flex items-center gap-2 font-semibold">
+                    <h3 className="flex items-center gap-2 font-semibold">
                       {correct ? (
                         <CheckCircle2Icon aria-hidden="true" className="size-5" />
                       ) : (
                         <XCircleIcon aria-hidden="true" className="size-5" />
                       )}
                       {correct ? "Correct" : "Not quite"}
-                    </h2>
+                    </h3>
                     {feedbackMessages.map((feedback) => (
                       <p key={feedback} className="mt-2 text-sm">{feedback}</p>
                     ))}
@@ -365,11 +368,17 @@ export function FinalQuizContent() {
             )
           })}
 
-          <fieldset className="border-t py-7">
-            <legend className="px-1 font-semibold">
-              10. Match each forum situation to the appropriate response
+          <fieldset
+            aria-describedby="final-quiz-matching-prompt final-quiz-matching-instruction"
+            className="border-t py-7"
+          >
+            <legend className="sr-only">
+              Question {totalQuestionCount} of {totalQuestionCount}
             </legend>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <h2 id="final-quiz-matching-prompt" className="px-1 font-semibold">
+              {totalQuestionCount}. Match each forum situation to the appropriate response
+            </h2>
+            <p id="final-quiz-matching-instruction" className="mt-2 text-sm text-muted-foreground">
               Choose one response for each situation. You have up to three attempts.
             </p>
             <div className="mt-4 grid gap-5">
@@ -379,12 +388,13 @@ export function FinalQuizContent() {
                   className="grid gap-3"
                   data-testid={`match-situation-${index + 1}`}
                 >
-                  <h2 id={`${match.id}-label`} className="text-sm font-semibold">
+                  <h3 id={`${match.id}-prompt`} className="text-sm font-semibold">
                     {String.fromCharCode(97 + index)}. {match.prompt}
-                  </h2>
+                  </h3>
                   <div
                     role="radiogroup"
-                    aria-labelledby={`${match.id}-label`}
+                    aria-label={`Responses for situation ${String.fromCharCode(97 + index)}`}
+                    aria-describedby={`${match.id}-prompt`}
                     className="grid gap-2"
                   >
                     {matchAnswerOrder.map((answer) => (
@@ -447,9 +457,9 @@ export function FinalQuizContent() {
                 aria-live="polite"
                 className="mt-4 rounded-lg border bg-muted p-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               >
-                <h2 className="font-semibold">
+                <h3 className="font-semibold">
                   {lastMatchingCorrect} of 3 matches correct
-                </h2>
+                </h3>
                 <p className="mt-1 text-sm">
                   Attempt {matchingAttempts} of {finalQuizMatchingMaxAttempts}.
                   {!matchingFinished ? " Change your selections and try again." : ""}
