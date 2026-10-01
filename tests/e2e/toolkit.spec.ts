@@ -529,6 +529,27 @@ test.describe("moderator toolkit", () => {
     ).toHaveCount(0)
   })
 
+  test("announces the new page heading without the site name suffix", async ({ page }) => {
+    await page.goto("/")
+    await followMainNavigation(page, "Glossary")
+    await expect(page).toHaveURL(/\/glossary/)
+
+    await expect(page.getByTestId("route-announcer")).toHaveText(
+      (await page.getByRole("heading", { level: 1 }).innerText()).trim()
+    )
+    await expect(page.getByTestId("route-announcer")).not.toContainText("Moderator Training")
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          document
+            .querySelector("next-route-announcer")
+            ?.shadowRoot?.getElementById("__next-route-announcer__")
+            ?.getAttribute("aria-live")
+        )
+      )
+      .toBe("off")
+  })
+
   test("resumes the exact saved step in a new browser page", async ({ page, context }) => {
     await page.goto("/modules/topic-1-overview/3")
     await expect

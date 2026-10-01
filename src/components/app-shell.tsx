@@ -204,6 +204,18 @@ function SkipLink({
   )
 }
 
+// Next.js announces document.title on every route change, which repeats the
+// "| Moderator Training" suffix after each heading. The shell announces the page H1
+// instead, so the built-in announcer is muted.
+function muteNextRouteAnnouncer() {
+  const announcer = document
+    .querySelector("next-route-announcer")
+    ?.shadowRoot?.getElementById("__next-route-announcer__")
+  if (!announcer) return
+  announcer.setAttribute("aria-live", "off")
+  announcer.removeAttribute("role")
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const { isLoaded, progress, storageMessage, storageStatus, setUiPreference } = useCourseProgress()
@@ -212,6 +224,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const onTopicPage = pathname.startsWith("/modules/")
   const routeStartRef = React.useRef<HTMLDivElement>(null)
   const previousPathnameRef = React.useRef(pathname)
+  const [routeAnnouncement, setRouteAnnouncement] = useState("")
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(muteNextRouteAnnouncer)
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
 
   // Client-side navigation keeps the browser's Tab position where the user clicked.
   // Reset it to the top so the next Tab reaches the skip links, unless the new page
@@ -219,14 +237,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (previousPathnameRef.current === pathname) return
     previousPathnameRef.current = pathname
+    muteNextRouteAnnouncer()
     const active = document.activeElement
-    if (active instanceof HTMLElement && active.dataset.routeFocus !== undefined) return
-    routeStartRef.current?.focus({ preventScroll: true })
+    // A focused heading is read out by the screen reader, so it needs no announcement.
+    const headingFocused =
+      active instanceof HTMLElement && active.dataset.routeFocus !== undefined
+    if (!headingFocused) routeStartRef.current?.focus({ preventScroll: true })
+    window.requestAnimationFrame(() => {
+      const heading = document.querySelector<HTMLElement>("#main-content h1")
+      setRouteAnnouncement(headingFocused ? "" : (heading?.innerText.trim() ?? ""))
+    })
   }, [pathname])
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
       <div ref={routeStartRef} tabIndex={-1} className="outline-none" />
+      <div aria-live="polite" aria-atomic="true" data-testid="route-announcer" className="sr-only">
+        {routeAnnouncement}
+      </div>
       {onTopicPage ? (
         <>
           <SkipLink href="#main-content" target="topic-content">
