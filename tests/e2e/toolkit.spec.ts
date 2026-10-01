@@ -1345,6 +1345,27 @@ test.describe("moderator toolkit", () => {
       .toHaveAccessibleDescription(/^a\. /)
   })
 
+  test("announces quiz button results and keeps focus on the quiz", async ({ page }) => {
+    await page.goto("/quiz")
+
+    const firstQuestion = page.getByRole("group", { name: "Question 1 of 10" })
+    await firstQuestion.getByRole("radio").first().check()
+    await firstQuestion.getByRole("button", { name: "Check answer" }).click()
+    await firstQuestion.getByRole("button", { name: "Retry question" }).click()
+
+    await expect(firstQuestion.getByRole("radio").first()).toBeFocused()
+    const announcer = page.locator('[aria-live="polite"]').filter({
+      hasText: "Question 1 cleared. Choose your answer again.",
+    })
+    await expect(announcer).toHaveCount(1)
+
+    await page.getByRole("button", { name: "Restart whole quiz" }).click()
+    await expect(page.getByRole("heading", { level: 1, name: "Quiz and Feedback" })).toBeFocused()
+    await expect(
+      page.locator('[aria-live="polite"]').filter({ hasText: "Quiz restarted." })
+    ).toHaveCount(1)
+  })
+
   test("explains an incomplete answer on final quiz question 9", async ({ page }) => {
     await page.goto("/quiz")
 

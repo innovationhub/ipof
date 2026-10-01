@@ -86,6 +86,20 @@ export function FinalQuizContent() {
   const resultRef = React.useRef<HTMLDivElement>(null)
   const certificateRef = React.useRef<HTMLElement>(null)
   const matchingFeedbackRef = React.useRef<HTMLDivElement>(null)
+  const [announcement, setAnnouncement] = React.useState("")
+
+  // Several quiz buttons remove themselves when pressed, so the screen reader has nothing
+  // to read. Announce what changed, clearing first so a repeated message is read again.
+  function announce(message: string) {
+    setAnnouncement("")
+    window.requestAnimationFrame(() => setAnnouncement(message))
+  }
+
+  function focusFirstOption(inputName: string) {
+    focusAfterUpdate(() =>
+      document.querySelector<HTMLInputElement>(`input[name="${inputName}"]`)
+    )
+  }
 
   const allMultipleChoiceSubmitted = finalQuizQuestions.every((question) =>
     submitted.has(question.id)
@@ -145,7 +159,9 @@ export function FinalQuizContent() {
     focusAfterUpdate(() => feedbackRefs.current[questionId])
   }
 
-  function retryQuestion(questionId: string) {
+  function retryQuestion(questionId: string, questionNumber: number) {
+    focusFirstOption(questionId)
+    announce(`Question ${questionNumber} cleared. Choose your answer again.`)
     setAnswers((current) => {
       const next = { ...current }
       delete next[questionId]
@@ -170,6 +186,8 @@ export function FinalQuizContent() {
   }
 
   function retryMatching() {
+    focusFirstOption(`match-${finalQuizMatches[0].id}`)
+    announce(`Question ${totalQuestionCount} cleared. Choose your matches again.`)
     setMatchSelections({})
     setMatchingAttempts(0)
     setLastMatchingCorrect(0)
@@ -185,10 +203,8 @@ export function FinalQuizContent() {
     setMatchingFinished(false)
     beginQuizRetake(crypto.randomUUID())
     setReviewingCompletedAnswers(false)
-    window.scrollTo({
-      top: 0,
-      behavior: "auto",
-    })
+    focusQuizTopAfterUpdate()
+    announce("Quiz restarted. All answers have been cleared.")
   }
 
   const savedPassingAttempt =
@@ -219,9 +235,16 @@ export function FinalQuizContent() {
     beginQuizRetake(crypto.randomUUID())
   }, [progress.quizInProgress, progress.quizAttempt, passingAttempt, beginQuizRetake])
 
+  const liveRegion = (
+    <div aria-live="polite" aria-atomic="true" className="sr-only">
+      {announcement}
+    </div>
+  )
+
   if (passingAttempt) {
     return (
       <>
+        {liveRegion}
         <CompletionCertificate
           ref={certificateRef}
           attempt={passingAttempt}
@@ -237,6 +260,7 @@ export function FinalQuizContent() {
               ? () => {
                   setReviewingCompletedAnswers(true)
                   focusQuizTopAfterUpdate()
+                  announce("Showing your answers from your last attempt.")
                 }
               : undefined
           }
@@ -248,6 +272,7 @@ export function FinalQuizContent() {
 
   return (
     <div className="quiz-layout-grid gap-6">
+      {liveRegion}
       <section aria-label="Quiz questions">
         <div>
           {finalQuizQuestions.map((question, index) => {
@@ -357,7 +382,7 @@ export function FinalQuizContent() {
                       type="button"
                       variant="outline"
                       className="mt-3"
-                      onClick={() => retryQuestion(question.id)}
+                      onClick={() => retryQuestion(question.id, index + 1)}
                     >
                       <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
                       Retry question
