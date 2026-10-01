@@ -1396,8 +1396,18 @@ test.describe("moderator toolkit", () => {
         .locator('[data-testid="match-situation-1"]')
         .getByRole("radio", { name: q10ResponseTextById.PG1723109857354 })
     ).toBeChecked()
+    await expect(
+      matching
+        .locator('[data-testid="match-situation-2"]')
+        .getByRole("radio", { name: q10ResponseTextById.PG1723109857354 })
+    ).toHaveAccessibleName(/\(currently used for situation a\)$/)
 
     await chooseQ10Match(matching, 1, "PG1723109857354")
+    await expect(
+      page.locator('[aria-live="polite"]').filter({
+        hasText: "This response was removed from situation a.",
+      })
+    ).toHaveCount(1)
 
     await expect(
       matching

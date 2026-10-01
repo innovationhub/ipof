@@ -185,6 +185,31 @@ export function FinalQuizContent() {
     focusAfterUpdate(() => matchingFeedbackRef.current)
   }
 
+  function situationLetter(situationId: string) {
+    return String.fromCharCode(97 + finalQuizMatches.findIndex((match) => match.id === situationId))
+  }
+
+  function chooseMatch(situationId: string, answerId: string) {
+    const displacedSituationId = Object.entries(matchSelections).find(
+      ([otherSituationId, selectedAnswerId]) =>
+        otherSituationId !== situationId && selectedAnswerId === answerId
+    )?.[0]
+    setMatchSelections((current) => ({
+      ...Object.fromEntries(
+        Object.entries(current).filter(
+          ([otherSituationId, selectedAnswerId]) =>
+            otherSituationId === situationId || selectedAnswerId !== answerId
+        )
+      ),
+      [situationId]: answerId,
+    }))
+    if (displacedSituationId) {
+      announce(
+        `This response was removed from situation ${situationLetter(displacedSituationId)}. Choose a new response for it.`
+      )
+    }
+  }
+
   function retryMatching() {
     focusFirstOption(`match-${finalQuizMatches[0].id}`)
     announce(`Question ${totalQuestionCount} cleared. Choose your matches again.`)
@@ -404,7 +429,9 @@ export function FinalQuizContent() {
               {totalQuestionCount}. Match each forum situation to the appropriate response
             </h2>
             <p id="final-quiz-matching-instruction" className="mt-2 text-sm text-muted-foreground">
-              Choose one response for each situation. You have up to three attempts.
+              Choose one response for each situation. Each response can only be used once, so
+              choosing a response already used for another situation removes it from that
+              situation. You have up to three attempts.
             </p>
             <div className="mt-4 grid gap-5">
               {finalQuizMatches.map((match, index) => (
@@ -422,37 +449,41 @@ export function FinalQuizContent() {
                     aria-describedby={`${match.id}-prompt`}
                     className="grid gap-2"
                   >
-                    {matchAnswerOrder.map((answer) => (
-                      <label
-                        key={answer.id}
-                        className={`flex cursor-pointer items-start gap-3 rounded-lg border bg-card p-3 text-sm leading-6 transition-colors ${
-                          matchSelections[match.id] === answer.id
-                            ? "border-primary bg-primary/8"
-                            : "hover:bg-muted/70"
-                        } has-disabled:cursor-not-allowed has-disabled:opacity-55`}
-                      >
-                        <input
-                          type="radio"
-                          name={`match-${match.id}`}
-                          value={answer.id}
-                          checked={matchSelections[match.id] === answer.id}
-                          disabled={matchingFinished}
-                          onChange={() =>
-                            setMatchSelections((current) => ({
-                              ...Object.fromEntries(
-                                Object.entries(current).filter(
-                                  ([situationId, selectedAnswerId]) =>
-                                    situationId === match.id || selectedAnswerId !== answer.id
-                                )
-                              ),
-                              [match.id]: answer.id,
-                            }))
-                          }
-                          className="mt-1 size-4 shrink-0 accent-primary"
-                        />
-                        <span className="min-w-0">{answer.answer}</span>
-                      </label>
-                    ))}
+                    {matchAnswerOrder.map((answer) => {
+                      const usedForSituationId = Object.entries(matchSelections).find(
+                        ([otherSituationId, selectedAnswerId]) =>
+                          otherSituationId !== match.id && selectedAnswerId === answer.id
+                      )?.[0]
+                      return (
+                        <label
+                          key={answer.id}
+                          className={`flex cursor-pointer items-start gap-3 rounded-lg border bg-card p-3 text-sm leading-6 transition-colors ${
+                            matchSelections[match.id] === answer.id
+                              ? "border-primary bg-primary/8"
+                              : "hover:bg-muted/70"
+                          } has-disabled:cursor-not-allowed has-disabled:opacity-55`}
+                        >
+                          <input
+                            type="radio"
+                            name={`match-${match.id}`}
+                            value={answer.id}
+                            checked={matchSelections[match.id] === answer.id}
+                            disabled={matchingFinished}
+                            onChange={() => chooseMatch(match.id, answer.id)}
+                            className="mt-1 size-4 shrink-0 accent-primary"
+                          />
+                          <span className="min-w-0">
+                            {answer.answer}
+                            {usedForSituationId && !matchingFinished ? (
+                              <span className="sr-only">
+                                {" "}
+                                (currently used for situation {situationLetter(usedForSituationId)})
+                              </span>
+                            ) : null}
+                          </span>
+                        </label>
+                      )
+                    })}
                   </div>
                   {matchingFinished ? (
                     <span className="rounded-md bg-muted px-3 py-2 font-normal">
