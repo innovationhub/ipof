@@ -199,7 +199,7 @@ export function Dashboard() {
               Self-paced learning toolkit
             </p>
             <h1 className="max-w-4xl text-2xl font-bold leading-tight text-foreground sm:text-3xl">
-              Mental Health Forum Moderator Training
+              Mental Health Forum Moderator Toolkit
             </h1>
             <p className="mt-3 max-w-2xl text-base leading-7 text-muted-foreground">
               Work through ten short topics, including the course summary and final

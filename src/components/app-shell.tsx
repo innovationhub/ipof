@@ -96,7 +96,7 @@ function SidebarContent({
           />
 
         <div>
-          <p className="text-lg font-semibold leading-6">Moderator Training</p>
+          <p className="text-lg font-semibold leading-6">Moderator Toolkit</p>
         </div>
       </div>
 
