@@ -28,6 +28,34 @@ const parser = new XMLParser({
   trimValues: false,
 })
 
+const QUESTION_MODE_OVERRIDES = {
+  PG1723122651256: "multiple",
+}
+
+const QUESTION_OPTION_OVERRIDES = {
+  PG1723123085714: {
+    correct: true,
+    feedback:
+      "A challenging situation may be an instance where there is unacceptable use or behaviour on a forum, such as posting messages which are against forum rules.",
+  },
+  PG1723123088690: {
+    correct: true,
+    feedback:
+      "Technical issues can cause distress or frustration, it would typically need resolving by technical staff rather than moderators, but it can be challenging for moderators who know users are waiting.",
+  },
+  PG1723123091448: {
+    correct: true,
+    feedback: "Listening to difficulties that users are experiencing can be challenging.",
+  },
+  PG1724748519572: {
+    correct: false,
+    feedback:
+      "Moderators should never give medical advice to a forum user experiencing a health problem as this is not their role",
+  },
+}
+
+const appliedQuestionOverrides = new Set()
+
 const STEP_TITLE_OVERRIDES = {
   PG1709112511105: "Topic 5: What the research says",
   PG1709550999170: "Topic 4: Mental Health on Online Forums - Self-reflection: Emotions wheel",
@@ -407,12 +435,19 @@ function quizQuestions(node) {
       const questionFeedback = cleanText(attr(value, "feedback"))
       const options = children(value)
         .filter((child) => /option|answer/i.test(nodeType(child) ?? ""))
-        .map((child, index) => ({
-          id: attr(child, "linkID") || `${attr(value, "linkID")}-option-${index + 1}`,
-          label: cleanText(attr(child, "text") || attr(child, "name")),
-          feedback: cleanText(attr(child, "feedback")) || questionFeedback,
-          correct: attr(child, "correct") === "true",
-        }))
+        .map((child, index) => {
+          const optionId =
+            attr(child, "linkID") || `${attr(value, "linkID")}-option-${index + 1}`
+          const override = QUESTION_OPTION_OVERRIDES[optionId]
+          if (override) appliedQuestionOverrides.add(optionId)
+          return {
+            id: optionId,
+            label: cleanText(attr(child, "text") || attr(child, "name")),
+            feedback:
+              override?.feedback ?? (cleanText(attr(child, "feedback")) || questionFeedback),
+            correct: override ? override.correct : attr(child, "correct") === "true",
+          }
+        })
         .filter((option) => option.label)
       const prompt = cleanText(
         attr(value, "prompt") || attr(value, "question") || attr(value, "text") || attr(value, "name")
@@ -421,13 +456,19 @@ function quizQuestions(node) {
         ""
       )
       if (prompt || options.length) {
+        const questionId =
+          attr(value, "linkID") || `${attr(node, "linkID")}-question-${questions.length + 1}`
+        const modeOverride = QUESTION_MODE_OVERRIDES[questionId]
+        if (modeOverride) appliedQuestionOverrides.add(questionId)
         questions.push({
-          id: attr(value, "linkID") || `${attr(node, "linkID")}-question-${questions.length + 1}`,
+          id: questionId,
           prompt: prompt || `Question ${questions.length + 1}`,
-          mode: /multiple/i.test(attr(value, "type")) ? "multiple" : "single",
+          mode:
+            modeOverride ?? (/multiple/i.test(attr(value, "type")) ? "multiple" : "single"),
           options,
         })
       }
+      
     }
     for (const key of Object.keys(value)) {
       if (key !== ":@") visit(value[key])
@@ -1072,6 +1113,14 @@ const unusedStepTitles = Object.keys(STEP_TITLE_OVERRIDES).filter(
 )
 if (unusedStepTitles.length) {
   throw new Error(`Unused step title overrides: ${unusedStepTitles.join(", ")}`)
+}
+
+const unusedQuestionOverrides = [
+  ...Object.keys(QUESTION_MODE_OVERRIDES),
+  ...Object.keys(QUESTION_OPTION_OVERRIDES),
+].filter((id) => !appliedQuestionOverrides.has(id))
+if (unusedQuestionOverrides.length) {
+  throw new Error(`Unused question overrides: ${unusedQuestionOverrides.join(", ")}`)
 }
 
 verifyGeneratedSteps(course.modules)

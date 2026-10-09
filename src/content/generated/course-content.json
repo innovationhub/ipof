@@ -2113,7 +2113,7 @@
           {
             "id": "PG1723122651256",
             "prompt": "Which of the following is a common challenging situation a moderator may face on their forum?",
-            "mode": "single",
+            "mode": "multiple",
             "options": [
               {
                 "id": "PG1723123085714",
@@ -2124,19 +2124,19 @@
               {
                 "id": "PG1723123088690",
                 "label": "Technical issues with a forum site.",
-                "feedback": "Whilst technical issues can cause distress or frustration, it would typically need resolving by technical staff rather than moderators. You can choose another option.",
-                "correct": false
+                "feedback": "Technical issues can cause distress or frustration, it would typically need resolving by technical staff rather than moderators, but it can be challenging for moderators who know users are waiting.",
+                "correct": true
               },
               {
                 "id": "PG1723123091448",
                 "label": "Listening to others on forums and giving support.",
-                "feedback": "Rather than a challenging situation, this is a common example of good use of a forum. You can choose another option.",
-                "correct": false
+                "feedback": "Listening to difficulties that users are experiencing can be challenging.",
+                "correct": true
               },
               {
                 "id": "PG1724748519572",
                 "label": "Providing medical advice to a forum user experiencing a health problem.",
-                "feedback": "Moderators should only provide support that is consistent with their specific roles and responsibilities, which typically does not extend to the provision of medical advice. You can choose another option.",
+                "feedback": "Moderators should never give medical advice to a forum user experiencing a health problem as this is not their role",
                 "correct": false
               }
             ]
