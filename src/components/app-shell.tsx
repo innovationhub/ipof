@@ -12,6 +12,7 @@ import {
   InfoIcon,
   LockKeyholeIcon,
   MenuIcon,
+  MessageSquareIcon,
   PanelLeftCloseIcon,
   PanelLeftOpenIcon,
 } from "lucide-react"
@@ -42,6 +43,7 @@ const navItems = [
   { href: "/quiz", label: "Quiz and Feedback", icon: HelpCircleIcon },
   { href: "/accessibility", label: "Accessibility", icon: InfoIcon },
   { href: "/about", label: "About", icon: InfoIcon },
+  { href: "/feedback", label: "Feedback", icon: MessageSquareIcon },
 ]
 
 function SidebarContent({
