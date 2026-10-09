@@ -35,6 +35,7 @@ const STEP_TITLE_OVERRIDES = {
   PG1715942280887: "Topic 6: Managing Risk - Introduction",
   PG1716299095291: "Topic 7: Managing Challenging Situations - Examples",
   PG1716376031356: "Topic 8: Encouraging Activity - Introduction",
+  PG1728291485527: "Topic 8: Animation",
   PG1696932682988: "Topic 9: Ongoing Learning - Introduction",
   PG1696931193139: "Topic 9: Ongoing Learning - Maintaining wellbeing",
   PG1717668401586: "Topic 9: Ongoing Learning - Self-reflection: Animation",
