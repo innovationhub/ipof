@@ -259,7 +259,7 @@ describe("generated course content", () => {
       "single",
       "single",
       "single",
-      "single",
+      "multiple",
       "single",
       "single",
       "single",
