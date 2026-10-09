@@ -93,22 +93,6 @@ export const CompletionCertificate = React.forwardRef<
         </div>
       </section>
 
-      <p className="certificate-feedback mx-auto mt-6 max-w-2xl rounded-lg border bg-muted p-4 text-center text-sm leading-6">
-        We would love to hear any feedback you have about the moderator toolkit. Please complete{" "}
-        <a
-          href={FEEDBACK_FORM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline underline-offset-4"
-        >
-          the feedback form here
-        </a>{" "}
-        or email us:{" "}
-        <a href={`mailto:${FEEDBACK_EMAIL}`} className="underline underline-offset-4">
-          {FEEDBACK_EMAIL}
-        </a>
-      </p>
-
       <div className="certificate-actions mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
         <Button
           type="button"
