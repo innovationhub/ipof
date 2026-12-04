@@ -6284,13 +6284,6 @@
       "version": "0.30.21",
       "purl": "pkg:npm/magic-string@0.30.21",
       "bom-ref": "pkg:npm/magic-string@0.30.21",
-      "scope": "excluded",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        }
-      ],
       "externalReferences": [
         {
           "type": "distribution",
@@ -7752,13 +7745,6 @@
       "version": "1.0.9",
       "purl": "pkg:npm/%40types/estree@1.0.9",
       "bom-ref": "pkg:npm/%40types/estree@1.0.9",
-      "scope": "excluded",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        }
-      ],
       "group": "@types",
       "externalReferences": [
         {
@@ -12913,6 +12899,25 @@
     },
     {
       "type": "library",
+      "name": "semver",
+      "version": "7.8.6",
+      "purl": "pkg:npm/semver@7.8.6",
+      "bom-ref": "pkg:npm/semver@7.8.6",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f65a52494e0c972de6aedaeec0bb3578b2bafa0cdbcea78117044d8c88c4fbd2ee0e959d61cb6b4254377a3d489608bb8249e9b134673e82cff03a421ea1c827"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "ts-api-utils",
       "version": "2.5.0",
       "purl": "pkg:npm/ts-api-utils@2.5.0",
@@ -14932,13 +14937,6 @@
       "version": "2.3.3",
       "purl": "pkg:npm/fsevents@2.3.3",
       "bom-ref": "pkg:npm/fsevents@2.3.3",
-      "scope": "excluded",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        }
-      ],
       "externalReferences": [
         {
           "type": "distribution",
@@ -15144,6 +15142,1650 @@
             {
               "alg": "SHA-512",
               "content": "3e9e864b018ffcdacf22bc551402243907b2c3c9457a73878a34169144eb0efac5e002eaca53f60bf28291e4bd76950cdcabd84508676b9bedec82fde7e650f7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nextjs",
+      "version": "11.23.0",
+      "purl": "pkg:npm/%40sentry/nextjs@11.23.0",
+      "bom-ref": "pkg:npm/%40sentry/nextjs@11.23.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/nextjs/-/nextjs-11.23.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "5b29a772d591dd9fb58e247bc8ac25838bceaaab8c9c148c40ccd3427fb2b631e9b12951141f4c2720d44ae20391fba2909473b9d8d64c3ba16339908891cf52"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "api",
+      "version": "1.10.0",
+      "purl": "pkg:npm/%40opentelemetry/api@1.10.0",
+      "bom-ref": "pkg:npm/%40opentelemetry/api@1.10.0",
+      "group": "@opentelemetry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@opentelemetry/api/-/api-1.10.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "94c9327acf221eb1be9a4e961fb5fbd0c7422c8d914b41703416353f243c51e99a8a31369b99afe40d0d8b2dc7b5b61316b82450442314c5e64809368500ee3d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "plugin-commonjs",
+      "version": "28.0.1",
+      "purl": "pkg:npm/%40rollup/plugin-commonjs@28.0.1",
+      "bom-ref": "pkg:npm/%40rollup/plugin-commonjs@28.0.1",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/plugin-commonjs/-/plugin-commonjs-28.0.1.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "fad35676558a6e90775a004dee28e3624abd5f9ba18e672fca312086de0d987e5f014fbecdf433009eb0ba62d2f9d35cbf011984ac7667eb2463c9bbbf4c0648"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pluginutils",
+      "version": "5.6.0",
+      "purl": "pkg:npm/%40rollup/pluginutils@5.6.0",
+      "bom-ref": "pkg:npm/%40rollup/pluginutils@5.6.0",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/pluginutils/-/pluginutils-5.6.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "b07188c42bb27546ddd91af77a0e5342a5d2200e468bb7ac682d13fafd56af89f68db24c5dbf6bd77de945a8d5fb91ccddd82bd1b2484103cee99c5769b15361"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "commondir",
+      "version": "1.0.1",
+      "purl": "pkg:npm/commondir@1.0.1",
+      "bom-ref": "pkg:npm/commondir@1.0.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/commondir/-/commondir-1.0.1.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "5bda40870d236b511d6f91957481759a3670fc0488d0095285733cdd45067b60d5af94dd00f100d4e03c9bf83ccd6a7dc7a3a7ee0aae7d8f856ad0db0b730342"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "estree-walker",
+      "version": "2.0.2",
+      "purl": "pkg:npm/estree-walker@2.0.2",
+      "bom-ref": "pkg:npm/estree-walker@2.0.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/estree-walker/-/estree-walker-2.0.2.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "45f924fcca7f0cbec95637b7bb5f05c45ba34254cd476aba41f312301ec0bc2071f753468ff6dade409fcdad1fe9d5436f0ed89517ff9c3ae7ee942b082c90ff"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "is-reference",
+      "version": "1.2.1",
+      "purl": "pkg:npm/is-reference@1.2.1",
+      "bom-ref": "pkg:npm/is-reference@1.2.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/is-reference/-/is-reference-1.2.1.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "53cd8cb175e2148ae308ae28b4b4fea36340d8277683930ba0e5575198c83a12eeaeb471a445f323c3b42991ebdc88cbbe5007d644cf612baa7abe53f5954129"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "browser-utils",
+      "version": "11.23.0",
+      "purl": "pkg:npm/%40sentry/browser-utils@11.23.0",
+      "bom-ref": "pkg:npm/%40sentry/browser-utils@11.23.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/browser-utils/-/browser-utils-11.23.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "7f3058858f2e4a36c33dd5c1f1ad926078022e00d9d36fd0de770166906d2ccb58bddc4616346737bb982913e8e7ad80552228a6bb0532508223ff0bc10eec5f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "web-vitals",
+      "version": "6.2.3",
+      "purl": "pkg:npm/web-vitals@6.2.3",
+      "bom-ref": "pkg:npm/web-vitals@6.2.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/web-vitals/-/web-vitals-6.2.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "0e6cbebdd3b550f32a5e202d65235aca19787fbf780717ddf785b81c88f61e562d7331107c43a89fdebd99e9a5729707ad3b8e28b6b96da1635fb59b8263aaf8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "bundler-plugins",
+      "version": "11.23.0",
+      "purl": "pkg:npm/%40sentry/bundler-plugins@11.23.0",
+      "bom-ref": "pkg:npm/%40sentry/bundler-plugins@11.23.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/bundler-plugins/-/bundler-plugins-11.23.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "9e511c34c12d1ca576db18fe37244a1aa57d4d97747d3a6338fcf38cfb1131a085b45b206a3c8e1ecc24a7a6bdc3818dd7a100a268206813c01b88a2f6cb61c7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dotenv",
+      "version": "17.4.2",
+      "purl": "pkg:npm/dotenv@17.4.2",
+      "bom-ref": "pkg:npm/dotenv@17.4.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/dotenv/-/dotenv-17.4.2.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "9c8e14dd3a2db4a01c003f4b2ee77809bedbd90ced40c5047c76ef8531f4f5ba974f19d289ef169e33c02d5fd6302ac967a515fea1c9e8bd373aa3b72dc75867"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "glob",
+      "version": "14.0.7",
+      "purl": "pkg:npm/glob@14.0.7",
+      "bom-ref": "pkg:npm/glob@14.0.7",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/glob/-/glob-14.0.7.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a1bf0fd156f212370b1b6c9c3589b3621663eb992470de5beedb799a81a14eadeb917b6e53c301fa2d062333ed2e7487545d8390ae0cfa7411a230efb0e19527"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "minimatch",
+      "version": "11.0.10",
+      "purl": "pkg:npm/minimatch@11.0.10",
+      "bom-ref": "pkg:npm/minimatch@11.0.10",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "2f7fdc8e143913a95fb74542a7fda63b721cef8467bad2b2debcfb886c29ffac3584a70edbada0dab6df69c172c3a7818a0e4e748d27bb93e9b80d3f590b3d4f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "nonrecursive-glob-match",
+      "version": "1.1.0",
+      "purl": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.0",
+      "bom-ref": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.0",
+      "group": "@isaacs",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "18f9bf0dbbe4e512e68519f15c86bb9d3a4ad31b65e04d308f432c96cb8d889d45211394fb6fbd960502fdd805ec4cb84025a17c4b20c6294c44c09d1cf7c37f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "brace-expansion",
+      "version": "5.1.2",
+      "purl": "pkg:npm/brace-expansion@5.1.2",
+      "bom-ref": "pkg:npm/brace-expansion@5.1.2",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.2.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "10b858dc911eac805b8605beae1d3ff2096464068caa7d71dc102fa77c9350b4841a8ccc2bfe4f4fa59374182c76f26ac309afecc01034ec9d7d86ef2b55607f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "minipass",
+      "version": "7.1.3",
+      "purl": "pkg:npm/minipass@7.1.3",
+      "bom-ref": "pkg:npm/minipass@7.1.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "b44047a839c8a0cff5ad7304d738246bd83a43695ca029311cbb9cece0c9e41c5b3f977873667970682d5c092ee7ddb4d02c7b762b874ce61f4810fc9fa9a6f0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "path-scurry",
+      "version": "3.0.3",
+      "purl": "pkg:npm/path-scurry@3.0.3",
+      "bom-ref": "pkg:npm/path-scurry@3.0.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "21eddcdc5fbb5893940abd2bf15f2e12e9d8e528f83c6143a0166f170ec998726cffe1f91992be1ac20cf2d1cc719cbb736ed98fe53534e715cea942eed049a6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lru-cache",
+      "version": "11.5.4",
+      "purl": "pkg:npm/lru-cache@11.5.4",
+      "bom-ref": "pkg:npm/lru-cache@11.5.4",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.4.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "07c9c90938bc26e49a0c1834b4176722657a8f93b60976aa29f763db86530856f28af37c299d99f912f76878f02407cbbad0fd70d9ce6c6e122205b880cb9f8b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "oxc-parser",
+      "version": "0.152.0",
+      "purl": "pkg:npm/oxc-parser@0.152.0",
+      "bom-ref": "pkg:npm/oxc-parser@0.152.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/oxc-parser/-/oxc-parser-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "673b6c6606825a63de29831da134f97b4a15fe8c43d4d78b58d477900b6bfc6ef4edc50f61a6a8cd19550c72c21a7b331c946cccdf6627098f369aa0c25a02d0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "types",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-project/types@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-project/types@0.152.0",
+      "group": "@oxc-project",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-project/types/-/types-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a0cff9acb066dad3e48348818241ff14e791dcf083a58d7d19380066330533c87d588f555bb70b833a7a9f0b5aad82a6a2f6af21067e15efd1297ffc0bc3bf47"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-android-arm-eabi",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-android-arm-eabi@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-android-arm-eabi@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-android-arm-eabi/-/binding-android-arm-eabi-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "dfddd5b62ac836469ee171c14e4abfc90c613b012be15fabd1eb77ecfd9fa7eb186527588194d10cfa39526f2f061d108cc67e46668ccb83cfd2ac2be1c4ccc0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-android-arm64",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-android-arm64@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-android-arm64@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-android-arm64/-/binding-android-arm64-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "89815c13101324d674ad98f4a34d931db0f535cf63016d275602103de7ba7a36d2012a5b657948330f23c6da73686d782504d6c06499e94e5d12d4495c4e95dd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-darwin-arm64",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-darwin-arm64@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-darwin-arm64@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-darwin-arm64/-/binding-darwin-arm64-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "7e753e0df5338b9feb172d0bce68a9611cf4e8f014524392f24089437120ea8aa5ba70b55d95e87df16ac6674be7546671b62d506dcff03546d54e5f724a1ad8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-darwin-x64",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-darwin-x64@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-darwin-x64@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-darwin-x64/-/binding-darwin-x64-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "637536a24af2593b3b84395de948632702cd7fcfdda3ec788380bed54e52886c2b4cbc1b3bcdd6258240f3e97d8854a29560609dfa5dffe53bead7de371507cc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-freebsd-x64",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-freebsd-x64@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-freebsd-x64@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-freebsd-x64/-/binding-freebsd-x64-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "5e486446bacf7df130f992effddff9a449e2d1bbb18a79bf13f37a7cb6c90ae9c3d4305b7824ed54fdb711257ee0258259d4b3dfdedab24b355621ac96999689"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-linux-arm-gnueabihf",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-linux-arm-gnueabihf@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-linux-arm-gnueabihf@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "30bcec4516dd7e6773a3a24485b0b5c8a53d22d7ef33cb447f5f07337da30a2358644cfa2776d105197771390a474bc176b93d65595c0115edc0771cb3e7a90c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-linux-arm-musleabihf",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-linux-arm-musleabihf@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-linux-arm-musleabihf@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-linux-arm-musleabihf/-/binding-linux-arm-musleabihf-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "1c77ab4c4273ec8cb5d098ba046b24e20a86e8f53453316e06ef758c810e5fcf459eb23910259212bec12e9918421a7b534405b4c9c184d7d0288d216192bbf3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-linux-arm64-gnu",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-linux-arm64-gnu@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-linux-arm64-gnu@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f416fc1b2cd9dae48bcd10d9dbbbac68aa24af4ee6c6205ed9d0c5e5be9b7768da9e66894d3d602f9d547cfec0537d321625eb26f711c8529110080ac1962cd3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-linux-arm64-musl",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-linux-arm64-musl@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-linux-arm64-musl@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-linux-arm64-musl/-/binding-linux-arm64-musl-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a26ee20cc52ba08ef803f95f451598f7f12fdd55ab56cad4678b72bf287cada05ecbfb1d71fc800fbb5859cfa2ca4022a2d9e67edc8a4e950a16bd509da06b01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-linux-ppc64-gnu",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-linux-ppc64-gnu@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-linux-ppc64-gnu@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "2dfd4e2f694c4eac033050ba8e745bdf407e5981ca5745d3f9b3c770533ac47b4d570c69a1b893cd422f287e9ad0b5a9bdfc32aeef18bbacc2187aaa1471fe82"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-linux-riscv64-gnu",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-linux-riscv64-gnu@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-linux-riscv64-gnu@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-linux-riscv64-gnu/-/binding-linux-riscv64-gnu-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "0585923102be609f5920b4ad3dc9a689256af0a106f5076afdce011cf0b7ad412afdf1030958d4230763e59ce3819f4ff62b3d3cabb4b5c017cead595e0e2ead"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-linux-riscv64-musl",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-linux-riscv64-musl@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-linux-riscv64-musl@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-linux-riscv64-musl/-/binding-linux-riscv64-musl-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "7762ea1cd34da9d1f5f39b112b974f29666edb4d49acdbbdfc2445b9512e4fe86dee7fd06956e510c593f4c00b40fac3598be11b5d0ff8d48a245aae0d6674f7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-linux-s390x-gnu",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-linux-s390x-gnu@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-linux-s390x-gnu@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f2005e1ede6b03ff3ea4a84797eccb8207dadcbfd5fcbd9ab7dea9eedcbaa4113b89dea514ed7d9c551cd79bb63dc8c2e0e61e60ae3ae4c2b2d5f8616e91481b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-linux-x64-gnu",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-linux-x64-gnu@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-linux-x64-gnu@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-linux-x64-gnu/-/binding-linux-x64-gnu-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "96d82b485e8bfb23d356c21d680caa2aadf34eace3ff556535bc5666ec407bc7e5477b1677236c2af757ba4a0ef3fb9c25b2e272486689e44181efa8fdef1483"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-linux-x64-musl",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-linux-x64-musl@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-linux-x64-musl@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-linux-x64-musl/-/binding-linux-x64-musl-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "2dc329e81beb0677b049f7642c7a12aa2761a00ab8b3228e4c15794d81d677ed959c691f0ff9cf451548cd306dfcb91bb7ba5f3850c6b648939ed152d29eac41"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-openharmony-arm64",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-openharmony-arm64@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-openharmony-arm64@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-openharmony-arm64/-/binding-openharmony-arm64-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "8db868302b25571cd1091350f13487c6361d48a46f93c3ba7222d50e46a126f9b21c3cc1a9b6bf6cc40733a50b2a3feb80734d6d2ce52226a4771f1211f909cc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-win32-arm64-msvc",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-win32-arm64-msvc@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-win32-arm64-msvc@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "259615961bf7ea6aff9deaed9d107bbdc8491023816f52f3ea596d6a520bb01fa8f4cfe2b3e1fa0440d12d029da80e092ace8d8c9b33a38ebe88ce6c7f08fa8d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-win32-ia32-msvc",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-win32-ia32-msvc@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-win32-ia32-msvc@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-win32-ia32-msvc/-/binding-win32-ia32-msvc-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "d57f6881a9ef56cba7447d251f5d14534e4df87f5ab695fa5ac3b26c1c948f09df71dde1ff4b58c2fbafd7a5ee1e096b2143a7c55d93a1d6cb544c3069f77ae2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "binding-win32-x64-msvc",
+      "version": "0.152.0",
+      "purl": "pkg:npm/%40oxc-parser/binding-win32-x64-msvc@0.152.0",
+      "bom-ref": "pkg:npm/%40oxc-parser/binding-win32-x64-msvc@0.152.0",
+      "group": "@oxc-parser",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@oxc-parser/binding-win32-x64-msvc/-/binding-win32-x64-msvc-0.152.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "b30d0cf34fdd9fdadca6ef91aaaa61fc2f8c8ef0c371ee8c9579858ec350b4f1329a16b4789cb79a5ebe7e84944ea15fa43203c87659e1ea09e3722831ef1b27"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "sentry",
+      "version": "0.50.0",
+      "purl": "pkg:npm/sentry@0.50.0",
+      "bom-ref": "pkg:npm/sentry@0.50.0",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/sentry/-/sentry-0.50.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "d8109da0ae313b798de1cd104d768cb49049f6b8cbe6fd556b0695ed677ad39855595ae96538a92db8c61c415abd2f089622345baf131a2f02b9271b1c02cf8c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cloudflare",
+      "version": "11.23.0",
+      "purl": "pkg:npm/%40sentry/cloudflare@11.23.0",
+      "bom-ref": "pkg:npm/%40sentry/cloudflare@11.23.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/cloudflare/-/cloudflare-11.23.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a90b0cfd515353982f9c5b2e85d21fe615fe08e52fe9903a38a89455e7fd888d6d4b5921f0af6877e99880931dbf68bc32b02345f8fe99beef6e17e36c7390e8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "conventions",
+      "version": "0.37.0",
+      "purl": "pkg:npm/%40sentry/conventions@0.37.0",
+      "bom-ref": "pkg:npm/%40sentry/conventions@0.37.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/conventions/-/conventions-0.37.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "e5b24aefdbb5837013527f696efeefe43ac14818dcdf401ef4d9234a3e98851e8f9593bcd201f2a695e797b3ba86cba3c2e44785bf61556214035765903d5815"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "core",
+      "version": "11.23.0",
+      "purl": "pkg:npm/%40sentry/core@11.23.0",
+      "bom-ref": "pkg:npm/%40sentry/core@11.23.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/core/-/core-11.23.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "3f79fa8062579135afca6ae82156908e4e4ef7232780b38dc474fc927f41d9e8602f2b600a2d51d30832d845557d59eb092148f4e3e46b15f867065818caf3d3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "node",
+      "version": "11.23.0",
+      "purl": "pkg:npm/%40sentry/node@11.23.0",
+      "bom-ref": "pkg:npm/%40sentry/node@11.23.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/node/-/node-11.23.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "712bda4731312216e448cf93011a51f9bfa78bfcdc4870f694b5d80081f6bc63df4369d59f5f2e4898f5aa753073081bae67f788ab55ffd40852e3a29642f36c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry",
+      "version": "11.23.0",
+      "purl": "pkg:npm/%40sentry/opentelemetry@11.23.0",
+      "bom-ref": "pkg:npm/%40sentry/opentelemetry@11.23.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/opentelemetry/-/opentelemetry-11.23.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "c28b4f57a66ec5f26c333c58f3aa3ec2b131daa6604a01663e1b07731606d40b0c7cca2cb46d31f1a13e88ccf8e892c5e45d6e8a0eaf5df7c83e74af799557a6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "react",
+      "version": "11.23.0",
+      "purl": "pkg:npm/%40sentry/react@11.23.0",
+      "bom-ref": "pkg:npm/%40sentry/react@11.23.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/react/-/react-11.23.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a5735a550d67298667a61ade25f8cc4d37ac1f45aea811482f7e19df2c6b276bee088d1673d03094b24de6033fc761fbd7aa2a8fc4c0a4976de32cbe48ab2917"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "browser",
+      "version": "11.23.0",
+      "purl": "pkg:npm/%40sentry/browser@11.23.0",
+      "bom-ref": "pkg:npm/%40sentry/browser@11.23.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/browser/-/browser-11.23.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "d7b5d8b96a560d06e09de9e19371e3fc22f0e2ae0bf415631efd185f2736ce9e711562aed424a128ee0ec7e181085b33d9df4829cfbdb87cc17902325a6f237f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "feedback",
+      "version": "11.23.0",
+      "purl": "pkg:npm/%40sentry/feedback@11.23.0",
+      "bom-ref": "pkg:npm/%40sentry/feedback@11.23.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/feedback/-/feedback-11.23.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "87f611cbb461f67685b66df54918873ca781ccc0bc100b2f90b0426423c0b29af87672a0a69b06e0367f51ef4782aecd9ba6fa5228ab5fc90d09be6cf511a94f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "replay",
+      "version": "11.23.0",
+      "purl": "pkg:npm/%40sentry/replay@11.23.0",
+      "bom-ref": "pkg:npm/%40sentry/replay@11.23.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/replay/-/replay-11.23.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "e3b2a561adb687c1f64837f15bda198ffa706b7fcbd62e776d9bd9da8628d5997c3fb2f1b5660978c7d5e095ddb99c3beda7abe2f6663a862d9c19cf149080b8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "replay-canvas",
+      "version": "11.23.0",
+      "purl": "pkg:npm/%40sentry/replay-canvas@11.23.0",
+      "bom-ref": "pkg:npm/%40sentry/replay-canvas@11.23.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/replay-canvas/-/replay-canvas-11.23.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "fc02c436575334236ba9eb915f985d689dc28bec8a0bc9bd5e6a9bc4315e5bb159e32c620559a10079c2b3472e403cd93437f55c387236469506035e1cf6c802"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "server-runtime-injection",
+      "version": "11.23.0",
+      "purl": "pkg:npm/%40sentry/server-runtime-injection@11.23.0",
+      "bom-ref": "pkg:npm/%40sentry/server-runtime-injection@11.23.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/server-runtime-injection/-/server-runtime-injection-11.23.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "3b95b4233f7cc177147c2b53d76aca5c55415369c712adf6ce928bad93803cf8372fd914e3b28490474d9dd1cacdcc4cfa09010c7e9fa1ed0845cacaa736f0e4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "server-utils",
+      "version": "11.23.0",
+      "purl": "pkg:npm/%40sentry/server-utils@11.23.0",
+      "bom-ref": "pkg:npm/%40sentry/server-utils@11.23.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/server-utils/-/server-utils-11.23.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "ac9070dc5c97f0149c9631d39019bbe7d5c93cb30656ab14902db012062ddeae9ed29b3effa119d89394e0d4f2407de58cf57b9cc71ac1c34427c54c526705b8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "vercel-edge",
+      "version": "11.23.0",
+      "purl": "pkg:npm/%40sentry/vercel-edge@11.23.0",
+      "bom-ref": "pkg:npm/%40sentry/vercel-edge@11.23.0",
+      "group": "@sentry",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@sentry/vercel-edge/-/vercel-edge-11.23.0.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "bc96fce470a469f6aac6f30c506e4809e95ee3ffaab1842b5ef7a794ac05265d880ee51cf68a7eae83b8dfe301cb15978a78d826ca6b0521ab614e442642f085"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup",
+      "version": "4.69.3",
+      "purl": "pkg:npm/rollup@4.69.3",
+      "bom-ref": "pkg:npm/rollup@4.69.3",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/rollup/-/rollup-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "22f1e19739d804ca9e3ccb0f6f467940b248c1e1e8e0bea041be570b571f9910cc34b7e7c776c22f371ea514058d58b98d77abe1aadea390a372a4af69be5fb4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "estree",
+      "version": "1.0.11",
+      "purl": "pkg:npm/%40types/estree@1.0.11",
+      "bom-ref": "pkg:npm/%40types/estree@1.0.11",
+      "group": "@types",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "60174d7b925c8d8474b0f8495b54087910a6235d58858bda46e182b3df9609e4d36fe6216f6044d9731ee7fc00a85d7414ae60dfeab53c38500017d3eda5f482"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-android-arm-eabi",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-android-arm-eabi@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-android-arm-eabi@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-android-arm-eabi/-/rollup-android-arm-eabi-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "5831b758d92d25547e393a9d3ff3ab060d9bf895d7220219f8fa73a7b8236912bd0b9f5f9f7bdc16152a8edc62b1c13d97281360fdc417163dc532d47c41516b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-android-arm64",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-android-arm64@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-android-arm64@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-android-arm64/-/rollup-android-arm64-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "0f9360c04f78dec3123511a858583daf68cf506ec45a4d3f0583601b70bf9481c0a98d4cf864c0ec4bd0b42009c4a52fea0b5be2504ebf1ff4fbc192eb238874"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-android-x64",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-android-x64@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-android-x64@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-android-x64/-/rollup-android-x64-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a93f002b37d87597c0b2823f505820aabd608497e15bd1a01a00c74eb603be22af806cea72d7928df68ad00c3026d6e76cbbbe16b30617b4651977eb675b85b8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-darwin-arm64",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-darwin-arm64@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-darwin-arm64@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "51d43d10329c232244c90eeb29cc707d3559b784a8338a363714c459be961522b648310928c1178e411de9cb0639fcca9ebf3105402d38b37b5a7a1c4528ea75"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-darwin-x64",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-darwin-x64@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-darwin-x64@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-darwin-x64/-/rollup-darwin-x64-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "8b56b812b81efa52d6a37b129705fd2d4fca2b80a468b65eee4bc273a15cf0d34a896ea645c5dc79b4737bda4f746c9f740e5255c9e5f69c5e9172b83be19b73"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-freebsd-arm64",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-freebsd-arm64@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-freebsd-arm64@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-freebsd-arm64/-/rollup-freebsd-arm64-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "c37d0e913a094b479de5412a5c1bbad6083cfda77399c9ef39ceeaa198bef7616c398b5598b950187795a819fd1868abba4d9a8832697757cc1f06613a18fcaf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-freebsd-x64",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-freebsd-x64@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-freebsd-x64@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-freebsd-x64/-/rollup-freebsd-x64-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "65ee01a386b1776c73c46ef696d810b4e711b98d73cb0e3b67c6f27b9803c207a106094c034010c06cb674bd4c67866eb637489b055cf236cbfe079ac26df08c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-linux-arm-gnueabihf",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-linux-arm-gnueabihf@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-arm-gnueabihf@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-linux-arm-gnueabihf/-/rollup-linux-arm-gnueabihf-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "87331a126c75558be57deb2272e2d2239f3deb669a3efc0af89f0ab22d50ab2e867ccfcdb2af080ca633c3f320dc32392650b09ee11c3e3f729b3b00b64fac3c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-linux-arm-musleabihf",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-linux-arm-musleabihf@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-arm-musleabihf@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-linux-arm-musleabihf/-/rollup-linux-arm-musleabihf-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "11946ff919ec7034ee5e29ef22d96593c54d3bcd667588d696ea6dd507b14cf3ae4adf540e44471fa0b602b24188dc9a1eac40fdd0c0b8adef58014a2e632000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-linux-arm64-gnu",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-linux-arm64-gnu@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-arm64-gnu@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-gnu/-/rollup-linux-arm64-gnu-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f1335719190ca99ed020bdcabe92f4317184d6e7aa5a79b5238d024228e8e86fc208ace83143ac31d5667e08cf1a5fc6db6f85b5031bdfee8ca1cea86e6679bd"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-linux-arm64-musl",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-linux-arm64-musl@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-arm64-musl@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-musl/-/rollup-linux-arm64-musl-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "55644a4cc66af4df445b10d16202c0c44e0eaf2f8ef593bbfa6d118d69538e1b4417d57db6cfdf9df8048c38ac176c189a6240e3473df07b911019484f6f52fb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-linux-loong64-gnu",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-linux-loong64-gnu@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-loong64-gnu@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-gnu/-/rollup-linux-loong64-gnu-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "50d9bd04de8eb9c91538062fb034f42471901772edee08dcad92f9273991f09bf37cc6f84868d4716b412fe7e45237704fcd6fb01bd4c993190a66a7e9dc0dc7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-linux-loong64-musl",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-linux-loong64-musl@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-loong64-musl@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-musl/-/rollup-linux-loong64-musl-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f30e9f0bbe82840a1d33564011da4d948915ee3abe1c31e96b5c5ac157ce77016c81655642429c61adfa6c5968e7c3d6c5f8a7304b8c5a7cb25a5e11a379a364"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-linux-ppc64-gnu",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-linux-ppc64-gnu@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-ppc64-gnu@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-gnu/-/rollup-linux-ppc64-gnu-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "e49fe13de0e143c8592d1a6668da732391b87d3d2a4100b8eee8f577009d27077cff293cbf46a2649d15f92c381c689272030100d295672af379d1ea4428a521"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-linux-ppc64-musl",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-linux-ppc64-musl@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-ppc64-musl@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-musl/-/rollup-linux-ppc64-musl-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "301396a1fd9165b6ccda04d46a066c1309885007acc6f076cf19d7dc07f833af4d55da83bc61171a457ccd87d78cba098e253b2759b30c7001997873e6332565"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-linux-riscv64-gnu",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-linux-riscv64-gnu@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-riscv64-gnu@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-gnu/-/rollup-linux-riscv64-gnu-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "a73a6082e6fd872859f3db807173910a0ea5a1616840ea1315ab4da5c26e882a91750bd06b5a0adfb786faf9d57456d42c0cc8b9194c66edb7977e37dce662d6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-linux-riscv64-musl",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-linux-riscv64-musl@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-riscv64-musl@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-musl/-/rollup-linux-riscv64-musl-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "91495a4713b040a71d2d2a360ab1e94d515968aaeb10e359cfac83997d94520cd2b0852f34f1a5806110ea6c41c02616cc8ad75adbb49c82e460873ee5d6560c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-linux-s390x-gnu",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-linux-s390x-gnu@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-s390x-gnu@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-linux-s390x-gnu/-/rollup-linux-s390x-gnu-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "37fc4bd4f28df03f82217ebf31d9e4aff4f916e655ce8bf925bcd088619a325b1574f062f487f4a8df04f75a777b1fc94fd9c260a7bd58daca7a697bc62f3b96"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-linux-x64-gnu",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-linux-x64-gnu@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-x64-gnu@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "b81a5369d3f5b90659bd57be015e1db13c0d7ecd47f7645adb7d4e7075b63d5398756f373d2f3df56af76d719b24ee5eaf15957e267bd283e78423c9e6eb4bdc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-linux-x64-musl",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-linux-x64-musl@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-linux-x64-musl@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-linux-x64-musl/-/rollup-linux-x64-musl-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "e0c590bd1d30f40a384441b0268159c4a2ad53ffc177abe5d3021ec49686d048716ebccc7482a8b4d92287ea89c656637491dfebf5b71136740ab11778d4d371"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-openbsd-x64",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-openbsd-x64@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-openbsd-x64@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-openbsd-x64/-/rollup-openbsd-x64-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "182e5bf7c7d98276f8303d0648effb5c554aef3da6fe079a552e0201375bed003555eb6e5e1409c5376525b964e2eae20a64bda1ec40447d9f55b591f8540e2c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-openharmony-arm64",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-openharmony-arm64@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-openharmony-arm64@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-openharmony-arm64/-/rollup-openharmony-arm64-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "8ebb19c58335672af4417b87547a11182eadbea6a492bf7a56fcb678cf0762ac6d9a55a98c84d6ee9084cc3920fd7fc88cbb94772189ebddc4e1627935c517c5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-win32-arm64-msvc",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-win32-arm64-msvc@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-win32-arm64-msvc@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-win32-arm64-msvc/-/rollup-win32-arm64-msvc-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "4a703089854dcb995fc552fb05086d83751bac0bc08524a89c8df8d80e496ebce71bab7c56fbe4083c8b457ca942c441bf1201543ade969811f720c8025c12e3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-win32-ia32-msvc",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-win32-ia32-msvc@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-win32-ia32-msvc@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-win32-ia32-msvc/-/rollup-win32-ia32-msvc-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "f39b6de2f993192ab4e01b18d052a76227f82470f6691f8c7a80b57146dd6644ef8ce2183b788798f4e939fda73b29a92fac999e0bc98cb99ea01cd4b0650998"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-win32-x64-gnu",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-win32-x64-gnu@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-win32-x64-gnu@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "22946ecc261c21f48dc5ca877abb480a427b2521ccef84de37994695e384d6318af5d3e9872201d847c5b9dffca1946bb77095777cf5d14211ccb2507e59d572"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rollup-win32-x64-msvc",
+      "version": "4.69.3",
+      "purl": "pkg:npm/%40rollup/rollup-win32-x64-msvc@4.69.3",
+      "bom-ref": "pkg:npm/%40rollup/rollup-win32-x64-msvc@4.69.3",
+      "group": "@rollup",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.69.3.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "772bfe1133e30834e7d374f96409e4f8ebc1fb8fb2835a272a04dbee38eff4b43c284c1cbd49199883ed35376b7942ec297d0099aa1de82d96d62485b1e4e2c1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "stacktrace-parser",
+      "version": "0.1.11",
+      "purl": "pkg:npm/stacktrace-parser@0.1.11",
+      "bom-ref": "pkg:npm/stacktrace-parser@0.1.11",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/stacktrace-parser/-/stacktrace-parser-0.1.11.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "5a395a84c807982269ab353c6c8072e2ab6c65d53d95195c644dcbbf27a3eade2db8ebafd6f939ece5b7301ae3ea15c1171fe73680bd30f31372be5803b3506e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "type-fest",
+      "version": "0.7.1",
+      "purl": "pkg:npm/type-fest@0.7.1",
+      "bom-ref": "pkg:npm/type-fest@0.7.1",
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/type-fest/-/type-fest-0.7.1.tgz",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "35ed988a218df1b9ab989244b935932c9477da787f25d2f5f8f4a2728c2d35bd161699f9f462bcfe57c3eb56d5b7382ecfb6f73c1b7be27c69bff3f0e69a3946"
             }
           ]
         }
@@ -15669,25 +17311,6 @@
             {
               "alg": "SHA-512",
               "content": "4ddefaabb8f9ee8fed2d57604bbe3a7180117d2cb193c8847d1c5ec0bf61e0e3336216d6e1301ca69974993e1ecaa5dd761e8bfe3c2833be66a3b8b16bfa4279"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "semver",
-      "version": "7.8.6",
-      "purl": "pkg:npm/semver@7.8.6",
-      "bom-ref": "pkg:npm/semver@7.8.6",
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "f65a52494e0c972de6aedaeec0bb3578b2bafa0cdbcea78117044d8c88c4fbd2ee0e959d61cb6b4254377a3d489608bb8249e9b134673e82cff03a421ea1c827"
             }
           ]
         }
@@ -17462,25 +19085,6 @@
             {
               "alg": "SHA-512",
               "content": "6e90bb198c220d8438c182def8503c96146385008c7101ae4a0186a83920fd07ab456c3d0a61914f4892395452649dbd34c2d9808cea6a58c9eb7a1a2f834825"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "name": "dotenv",
-      "version": "17.4.2",
-      "purl": "pkg:npm/dotenv@17.4.2",
-      "bom-ref": "pkg:npm/dotenv@17.4.2",
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/dotenv/-/dotenv-17.4.2.tgz",
-          "hashes": [
-            {
-              "alg": "SHA-512",
-              "content": "9c8e14dd3a2db4a01c003f4b2ee77809bedbd90ced40c5047c76ef8531f4f5ba974f19d289ef169e33c02d5fd6302ac967a515fea1c9e8bd373aa3b72dc75867"
             }
           ]
         }
@@ -19830,6 +21434,7 @@
         "pkg:npm/tsx@4.23.15",
         "pkg:npm/typescript@5.9.3",
         "pkg:npm/%40base-ui/react@1.7.0",
+        "pkg:npm/%40sentry/nextjs@11.23.0",
         "pkg:npm/class-variance-authority@0.7.1",
         "pkg:npm/clsx@2.1.1",
         "pkg:npm/fast-xml-parser@5.11.0",
@@ -22576,6 +24181,7 @@
         "pkg:npm/%40typescript-eslint/project-service@8.67.0",
         "pkg:npm/%40typescript-eslint/tsconfig-utils@8.67.0",
         "pkg:npm/minimatch@10.2.6",
+        "pkg:npm/semver@7.8.6",
         "pkg:npm/ts-api-utils@2.5.0"
       ]
     },
@@ -22601,6 +24207,10 @@
     },
     {
       "ref": "pkg:npm/balanced-match@4.0.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/semver@7.8.6",
       "dependsOn": []
     },
     {
@@ -23102,6 +24712,432 @@
       "dependsOn": []
     },
     {
+      "ref": "pkg:npm/%40sentry/nextjs@11.23.0",
+      "dependsOn": [
+        "pkg:npm/%40opentelemetry/api@1.10.0",
+        "pkg:npm/%40rollup/plugin-commonjs@28.0.1",
+        "pkg:npm/%40sentry/browser-utils@11.23.0",
+        "pkg:npm/%40sentry/bundler-plugins@11.23.0",
+        "pkg:npm/%40sentry/cloudflare@11.23.0",
+        "pkg:npm/%40sentry/conventions@0.37.0",
+        "pkg:npm/%40sentry/core@11.23.0",
+        "pkg:npm/%40sentry/node@11.23.0",
+        "pkg:npm/%40sentry/opentelemetry@11.23.0",
+        "pkg:npm/%40sentry/react@11.23.0",
+        "pkg:npm/%40sentry/server-runtime-injection@11.23.0",
+        "pkg:npm/%40sentry/server-utils@11.23.0",
+        "pkg:npm/%40sentry/vercel-edge@11.23.0",
+        "pkg:npm/rollup@4.69.3",
+        "pkg:npm/stacktrace-parser@0.1.11"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40opentelemetry/api@1.10.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/plugin-commonjs@28.0.1",
+      "dependsOn": [
+        "pkg:npm/%40rollup/pluginutils@5.6.0",
+        "pkg:npm/commondir@1.0.1",
+        "pkg:npm/estree-walker@2.0.2",
+        "pkg:npm/is-reference@1.2.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40rollup/pluginutils@5.6.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/commondir@1.0.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/estree-walker@2.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/is-reference@1.2.1",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/browser-utils@11.23.0",
+      "dependsOn": [
+        "pkg:npm/web-vitals@6.2.3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/web-vitals@6.2.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/bundler-plugins@11.23.0",
+      "dependsOn": [
+        "pkg:npm/dotenv@17.4.2",
+        "pkg:npm/glob@14.0.7",
+        "pkg:npm/oxc-parser@0.152.0",
+        "pkg:npm/sentry@0.50.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/dotenv@17.4.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/glob@14.0.7",
+      "dependsOn": [
+        "pkg:npm/minimatch@11.0.10",
+        "pkg:npm/minipass@7.1.3",
+        "pkg:npm/path-scurry@3.0.3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/minimatch@11.0.10",
+      "dependsOn": [
+        "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.0",
+        "pkg:npm/brace-expansion@5.1.2"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/brace-expansion@5.1.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/minipass@7.1.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/path-scurry@3.0.3",
+      "dependsOn": [
+        "pkg:npm/lru-cache@11.5.4"
+      ]
+    },
+    {
+      "ref": "pkg:npm/lru-cache@11.5.4",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/oxc-parser@0.152.0",
+      "dependsOn": [
+        "pkg:npm/%40oxc-project/types@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-android-arm-eabi@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-android-arm64@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-darwin-arm64@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-darwin-x64@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-freebsd-x64@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-linux-arm-gnueabihf@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-linux-arm-musleabihf@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-linux-arm64-gnu@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-linux-arm64-musl@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-linux-ppc64-gnu@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-linux-riscv64-gnu@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-linux-riscv64-musl@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-linux-s390x-gnu@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-linux-x64-gnu@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-linux-x64-musl@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-openharmony-arm64@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-win32-arm64-msvc@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-win32-ia32-msvc@0.152.0",
+        "pkg:npm/%40oxc-parser/binding-win32-x64-msvc@0.152.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40oxc-project/types@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-android-arm-eabi@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-android-arm64@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-darwin-arm64@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-darwin-x64@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-freebsd-x64@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-linux-arm-gnueabihf@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-linux-arm-musleabihf@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-linux-arm64-gnu@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-linux-arm64-musl@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-linux-ppc64-gnu@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-linux-riscv64-gnu@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-linux-riscv64-musl@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-linux-s390x-gnu@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-linux-x64-gnu@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-linux-x64-musl@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-openharmony-arm64@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-win32-arm64-msvc@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-win32-ia32-msvc@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40oxc-parser/binding-win32-x64-msvc@0.152.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/sentry@0.50.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/cloudflare@11.23.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/conventions@0.37.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/core@11.23.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/node@11.23.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/opentelemetry@11.23.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/react@11.23.0",
+      "dependsOn": [
+        "pkg:npm/%40sentry/browser@11.23.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40sentry/browser@11.23.0",
+      "dependsOn": [
+        "pkg:npm/%40sentry/feedback@11.23.0",
+        "pkg:npm/%40sentry/replay@11.23.0",
+        "pkg:npm/%40sentry/replay-canvas@11.23.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40sentry/feedback@11.23.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/replay@11.23.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/replay-canvas@11.23.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/server-runtime-injection@11.23.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/server-utils@11.23.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40sentry/vercel-edge@11.23.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/rollup@4.69.3",
+      "dependsOn": [
+        "pkg:npm/%40types/estree@1.0.11",
+        "pkg:npm/%40rollup/rollup-android-arm-eabi@4.69.3",
+        "pkg:npm/%40rollup/rollup-android-arm64@4.69.3",
+        "pkg:npm/%40rollup/rollup-android-x64@4.69.3",
+        "pkg:npm/%40rollup/rollup-darwin-arm64@4.69.3",
+        "pkg:npm/%40rollup/rollup-darwin-x64@4.69.3",
+        "pkg:npm/%40rollup/rollup-freebsd-arm64@4.69.3",
+        "pkg:npm/%40rollup/rollup-freebsd-x64@4.69.3",
+        "pkg:npm/%40rollup/rollup-linux-arm-gnueabihf@4.69.3",
+        "pkg:npm/%40rollup/rollup-linux-arm-musleabihf@4.69.3",
+        "pkg:npm/%40rollup/rollup-linux-arm64-gnu@4.69.3",
+        "pkg:npm/%40rollup/rollup-linux-arm64-musl@4.69.3",
+        "pkg:npm/%40rollup/rollup-linux-loong64-gnu@4.69.3",
+        "pkg:npm/%40rollup/rollup-linux-loong64-musl@4.69.3",
+        "pkg:npm/%40rollup/rollup-linux-ppc64-gnu@4.69.3",
+        "pkg:npm/%40rollup/rollup-linux-ppc64-musl@4.69.3",
+        "pkg:npm/%40rollup/rollup-linux-riscv64-gnu@4.69.3",
+        "pkg:npm/%40rollup/rollup-linux-riscv64-musl@4.69.3",
+        "pkg:npm/%40rollup/rollup-linux-s390x-gnu@4.69.3",
+        "pkg:npm/%40rollup/rollup-linux-x64-gnu@4.69.3",
+        "pkg:npm/%40rollup/rollup-linux-x64-musl@4.69.3",
+        "pkg:npm/%40rollup/rollup-openbsd-x64@4.69.3",
+        "pkg:npm/%40rollup/rollup-openharmony-arm64@4.69.3",
+        "pkg:npm/%40rollup/rollup-win32-arm64-msvc@4.69.3",
+        "pkg:npm/%40rollup/rollup-win32-ia32-msvc@4.69.3",
+        "pkg:npm/%40rollup/rollup-win32-x64-gnu@4.69.3",
+        "pkg:npm/%40rollup/rollup-win32-x64-msvc@4.69.3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40types/estree@1.0.11",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-android-arm-eabi@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-android-arm64@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-android-x64@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-darwin-arm64@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-darwin-x64@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-freebsd-arm64@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-freebsd-x64@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-arm-gnueabihf@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-arm-musleabihf@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-arm64-gnu@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-arm64-musl@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-loong64-gnu@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-loong64-musl@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-ppc64-gnu@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-ppc64-musl@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-riscv64-gnu@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-riscv64-musl@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-s390x-gnu@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-x64-gnu@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-linux-x64-musl@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-openbsd-x64@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-openharmony-arm64@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-win32-arm64-msvc@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-win32-ia32-msvc@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-win32-x64-gnu@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/%40rollup/rollup-win32-x64-msvc@4.69.3",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:npm/stacktrace-parser@0.1.11",
+      "dependsOn": [
+        "pkg:npm/type-fest@0.7.1"
+      ]
+    },
+    {
+      "ref": "pkg:npm/type-fest@0.7.1",
+      "dependsOn": []
+    },
+    {
       "ref": "pkg:npm/class-variance-authority@0.7.1",
       "dependsOn": []
     },
@@ -23230,7 +25266,6 @@
       "ref": "pkg:npm/sharp@0.35.6",
       "dependsOn": [
         "pkg:npm/%40img/colour@1.1.0",
-        "pkg:npm/semver@7.8.6",
         "pkg:npm/%40img/sharp-darwin-arm64@0.35.6",
         "pkg:npm/%40img/sharp-darwin-x64@0.35.6",
         "pkg:npm/%40img/sharp-freebsd-wasm32@0.35.6",
@@ -23260,10 +25295,6 @@
     },
     {
       "ref": "pkg:npm/%40img/colour@1.1.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/semver@7.8.6",
       "dependsOn": []
     },
     {
@@ -23614,7 +25645,6 @@
         "pkg:npm/%40dotenvx/primitives@0.8.0",
         "pkg:npm/commander@11.1.0",
         "pkg:npm/conf@10.2.0",
-        "pkg:npm/dotenv@17.4.2",
         "pkg:npm/enquirer@2.4.1",
         "pkg:npm/env-paths@2.2.1",
         "pkg:npm/execa@5.1.1",
@@ -23745,10 +25775,6 @@
     },
     {
       "ref": "pkg:npm/path-exists@3.0.0",
-      "dependsOn": []
-    },
-    {
-      "ref": "pkg:npm/dotenv@17.4.2",
       "dependsOn": []
     },
     {

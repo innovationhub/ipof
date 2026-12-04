@@ -4,8 +4,8 @@ Generated from `package.json` and `pnpm-lock.yaml`. IPOF production is
 packaged with SST and OpenNext. The BHFT stakeholder release uses the same
 application dependencies in a Next.js static export.
 
-- 28 direct dependencies
-- 861 locked direct and transitive packages
+- 29 direct dependencies
+- 943 locked direct and transitive packages
 - Full inventory: `docs/handover/sbom.cdx.json`
 
 | Package | Declared | Locked | Purpose |
@@ -14,6 +14,7 @@ application dependencies in a Next.js static export.
 | `@base-ui/react` | `^1.6.0` | `1.7.0` | application |
 | `@opennextjs/aws` | `4.2.1` | `4.2.1` | build and quality tooling |
 | `@playwright/test` | `^1.61.1` | `1.62.1` | build and quality tooling |
+| `@sentry/nextjs` | `11.23.0` | `11.23.0` | application |
 | `@tailwindcss/postcss` | `^4` | `4.3.3` | build and quality tooling |
 | `@types/node` | `^24` | `24.19.4` | build and quality tooling |
 | `@types/react` | `^19` | `19.2.18` | build and quality tooling |

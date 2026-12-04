@@ -6,17 +6,19 @@ import type {
   AnalyticsProviderName,
 } from "@/lib/analytics"
 
-type DataLayerEntry = unknown[]
+type DataLayerEntry = ArrayLike<unknown>
 
 declare global {
   interface Window {
     dataLayer?: DataLayerEntry[]
     gtag?: (...arguments_: unknown[]) => void
+    [key: `ga-disable-${string}`]: boolean | undefined
   }
 }
 
 export type AnalyticsConfiguration = {
   consentRequired: boolean
+  consentOwner: "host" | "toolkit"
   posthog?: {
     key: string
     host: string
@@ -43,6 +45,8 @@ export function analyticsConfiguration(): AnalyticsConfiguration {
   return {
     consentRequired:
       process.env.NEXT_PUBLIC_IPOF_ANALYTICS_CONSENT_MODE !== "not-required",
+    consentOwner:
+      process.env.NEXT_PUBLIC_IPOF_ANALYTICS_CONSENT_OWNER === "toolkit" ? "toolkit" : "host",
     ...(posthogKey && posthogHost
       ? { posthog: { key: posthogKey, host: posthogHost } }
       : {}),
@@ -71,8 +75,8 @@ function loadScript(id: string, source: string) {
   })
 }
 
-function googleConsent(state: "granted" | "denied") {
-  window.gtag?.("consent", state === "granted" ? "update" : "default", {
+function googleConsent(state: "granted" | "denied", command: "default" | "update" = "update") {
+  window.gtag?.("consent", command, {
     analytics_storage: state,
     ad_storage: "denied",
     ad_user_data: "denied",
@@ -80,35 +84,56 @@ function googleConsent(state: "granted" | "denied") {
   })
 }
 
+function googlePageContext() {
+  const location = new URL(window.location.href)
+  let referrer = ""
+  try { if (document.referrer) referrer = new URL(document.referrer).origin } catch { /* Ignore malformed referrers. */ }
+  return { page_location: `${location.origin}${location.pathname}`, page_referrer: referrer }
+}
+
 export function createGa4Provider(measurementId: string): AnalyticsProvider {
   let loaded = false
+  let permitted = false
   return {
     name: "ga4",
     async enable() {
+      permitted = true
       window.dataLayer ??= []
-      window.gtag ??= function gtag(...arguments_: unknown[]) {
-        window.dataLayer?.push(arguments_)
+      window.gtag ??= function gtag() {
+        // Google's command queue expects the Arguments object, not a rest array.
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer?.push(arguments)
       }
-      googleConsent("denied")
+      googleConsent("denied", "default")
+      window[`ga-disable-${measurementId}`] = false
       if (!loaded) {
+        const privacySettings = {
+          ...googlePageContext(),
+          send_page_view: false,
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+          allow_user_provided_data: false,
+          allow_enhanced_conversions: false,
+        }
+        // Upgraded Google tag containers can configure the destination on `js`.
+        // Set global restrictions first so that initial configuration inherits them.
+        window.gtag("set", privacySettings)
+        window.gtag("js", new Date())
+        window.gtag("config", measurementId, privacySettings)
         await loadScript(
           "ipof-ga4-script",
           `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`
         )
-        window.gtag("js", new Date())
-        window.gtag("config", measurementId, {
-          send_page_view: false,
-          allow_google_signals: false,
-          allow_ad_personalization_signals: false,
-        })
         loaded = true
       }
-      googleConsent("granted")
+      if (permitted) googleConsent("granted")
     },
     capture(envelope) {
-      window.gtag?.("event", envelope.event, envelope.properties)
+      window.gtag?.("event", envelope.event, { ...googlePageContext(), ...envelope.properties })
     },
     disable() {
+      permitted = false
+      window[`ga-disable-${measurementId}`] = true
       googleConsent("denied")
     },
   }

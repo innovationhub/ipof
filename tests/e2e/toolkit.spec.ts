@@ -28,6 +28,12 @@ async function clearProgress(page: Page) {
 }
 
 async function expectNoAccessibilityViolations(page: Page) {
+  // Measure the settled UI, rather than a dialog fade or button transition.
+  await page.evaluate(async () => {
+    await Promise.all(document.getAnimations()
+      .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity)
+      .map(animation => animation.finished.catch(() => undefined)))
+  })
   // Next.js adds its live region outside page landmarks after client navigation.
   const results = await new AxeBuilder({ page }).exclude("next-route-announcer").analyze()
   expect(results.violations).toEqual([])
@@ -81,6 +87,7 @@ async function chooseQ10Match(matching: Locator, situationIndex: number, answerI
 
 test.describe("moderator toolkit", () => {
   test.beforeEach(async ({ page }) => {
+    await page.route("https://sentry.invalid/**", (route) => route.fulfill({ status: 200, body: "{}" }))
     await clearProgress(page)
   })
 
@@ -257,6 +264,75 @@ test.describe("moderator toolkit", () => {
     await page.goto("/modules/topic-2-the-moderator-role")
     await page.waitForTimeout(100)
     expect(providerRequests).toHaveLength(requestCountAfterRevocation)
+  })
+
+  test("persists analytics choices and allows consent to be revoked", async ({ page }) => {
+    test.skip(
+      !process.env.NEXT_PUBLIC_IPOF_GA4_MEASUREMENT_ID ||
+      process.env.NEXT_PUBLIC_IPOF_ANALYTICS_CONSENT_OWNER !== "toolkit",
+      "requires toolkit-owned analytics consent"
+    )
+    const providerRequests: string[] = []
+    const expectTracingRate = async (rate: number) => {
+      if (!process.env.NEXT_PUBLIC_SENTRY_DSN) return
+      await expect.poll(() => page.evaluate(() => {
+        const carrier = (window as unknown as {
+          __SENTRY__?: { version: string; [key: string]: unknown }
+        }).__SENTRY__
+        const sdk = carrier?.[carrier.version] as {
+          defaultCurrentScope?: { getClient: () => { getOptions: () => { tracesSampler?: () => number } } }
+        } | undefined
+        return sdk?.defaultCurrentScope?.getClient()?.getOptions().tracesSampler?.()
+      })).toBe(rate)
+    }
+    await page.route("https://www.googletagmanager.com/**", (route) => {
+      providerRequests.push(route.request().url())
+      return route.fulfill({ contentType: "application/javascript", body: "/* test provider */" })
+    })
+    await page.goto("/")
+    const banner = page.getByRole("region", { name: "Analytics cookies" })
+    await expect(banner).toBeVisible()
+    expect(providerRequests).toEqual([])
+    await expectTracingRate(0)
+    await banner.getByRole("button", { name: "Reject analytics" }).click()
+    await expect(banner).toHaveCount(0)
+    await page.reload()
+    await expect(page.getByRole("button", { name: "Open navigation" }).or(
+      page.getByRole("button", { name: "Hide navigation" })
+    ).first()).toBeVisible()
+    expect(providerRequests).toEqual([])
+    expect(await page.evaluate(() => localStorage.getItem("ipof:analytics-consent:v1"))).toBe("denied")
+    await expectTracingRate(0)
+
+    const openPreferences = async () => {
+      const navigation = page.getByRole("button", { name: "Open navigation" })
+      if (await navigation.isVisible()) await navigation.click()
+      const buttons = await page.getByRole("button", { name: "Analytics preferences" }).all()
+      for (const button of buttons) {
+        if (await button.isVisible()) { await button.click(); return }
+      }
+      throw new Error("Analytics preferences unavailable")
+    }
+    await openPreferences()
+    const dialog = page.getByRole("dialog", { name: "Analytics cookies" })
+    await expect(dialog).toBeVisible()
+    await dialog.getByRole("button", { name: "Allow analytics" }).click()
+    await expect.poll(() => providerRequests.length).toBe(1)
+    await expectTracingRate(0.1)
+    await page.reload()
+    await expect.poll(() => providerRequests.length).toBe(2)
+    await expect(banner).toHaveCount(0)
+    await expectTracingRate(0.1)
+    await openPreferences()
+    await dialog.getByRole("button", { name: "Reject analytics" }).click()
+    await expect.poll(() => page.evaluate(() => window.ipofAnalytics?.getConsent())).toBe("denied")
+    await expectTracingRate(0)
+    expect(await page.evaluate((id) => window[`ga-disable-${id}`], process.env.NEXT_PUBLIC_IPOF_GA4_MEASUREMENT_ID!)).toBe(true)
+    const requestsAfterRevocation = providerRequests.length
+    await page.reload()
+    await expect.poll(() => page.evaluate(() => window.ipofAnalytics?.getConsent())).toBe("denied")
+    expect(providerRequests).toHaveLength(requestsAfterRevocation)
+    await expectTracingRate(0)
   })
 
   test("offers skip navigation and one clear page heading", async ({ page }) => {
@@ -797,10 +873,11 @@ test.describe("moderator toolkit", () => {
   })
 
   test("provides an accessible HTML equivalent beside a local PDF", async ({ page }) => {
+    // React streaming can retain hidden HTML buffers outside the rendered main.
     await page.goto("/modules/topic-4-mental-health-on-online-forums/3")
 
     await expect(
-      page.getByText("An accessible version of this image is available here:", {
+      page.locator("#main-content").getByText("An accessible version of this image is available here:", {
         exact: false,
       })
     ).toBeVisible()
@@ -816,7 +893,7 @@ test.describe("moderator toolkit", () => {
       /\/modules\/topic-4-mental-health-on-online-forums\/3\/?#resource-PG1722412595115$/
     )
 
-    await expect(page.getByText("PDF · 367 KB")).toBeVisible()
+    await expect(page.locator("#main-content").getByText("PDF · 367 KB")).toBeVisible()
     const download = page.getByRole("link", { name: "Download PDF" })
     await expect(download).toHaveAttribute(
       "href",
@@ -836,7 +913,7 @@ test.describe("moderator toolkit", () => {
         exact: true,
       })
     ).toBeVisible()
-    await expect(page.getByText(/Make time to connect with friends/)).toBeVisible()
+    await expect(page.locator("#main-content").getByText(/Make time to connect with friends/)).toBeVisible()
     await expectNoAccessibilityViolations(page)
   })
 
@@ -877,7 +954,7 @@ test.describe("moderator toolkit", () => {
     const steps = page.getByRole("list", { name: /step completion status$/ })
     await expect(steps.getByRole("button")).toHaveCount(5)
     await expect(steps.getByRole("button", { name: /Introductory Animation/ })).toHaveCount(1)
-    const video = page.locator("video")
+    const video = page.locator("#main-content video")
     await expect(video).toBeVisible()
     await expect(video).toHaveAccessibleName("Topic 1: Overview - Introductory Animation")
     await expect(video).toHaveAttribute("controls", "")
@@ -887,12 +964,12 @@ test.describe("moderator toolkit", () => {
       "src",
       "/media/captions/overview.en.vtt"
     )
-    await expect(page.locator("iframe")).toHaveCount(0)
+    await expect(page.locator("#main-content iframe")).toHaveCount(0)
     await video.focus()
     await expect(video).toBeFocused()
 
     await page.getByRole("button", { name: "Transcript" }).click()
-    await expect(page.getByText("Welcome to our moderator training overview.")).toBeVisible()
+    await expect(page.locator("#main-content").getByText("Welcome to our moderator training overview.")).toBeVisible()
   })
 
   test("restores the positive and negative forum impacts without empty steps", async ({
@@ -904,18 +981,18 @@ test.describe("moderator toolkit", () => {
     const steps = page.getByRole("list", { name: /step completion status$/ })
     await expect(steps.getByRole("button")).toHaveCount(16)
     await expect(steps.getByRole("button", { name: /Topic 4: Animation/ })).toHaveCount(1)
-    await expect(page.getByText("Feeling understood", { exact: true })).toBeVisible()
+    await expect(page.locator("#main-content").getByText("Feeling understood", { exact: true })).toBeVisible()
     await expect(
-      page.getByText("Having the opportunity to help others - and feeling good about this")
+      page.locator("#main-content").getByText("Having the opportunity to help others - and feeling good about this")
     ).toBeVisible()
     await expectNoAccessibilityViolations(page)
     await expectNoHorizontalOverflow(page)
 
     await page.getByRole("button", { name: "Next", exact: true }).click()
     await expect(page).toHaveURL(/\/10/)
-    await expect(page.getByText("Being misinformed", { exact: true })).toBeVisible()
+    await expect(page.locator("#main-content").getByText("Being misinformed", { exact: true })).toBeVisible()
     await expect(
-      page.getByText("Worrying about other people in the forum", { exact: true })
+      page.locator("#main-content").getByText("Worrying about other people in the forum", { exact: true })
     ).toBeVisible()
     await expectNoAccessibilityViolations(page)
   })
@@ -927,9 +1004,9 @@ test.describe("moderator toolkit", () => {
       "/modules/topic-4-mental-health-on-online-forums/4"
     )
 
-    await expect(page.locator("audio")).toHaveCount(0)
+    await expect(page.locator("#main-content audio")).toHaveCount(0)
     await expect(
-      page.getByTitle("Topic 4: Five Ways to Wellbeing Animation")
+      page.locator("#main-content").getByTitle("Topic 4: Five Ways to Wellbeing Animation")
     ).toHaveAttribute(
       "src",
       "https://estream.lancaster.ac.uk/Embed.aspx?id=66040&code=dx~PJWAMgDtdChyhRIOwqXcejTEOVUeKr"
@@ -942,7 +1019,7 @@ test.describe("moderator toolkit", () => {
     )
 
     await page.getByRole("button", { name: "Transcript" }).click()
-    await expect(page.getByText(/Many of us know the value of talking with others/)).toBeVisible()
+    await expect(page.locator("#main-content").getByText(/Many of us know the value of talking with others/)).toBeVisible()
   })
 
   test("offers a direct download when local media playback fails", async ({ page }) => {
@@ -968,7 +1045,7 @@ test.describe("moderator toolkit", () => {
     await accordionTrigger.focus()
     await page.keyboard.press("Enter")
     await expect(accordionTrigger).toHaveAttribute("aria-expanded", "true")
-    await expect(page.getByText(/Moderators play a crucial role/)).toBeVisible()
+    await expect(page.locator("#main-content").getByText(/Moderators play a crucial role/)).toBeVisible()
 
     const contentTrigger = page.getByRole("button", { name: "The content" })
     await contentTrigger.click()
@@ -978,11 +1055,11 @@ test.describe("moderator toolkit", () => {
     await expect(page).toHaveURL(/\/glossary\/?$/)
 
     await page.goto("/modules/topic-8-encouraging-activity/3")
-    await expect(page.getByText("Open each section below for ideas")).toBeVisible()
-    await expect(page.getByText(/window on the right/i)).toHaveCount(0)
+    await expect(page.locator("#main-content").getByText("Open each section below for ideas")).toBeVisible()
+    await expect(page.locator("#main-content").getByText(/window on the right/i)).toHaveCount(0)
     const slideTrigger = page.getByRole("button", { name: "Do a poll or quiz" })
     await slideTrigger.click()
-    await expect(page.getByText(/brief survey, where users vote/)).toBeVisible()
+    await expect(page.locator("#main-content").getByText(/brief survey, where users vote/)).toBeVisible()
     await expectNoAccessibilityViolations(page)
   })
 
@@ -1631,7 +1708,7 @@ test.describe("moderator toolkit", () => {
   test("uses compact line spacing for course text", async ({ page }) => {
     await page.goto("/modules/topic-6-managing-risk/4")
 
-    const firstParagraph = page.getByText("A risk can be defined as:")
+    const firstParagraph = page.locator("#main-content").getByText("A risk can be defined as:")
     await expect(firstParagraph).toBeVisible()
     await expect(page.getByRole("listitem").filter({ hasText: "The impact" })).toBeVisible()
 

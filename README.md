@@ -47,8 +47,9 @@ pnpm run test:hosting
 pnpm run handover:verify
 ```
 
-The production endpoint is the HTTPS CloudFront URL from SST. See
-[AWS hosting and release](docs/hosting/aws.md) for Azure DevOps, federation and rollback.
+The production endpoint is [https://ipof.co.uk](https://ipof.co.uk). See
+[AWS hosting and release](docs/hosting/aws.md) for local deployment using AWS
+profile `ipof`, verification and rollback.
 
 ## Build a stakeholder release on GitHub
 
@@ -79,5 +80,8 @@ Source discovery material remains in `discovery/Moderator Training Info & Conten
 
 - Product/design notes: `PRODUCT.md`, `DESIGN.md`
 - Decision records: `docs/adr/`
+- AWS custom domain: [IPOF domain runbook](docs/hosting/ipof-custom-domain.md)
+- Analytics: [Consent and provider configuration](docs/hosting/analytics-configuration.md)
+- Sentry: [Diagnostics and source-map setup](docs/hosting/sentry.md)
 - QA screenshots: `artifacts/qa/`
 - Release dependencies: `docs/handover/dependency-inventory.md`

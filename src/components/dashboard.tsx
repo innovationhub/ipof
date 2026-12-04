@@ -184,7 +184,7 @@ export function Dashboard() {
       <header className="border-b bg-card">
         <div className="mx-auto max-w-7xl px-5 py-8 lg:px-10 lg:py-10">
           <div className="max-w-3xl flow-root">
-            <div className="float-right mb-3 ml-4 size-24 overflow-hidden rounded-full bg-white sm:-mt-6 sm:-mr-8 sm:ml-5 sm:size-44">
+            <div className="float-right mb-3 ml-4 size-24 overflow-hidden rounded-full bg-white sm:-mt-6 sm:ml-5 sm:size-44">
               <Image
                 src={withToolkitBasePath("/course-assets/ipof-logo.jpg")}
                 alt="Improving Peer Online Forums"

@@ -23,6 +23,11 @@ export default $config({
       throw new Error("Use sst dev with a personal dev-<name> stage or deploy production")
     }
 
+    const release = process.env.NEXT_PUBLIC_SENTRY_RELEASE ?? (production
+      ? `ipof@${(await import("node:child_process"))
+          .execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim()}`
+      : "")
+
     if (production) {
       const permissionsBoundary = `arn:aws:iam::${accountId}:policy/ipof-production-runtime-boundary`
       $util.runtime.registerStackTransformation(({ type, props, opts }) =>
@@ -40,11 +45,44 @@ export default $config({
     const site = new sst.aws.Nextjs("Toolkit", {
       buildCommand: "pnpm build:aws",
       dev: { command: "pnpm dev:next", url: "http://localhost:3000" },
-      environment: { IPOF_STATIC_EXPORT: "0", NEXT_PUBLIC_IPOF_BASE_PATH: "" },
+      environment: {
+        IPOF_STATIC_EXPORT: "0",
+        NEXT_PUBLIC_IPOF_BASE_PATH: "",
+        ...(production ? {
+          NEXT_PUBLIC_IPOF_GA4_MEASUREMENT_ID: process.env.IPOF_GA4_ENABLED === "1" ? "G-WH62LJ4R8T" : "",
+          NEXT_PUBLIC_IPOF_ANALYTICS_CONSENT_OWNER: "toolkit",
+          NEXT_PUBLIC_SENTRY_DSN: "https://7fef3c93c6ee59db3f4cddfb8c98d7dd@itpiapi.lancaster.ac.uk:9000/67",
+          NEXT_PUBLIC_SENTRY_ENVIRONMENT: "production",
+          NEXT_PUBLIC_SENTRY_RELEASE: release,
+        } : {}),
+      },
+      domain: production ? {
+        name: "ipof.co.uk",
+        aliases: ["www.ipof.co.uk"],
+        cert: "YOUR_ACM_CERTIFICATE_ARN",
+        dns: sst.aws.dns({
+          zone: "YOUR_HOSTED_ZONE_ID",
+          transform: {
+            record(args) {
+              // CloudFront aliases do not support Route 53 target health checks.
+              if (args.aliases) {
+                args.aliases = $util.output(args.aliases).apply((aliases) =>
+                  aliases.map((alias) => ({ ...alias, evaluateTargetHealth: false }))
+                )
+              }
+            },
+          },
+        }),
+      } : undefined,
       protection: "oac",
       server: { runtime: "nodejs24.x" },
       invalidation: { wait: true },
-      transform: firewall ? { cdn: { webAclArn: firewall.arn } } : undefined,
+      transform: firewall ? {
+        cdn: {
+          webAclArn: firewall.arn,
+          transform: { distribution: { isIpv6Enabled: true } },
+        },
+      } : undefined,
     })
 
     return { siteUrl: site.url }

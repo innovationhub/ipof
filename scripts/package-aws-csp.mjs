@@ -27,8 +27,10 @@ writeFileSync(path.join(origin.bundle, "ipof-page-policies.json"), JSON.stringif
   pages,
   notFound,
   fallback: pageCsp("", options),
+  options,
 }))
 copyFileSync(new URL("./lib/aws-page-origin.mjs", import.meta.url), path.join(origin.bundle, "ipof-page-origin.mjs"))
+copyFileSync(new URL("./lib/page-csp.mjs", import.meta.url), path.join(origin.bundle, "ipof-page-csp.mjs"))
 origin.handler = "ipof-page-origin.handler"
 writeFileSync(outputFile, JSON.stringify(output, null, 2))
 console.log(`Packaged Content Security Policy for ${Object.keys(pages).length} routes`)

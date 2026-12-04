@@ -161,10 +161,9 @@ export class AnalyticsClient {
 
     if (consent === "denied") {
       this.pending = []
-      const enabled = [...this.enabledProviders]
       this.enabledProviders = []
       await Promise.all(
-        enabled.map(async (provider) => {
+        this.providers.map(async (provider) => {
           try {
             await provider.disable()
           } catch {

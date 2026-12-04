@@ -18,6 +18,7 @@ import {
 } from "lucide-react"
 
 import { ResetProgressDialog } from "@/components/reset-progress-dialog"
+import { AnalyticsConsentBanner, AnalyticsPreferencesButton } from "@/components/analytics-preferences"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -171,6 +172,7 @@ function SidebarContent({
           <p>Progress and reflections stay on this device.</p>
         </div>
         <ResetProgressDialog sidebar />
+        <AnalyticsPreferencesButton />
       </div>
     </div>
   )
@@ -331,6 +333,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         tabIndex={-1}
         className={cn("min-w-0 outline-none", sidebarCollapsed ? "lg:pl-12" : "lg:pl-[280px]")}
       >
+        <AnalyticsConsentBanner />
         {isLoaded && storageMessage ? (
           <div
             role="status"

@@ -6,9 +6,14 @@
 | CLI profile and region | `ipof`, `eu-west-2` |
 | CloudFront WAF region | `us-east-1` |
 | SST production stage | `production` |
-| Azure DevOps project and environment | `ilancaster/UGA`, `IPOF` |
-| Azure AWS service connection | `aws-ipof-production` |
-| Site path | `/` on the CloudFront HTTPS hostname |
+| Release method | Local SST deployment with AWS profile `ipof` |
+| Site path | `/` at `https://ipof.co.uk` |
+| Domain DNS zone | `YOUR_HOSTED_ZONE_ID` (Route 53) |
+| Additional hostname | `www.ipof.co.uk` |
+
+See the [domain runbook](ipof-custom-domain.md) for registration, certificate
+renewal and DNS details. SST manages the production CloudFront aliases and
+IPv4/IPv6 DNS records using the registered zone and the existing ACM certificate.
 
 ## Local development
 
@@ -17,63 +22,61 @@ the target account before SST can bootstrap. The personal stage runs Next.js
 locally and uses SST bootstrap resources in the workload account. Run
 `pnpm dev:next` for credential-free local development.
 
-## One-time federation setup
+## Local production release
 
-1. Verify the administrative session with
-   `aws --profile ipof --region eu-west-2 sts get-caller-identity`. The account
-   must be `REDACTED_AWS_ACCOUNT_ID`.
-2. Run a personal-stage `pnpm dev` as above to bootstrap SST in
-   `eu-west-2`, then stop the local dev process. Read the state and asset bucket
-   names from the `/sst/bootstrap` Systems Manager parameter in that region.
-3. In the UGA project, create an **AWS** service connection named
-   `aws-ipof-production`. Enable **Use OIDC** and enter
-   `arn:aws:iam::REDACTED_AWS_ACCOUNT_ID:role/ipof-azure-production-deploy` as the
-   role ARN. Scope pipeline permissions to the IPOF release pipeline.
-4. Get the organisation GUID from the AWS Toolkit OIDC issuer and confirm the
-   subject is `sc://ilancaster/UGA/aws-ipof-production`. Use the IAM list of
-   identity providers to check for the exact issuer in the workload account.
-   The AWS Toolkit documents how to capture the claims on the first run.
-   [Azure DevOps OIDC federation](https://aws.amazon.com/blogs/modernizing-with-aws/how-to-federate-into-aws-from-azure-devops-using-openid-connect/)
-5. Deploy the [federation stack](../../infra/azure-federation.yml) before the
-   first production deploy. It creates the deployment role and the permissions
-   boundary SST attaches to production runtime roles. Set `CreateProvider=false` on first stack
-   creation if an independently managed provider for that issuer already exists
-   and its audience includes `api://AzureADTokenExchange`.
+The owner removed the Azure DevOps deployment pipeline on 4 December 2026.
+Production releases run from this checkout using AWS profile `ipof`.
+Keep `SENTRY_AUTH_TOKEN` in the ignored `.env.local` file for source-map uploads;
+it is a build secret and is not included in the Lambda or browser.
 
-   ```sh
-   test "$(aws --profile ipof --region eu-west-2 sts get-caller-identity --query Account --output text)" = REDACTED_AWS_ACCOUNT_ID &&
-     aws --profile ipof --region eu-west-2 cloudformation deploy \
-       --stack-name ipof-azure-federation \
-       --template-file infra/azure-federation.yml \
-       --capabilities CAPABILITY_NAMED_IAM \
-       --parameter-overrides "AzureDevOpsOrganizationId=$ADO_ORG_ID" \
-         "StateBucketName=$SST_STATE_BUCKET" "AssetBucketName=$SST_ASSET_BUCKET"
-   ```
+Run lint, type checks, unit tests, browser tests and a production build before
+release. For consent integration checks, use the test GA4 measurement ID
+and a stub Sentry DSN, keeping the source-map token out of that test build:
 
-6. Set Azure Repos **Build validation** on `main` for the IPOF pipeline. In
-   Azure DevOps, allow the service connection for the IPOF pipeline only and
-   configure branch control to allow protected `refs/heads/main`. Use the
-   `IPOF` environment's exclusive lock to serialise releases.
-7. Run the pipeline for `main` and confirm the AWS Toolkit assumes the
-   expected role. The SST wrapper independently checks the account. The deploy
-   step logs the public URL and runs smoke tests against it.
+The browser suite checks the SDK's actual sampling switch as consent changes.
+Module content assertions use the rendered main area to exclude React's hidden
+streaming buffers.
 
-## First release and rollback
+```sh
+pnpm lint
+pnpm typecheck
+pnpm typecheck:infra
+pnpm test
+NEXT_PUBLIC_IPOF_GA4_MEASUREMENT_ID=G-TEST123 \
+  NEXT_PUBLIC_IPOF_ANALYTICS_CONSENT_OWNER=toolkit \
+  NEXT_PUBLIC_SENTRY_DSN=https://public@sentry.invalid/67 \
+  NEXT_PUBLIC_SENTRY_ENVIRONMENT=test SENTRY_AUTH_TOKEN='' pnpm test:e2e
+```
 
-For a first deployment before sharing the URL, an authorised operator can
-use `IPOF_WAF_COUNT_ONLY=1 AWS_PROFILE=ipof pnpm run deploy --stage production`
-to check WAF matches in its CloudWatch log group. Deploy again with the default
-blocking policy and use the CloudFront URL from `.sst/outputs.json` to run
-`IPOF_DEPLOYED_URL=https://d….cloudfront.net pnpm test:deployed`.
+Verify the target account is `REDACTED_AWS_ACCOUNT_ID`, then deploy and smoke-test:
 
-For rollback, redeploy the last known-good revision to the same production
-stage through the production release workflow or from an authorised
-checkout with `AWS_PROFILE=ipof pnpm run deploy --stage production`. Wait for
-invalidation and run the same smoke tests. Keep the CloudFront distribution
-and its hostname to preserve data already saved by browsers at that origin.
+```sh
+aws --profile ipof sts get-caller-identity --query Account --output text
+AWS_PROFILE=ipof IPOF_GA4_ENABLED=1 pnpm run deploy --stage production
+IPOF_DEPLOYED_URL=https://ipof.co.uk pnpm test:deployed
+```
+
+Google's automatic collection settings were verified before activation. Keep
+`IPOF_GA4_ENABLED=1` on subsequent releases to preserve consent-controlled GA4;
+set it to `0` for a release with GA4 disabled. See the
+[analytics controls](analytics-configuration.md) and [Sentry runbook](sentry.md).
+
+SST attaches the existing `ipof-production-runtime-boundary` IAM policy to
+production runtime roles. That policy is owned by the retained
+`ipof-azure-federation` CloudFormation stack. Retain the stack while its boundary
+is in use, even though the Azure deployment pipeline has been removed.
+
+## Rollback
+
+Redeploy the last known-good revision to the same production stage from a local
+checkout with `AWS_PROFILE=ipof IPOF_GA4_ENABLED=1 pnpm run deploy --stage production`.
+Wait for invalidation and run the same smoke tests. Keep the CloudFront
+distribution and custom domain to preserve data already saved by browsers at
+that origin.
 
 The OpenNext package includes per-route CSP hashes generated from Next.js
 HTML. The Lambda sends the policy for HTML responses. CloudFront hosts the
 app at the origin root, and the separate BHFT export produces its own
-subpath and iframe CSP. Set approved production analytics configuration
-as build-time deployment variables if analytics is enabled.
+subpath and iframe CSP. Dynamic error responses receive hashes for their actual
+HTML so recovery controls and Sentry can run. Approved analytics and Sentry
+ingestion origins are included in the build-time CSP configuration.

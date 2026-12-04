@@ -48,7 +48,7 @@ test.describe("release compatibility smoke", () => {
       Boolean(document.createElement("video").canPlayType('video/mp4; codecs="avc1.4d001f, mp4a.40.2"'))
     )
     if (supportsOverviewCodec) {
-      const video = page.locator("video")
+      const video = page.locator("video:visible")
       await expect(video).toBeVisible()
       await expect(video).toHaveAttribute("src", videoPath)
       await expect(video.locator("track[kind=captions]")).toHaveAttribute("src", captionsPath)
