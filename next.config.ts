@@ -12,10 +12,15 @@ if (basePath && (!basePath.startsWith("/") || basePath.includes("://"))) {
   )
 }
 
+const staticExport = process.env.IPOF_STATIC_EXPORT === "1"
+
 const nextConfig: NextConfig = {
-  output: "export",
+  ...(staticExport ? { output: "export" } : { poweredByHeader: false }),
   trailingSlash: true,
-  basePath,
+  basePath: staticExport ? basePath : "",
+  env: {
+    NEXT_PUBLIC_IPOF_BASE_PATH: staticExport ? basePath : "",
+  },
   images: {
     unoptimized: true,
   },

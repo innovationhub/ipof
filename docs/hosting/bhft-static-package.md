@@ -20,7 +20,7 @@ The delivered application has no dependency on or link to the retiring implement
 Requirements: Node.js 22 and npm are build-time tools only.
 
 ```sh
-pnpm ci
+pnpm install --frozen-lockfile
 pnpm run content:generate
 pnpm run build:bhft
 ```

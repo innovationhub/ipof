@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest"
+import assert from "node:assert/strict"
+import { describe, it } from "node:test"
 
 import { allResources, course, finalQuiz, glossary, modules, topicModules } from "@/content/course"
 
@@ -9,43 +10,39 @@ function plainText(html = "") {
 
 describe("generated course content", () => {
   it("contains the migrated module set and glossary", () => {
-    expect(course.source.templateId).toBe("2880")
-    expect(course.source.baselineSha256).toBe(
-      "92712d50c32421e1dd65584f541495d25cd2832ea08525cd2c752cc525d0676c"
-    )
-    expect(course.source.referenceOnly).toBe(true)
-    expect(course.source.runtimeDependency).toBe(false)
-    expect(modules.length).toBe(11)
-    expect(glossary.length).toBeGreaterThanOrEqual(20)
+    assert.equal(course.source.templateId, "2880")
+    assert.equal(course.source.baselineSha256, "92712d50c32421e1dd65584f541495d25cd2832ea08525cd2c752cc525d0676c")
+    assert.equal(course.source.referenceOnly, true)
+    assert.equal(course.source.runtimeDependency, false)
+    assert.equal(modules.length, 11)
+    assert.ok(glossary.length >= 20)
   })
 
   it("keeps module slugs unique and each module readable", () => {
     const slugs = new Set(modules.map((module) => module.slug))
 
-    expect(slugs.size).toBe(modules.length)
+    assert.equal(slugs.size, modules.length)
     for (const courseModule of modules) {
-      expect(courseModule.title.length).toBeGreaterThan(3)
-      expect(courseModule.steps.length).toBeGreaterThan(0)
+      assert.ok(courseModule.title.length > 3)
+      assert.ok(courseModule.steps.length > 0)
     }
   })
 
   it("identifies exactly ten topic modules", () => {
-    expect(topicModules).toHaveLength(10)
-    expect(topicModules[0].summary).toBe(
-      "Understand who the training is for, why it exists, and how the modules work."
-    )
+    assert.equal(topicModules.length, 10)
+    assert.equal(topicModules[0].summary, "Understand who the training is for, why it exists, and how the modules work.")
     for (const topic of topicModules) {
       const endpoint = topic.steps.find((step) => step.id === topic.completionStepId)
       if (topic.completionStepId) {
-        expect(endpoint?.title).toMatch(/^End of Topic \d+$/)
+        assert.ok(endpoint)
+        assert.match(endpoint.title, /^End of Topic \d+$/)
       }
-      expect(topic.estimatedMinutes).toBe(15)
+      assert.equal(topic.estimatedMinutes, 15)
       if (topic.slug === "topic-10-course-summary") {
-        expect(topic.illustrationUrl).toBe("/course-assets/course-summary.png")
+        assert.equal(topic.illustrationUrl, "/course-assets/course-summary.png")
       } else {
-        expect(topic.illustrationUrl).toMatch(
-          new RegExp(`/course-assets/topic${topicModules.indexOf(topic) + 1}-edit\\.png$`)
-        )
+        assert.ok(topic.illustrationUrl)
+        assert.match(topic.illustrationUrl, new RegExp(`/course-assets/topic${topicModules.indexOf(topic) + 1}-edit\\.png$`))
       }
     }
   })
@@ -55,33 +52,23 @@ describe("generated course content", () => {
       courseModule.steps.filter((step) => step.kind === "media")
     )
 
-    expect(course.source.mediaAssetCount).toBe(10)
-    expect(mediaSteps).toHaveLength(course.source.mediaAssetCount)
-    expect(new Set(mediaSteps.map((step) => step.mediaUrl)).size).toBe(mediaSteps.length)
+    assert.equal(course.source.mediaAssetCount, 10)
+    assert.equal(mediaSteps.length, course.source.mediaAssetCount)
+    assert.equal(new Set(mediaSteps.map((step) => step.mediaUrl)).size, mediaSteps.length)
 
     for (const step of mediaSteps) {
-      expect(step.mediaUrl).toMatch(/^\/media\/(?:videos|audio)\//)
-      expect(step.captionsUrl).toMatch(/^\/media\/captions\/.+\.en\.vtt$/)
-      expect(step.transcript).toBeTruthy()
-      expect(step.mediaApprovalStatus).toBe(
-        "technical-selection-pending-content-owner"
-      )
-      expect(step.captionReviewStatus).toBe("draft-timing-pending-human-review")
-      expect(JSON.stringify(step)).not.toMatch(
-        /xerte\.lancaster\.ac\.uk|Play_Video\.png/i
-      )
+      assert.ok(step.mediaUrl)
+      assert.ok(step.captionsUrl)
+      assert.match(step.mediaUrl, /^\/media\/(?:videos|audio)\//)
+      assert.match(step.captionsUrl, /^\/media\/captions\/.+\.en\.vtt$/)
+      assert.ok(step.transcript)
+      assert.equal(step.mediaApprovalStatus, "technical-selection-pending-content-owner")
+      assert.equal(step.captionReviewStatus, "draft-timing-pending-human-review")
+      assert.doesNotMatch(JSON.stringify(step), /xerte\.lancaster\.ac\.uk|Play_Video\.png/i)
     }
 
-    expect(
-      mediaSteps.find((step) => step.id === "PG1725876756792")?.externalMediaUrl
-    ).toBe(
-      "https://estream.lancaster.ac.uk/View.aspx?id=66040~5d~uUTFHGgELN&saml=1"
-    )
-    expect(
-      mediaSteps.find((step) => step.id === "PG1725876756792")?.embedMediaUrl
-    ).toBe(
-      "https://estream.lancaster.ac.uk/Embed.aspx?id=66040&code=dx~PJWAMgDtdChyhRIOwqXcejTEOVUeKr"
-    )
+    assert.equal(mediaSteps.find((step) => step.id === "PG1725876756792")?.externalMediaUrl, "https://estream.lancaster.ac.uk/View.aspx?id=66040~5d~uUTFHGgELN&saml=1")
+    assert.equal(mediaSteps.find((step) => step.id === "PG1725876756792")?.embedMediaUrl, "https://estream.lancaster.ac.uk/Embed.aspx?id=66040&code=dx~PJWAMgDtdChyhRIOwqXcejTEOVUeKr")
   })
 
   it("consolidates legacy launchers and hosted alternatives into each canonical media step", () => {
@@ -109,14 +96,14 @@ describe("generated course content", () => {
       "PG1738071781626",
     ]
 
-    expect(consolidatedIds.every((id) => !stepIds.has(id))).toBe(true)
-    expect(
+    assert.equal(consolidatedIds.every((id) => !stepIds.has(id)), true)
+    assert.ok(
       plainText(
         modules
           .find((courseModule) => courseModule.slug === "topic-1-overview")
           ?.steps.find((step) => step.id === "PG1717669555498")?.html
-      )
-    ).toContain("please watch the animation")
+      ).includes("please watch the animation")
+    )
   })
 
   it("restores nested column-page learning content and rejects empty required steps", () => {
@@ -144,43 +131,44 @@ describe("generated course content", () => {
           step.supportingResources?.length
       )
 
-    expect(plainText(positiveImpacts?.html)).toContain("Feeling understood")
-    expect(plainText(positiveImpacts?.html)).toContain("Having the opportunity to help others")
-    expect(plainText(negativeImpacts?.html)).toContain("Being misinformed")
-    expect(plainText(negativeImpacts?.html)).toContain("Worrying about other people in the forum")
-    expect(topicFour?.steps).toHaveLength(16)
-    expect(
+    assert.ok(plainText(positiveImpacts?.html).includes("Feeling understood"))
+    assert.ok(plainText(positiveImpacts?.html).includes("Having the opportunity to help others"))
+    assert.ok(plainText(negativeImpacts?.html).includes("Being misinformed"))
+    assert.ok(plainText(negativeImpacts?.html).includes("Worrying about other people in the forum"))
+    assert.equal(topicFour?.steps.length, 16)
+    assert.equal(
       modules
         .flatMap((courseModule) => courseModule.steps)
         .filter((step) => step.required)
-        .every(hasRenderableContent)
-    ).toBe(true)
+        .every(hasRenderableContent),
+      true
+    )
   })
 
   it("normalises resource links with source module context", () => {
     const resources = allResources()
 
-    expect(resources.length).toBeGreaterThan(10)
-    expect(resources.every((resource) => resource.moduleSlug && resource.moduleTitle)).toBe(true)
-    expect(
-      resources.find((resource) => resource.url === "/downloads/five-ways-to-wellbeing.pdf")
-    ).toMatchObject({
+    assert.ok(resources.length > 10)
+    assert.equal(resources.every((resource) => resource.moduleSlug && resource.moduleTitle), true)
+    assert.partialDeepStrictEqual(resources.find((resource) => resource.url === "/downloads/five-ways-to-wellbeing.pdf"), {
       moduleSlug: "topic-4-mental-health-on-online-forums",
       sourceStepOrder: 3,
       sourceResourceId: "PG1722412595115",
     })
-    expect(
+    assert.equal(
       resources.every(
         (resource) =>
           /^https:\/\//.test(resource.url) ||
           /^\/downloads\/[^/]+\.pdf$/.test(resource.url)
-      )
-    ).toBe(true)
-    expect(
+      ),
+      true
+    )
+    assert.equal(
       resources.every(
         (resource) => !/^(?:https?:\/\/|www\.)/i.test(resource.title)
-      )
-    ).toBe(true)
+      ),
+      true
+    )
   })
 
   it("ships governed local assets without retired runtime references", () => {
@@ -190,43 +178,38 @@ describe("generated course content", () => {
       (resource) => resource.kind === "local-download"
     )
 
-    expect(course.source.localCourseAssetCount).toBe(35)
-    expect(course.source.downloadCount).toBe(1)
-    expect(course.source.externalLinkCount).toBe(19)
-    expect(serialized).not.toMatch(
-      /xerte|safelinks\.protection\.outlook|youtubeFwatch/i
-    )
-    expect(downloads).toHaveLength(1)
+    assert.equal(course.source.localCourseAssetCount, 35)
+    assert.equal(course.source.downloadCount, 1)
+    assert.equal(course.source.externalLinkCount, 19)
+    assert.doesNotMatch(serialized, /xerte|safelinks\.protection\.outlook|youtubeFwatch/i)
+    assert.equal(downloads.length, 1)
     for (const download of downloads) {
-      expect(download.url).toMatch(/^\/downloads\/[^/]+\.pdf$/)
-      expect(download.format).toBe("PDF")
-      expect(download.sizeBytes).toBeGreaterThan(0)
-      expect(download.accessibleSummaryHtml).toMatch(/^<h3>/)
+      assert.match(download.url, /^\/downloads\/[^/]+\.pdf$/)
+      assert.equal(download.format, "PDF")
+      assert.ok(download.sizeBytes && download.sizeBytes > 0)
+      assert.ok(download.accessibleSummaryHtml)
+      assert.match(download.accessibleSummaryHtml, /^<h3>/)
     }
   })
 
   it("replaces obsolete welcome controls with standalone navigation guidance", () => {
     const welcome = modules.find((courseModule) => courseModule.slug === "welcome")
 
-    expect(welcome?.steps).toHaveLength(3)
-    expect(welcome?.steps.map((step) => step.contentReviewStatus)).toEqual([
+    assert.equal(welcome?.steps.length, 3)
+    assert.deepEqual(welcome?.steps.map((step) => step.contentReviewStatus), [
       "replacement-navigation-copy-pending-content-owner",
       "replacement-navigation-copy-pending-content-owner",
       "replacement-accessibility-copy-pending-content-owner",
     ])
-    expect(JSON.stringify(welcome)).not.toMatch(
-      /display options|menu icon|left arrow|right arrow/i
-    )
+    assert.doesNotMatch(JSON.stringify(welcome), /display options|menu icon|left arrow|right arrow/i)
   })
 
   it("uses position-independent instructions for migrated interactions", () => {
     const serialized = JSON.stringify(course)
 
-    expect(serialized).not.toMatch(
-      /white box provided on the right|click on the (?:headers|headings) below/i
-    )
-    expect(serialized).toContain("reflection fields below")
-    expect(serialized).toContain("Open each section")
+    assert.doesNotMatch(serialized, /white box provided on the right|click on the (?:headers|headings) below/i)
+    assert.ok(serialized.includes("reflection fields below"))
+    assert.ok(serialized.includes("Open each section"))
   })
 
   it("keeps final self-reflection inside topic 10 and the quiz standalone", () => {
@@ -241,8 +224,8 @@ describe("generated course content", () => {
       .flatMap((step) => step.questions ?? [])
     const matching = finalQuiz.steps.find((step) => step.type === "textMatch")
 
-    expect(oldFinalModule).toBeUndefined()
-    expect(topicTen?.steps.map((step) => step.title)).toEqual([
+    assert.equal(oldFinalModule, undefined)
+    assert.deepEqual(topicTen?.steps.map((step) => step.title), [
       "Course Summary",
       "Well done!",
       "What have we covered?",
@@ -250,12 +233,11 @@ describe("generated course content", () => {
       "Final Self-reflection",
       "Final quiz",
     ])
-    expect(topicTen?.steps.at(-1)?.html).toContain("/quiz")
-    expect(topicTen?.steps.some((step) => step.type === "mcq" || step.type === "textMatch"))
-      .toBe(false)
-    expect(finalQuiz.steps).toHaveLength(10)
-    expect(multipleChoice).toHaveLength(9)
-    expect(multipleChoice?.map((question) => question.mode)).toEqual([
+    assert.ok(topicTen?.steps.at(-1)?.html?.includes("/quiz"))
+    assert.equal(topicTen?.steps.some((step) => step.type === "mcq" || step.type === "textMatch"), false)
+    assert.equal(finalQuiz.steps.length, 10)
+    assert.equal(multipleChoice.length, 9)
+    assert.deepEqual(multipleChoice?.map((question) => question.mode), [
       "single",
       "single",
       "single",
@@ -266,11 +248,10 @@ describe("generated course content", () => {
       "multiple",
       "multiple",
     ])
-    expect(multipleChoice?.every((question) => question.options.length === 4)).toBe(true)
-    expect(multipleChoice?.every((question) => question.options.some((option) => option.correct)))
-      .toBe(true)
-    expect(matching?.maxAttempts).toBe(3)
-    expect(matching?.matches).toHaveLength(3)
+    assert.equal(multipleChoice?.every((question) => question.options.length === 4), true)
+    assert.equal(multipleChoice?.every((question) => question.options.some((option) => option.correct)), true)
+    assert.equal(matching?.maxAttempts, 3)
+    assert.equal(matching?.matches?.length, 3)
   })
 
   it("keeps linked lightbox PDFs beside their parent content instead of making them steps", () => {
@@ -284,16 +265,17 @@ describe("generated course content", () => {
     const community = courseSummary?.steps.find((step) => step.id === "PG1696933937399")
     const allSteps = modules.flatMap((courseModule) => courseModule.steps)
 
-    expect(fiveWays?.supportingResources?.map((resource) => resource.id)).toEqual([
+    assert.deepEqual(fiveWays?.supportingResources?.map((resource) => resource.id), [
       "PG1722412595115",
     ])
-    expect(community?.supportingResources).toBeUndefined()
-    expect(
+    assert.equal(community?.supportingResources, undefined)
+    assert.equal(
       allSteps.some((step) =>
         ["PG1722412595115", "PG1696935343472", "PG1696935550900"].includes(step.id)
-      )
-    ).toBe(false)
-    expect(allSteps.filter((step) => step.kind === "resource")).toHaveLength(0)
+      ),
+      false
+    )
+    assert.equal(allSteps.filter((step) => step.kind === "resource").length, 0)
   })
 
   it("preserves every migrated activity variant with a complete accessible data model", () => {
@@ -303,22 +285,20 @@ describe("generated course content", () => {
     const diagram = steps.find((step) => step.type === "annotatedDiagram")
     const opinion = steps.find((step) => step.type === "opinion")
 
-    expect(accordions).toHaveLength(11)
-    expect(accordions.every((step) => (step.items?.length ?? 0) > 0)).toBe(true)
-    expect(sequentialSlides).toHaveLength(5)
-    expect(sequentialSlides.every((step) => (step.items?.length ?? 0) > 0)).toBe(true)
+    assert.equal(accordions.length, 11)
+    assert.equal(accordions.every((step) => (step.items?.length ?? 0) > 0), true)
+    assert.equal(sequentialSlides.length, 5)
+    assert.equal(sequentialSlides.every((step) => (step.items?.length ?? 0) > 0), true)
 
-    expect(diagram?.imageUrl).toBe("/course-assets/emotions-wheel.png")
-    expect(diagram?.imageAlt).toBe("Emotions colour wheel")
-    expect(diagram?.reveals).toHaveLength(6)
-    expect(diagram?.reveals?.every((reveal) => reveal.title && reveal.html)).toBe(true)
+    assert.equal(diagram?.imageUrl, "/course-assets/emotions-wheel.png")
+    assert.equal(diagram?.imageAlt, "Emotions colour wheel")
+    assert.equal(diagram?.reveals?.length, 6)
+    assert.equal(diagram?.reveals?.every((reveal) => reveal.title && reveal.html), true)
 
-    expect(opinion?.activityPrompt).toBe(
-      "How well do you currently understand these kinds of challenges?"
-    )
-    expect(opinion?.activityOptions).toHaveLength(4)
-    expect(new Set(opinion?.activityOptions?.map((option) => option.id))).toHaveLength(4)
-    expect(opinion?.activityFeedback).toContain("where could you find more resources")
+    assert.equal(opinion?.activityPrompt, "How well do you currently understand these kinds of challenges?")
+    assert.equal(opinion?.activityOptions?.length, 4)
+    assert.equal(new Set(opinion?.activityOptions?.map((option) => option.id)).size, 4)
+    assert.ok(opinion?.activityFeedback?.includes("where could you find more resources"))
   })
 
   it("retains every source reflection field with a stable prompt identifier", () => {
@@ -327,9 +307,9 @@ describe("generated course content", () => {
     )
     const prompts = reflectionSteps.flatMap((step) => step.prompts ?? [])
 
-    expect(reflectionSteps).toHaveLength(9)
-    expect(prompts).toHaveLength(20)
-    expect(new Set(prompts.map((prompt) => prompt.id))).toHaveLength(20)
-    expect(prompts.every((prompt) => prompt.prompt.trim().length > 0)).toBe(true)
+    assert.equal(reflectionSteps.length, 9)
+    assert.equal(prompts.length, 20)
+    assert.equal(new Set(prompts.map((prompt) => prompt.id)).size, 20)
+    assert.equal(prompts.every((prompt) => prompt.prompt.trim().length > 0), true)
   })
 })

@@ -1,58 +1,33 @@
-import { afterEach, describe, expect, it, vi } from "vitest"
+import assert from "node:assert/strict"
+import { describe, it } from "node:test"
 
-afterEach(() => {
-  vi.unstubAllEnvs()
-  vi.resetModules()
-})
+import { createToolkitPaths } from "@/lib/base-path"
 
 describe("toolkit base path", () => {
-  it("leaves root deployment paths unchanged", async () => {
-    vi.stubEnv("NEXT_PUBLIC_IPOF_BASE_PATH", "")
-    const { prefixToolkitHtml, withToolkitBasePath } = await import("./base-path")
+  it("preserves root deployment paths", () => {
+    const { prefixToolkitHtml, withToolkitBasePath } = createToolkitPaths("")
 
-    expect(withToolkitBasePath("/media/video.mp4")).toBe("/media/video.mp4")
-    expect(prefixToolkitHtml('<img src="/course-assets/topic.png">')).toBe(
-      '<img src="/course-assets/topic.png">'
+    assert.equal(withToolkitBasePath("/media/video.mp4"), "/media/video.mp4")
+    assert.equal(prefixToolkitHtml('<img src="/course-assets/topic.png">'), '<img src="/course-assets/topic.png">')
+  })
+
+  it("prefixes local assets and HTML references once", () => {
+    const { prefixToolkitHtml, withToolkitBasePath } = createToolkitPaths("/toolkit/")
+
+    assert.equal(withToolkitBasePath("/media/video.mp4"), "/toolkit/media/video.mp4")
+    assert.equal(withToolkitBasePath("/toolkit/media/video.mp4"), "/toolkit/media/video.mp4")
+    assert.equal(withToolkitBasePath("/toolkit"), "/toolkit")
+    assert.equal(
+      prefixToolkitHtml('<a href="/accessibility">Help</a><img src="/course-assets/topic.png">'),
+      '<a href="/toolkit/accessibility">Help</a><img src="/toolkit/course-assets/topic.png">'
     )
   })
 
-  it("prefixes local assets and HTML references once", async () => {
-    vi.stubEnv(
-      "NEXT_PUBLIC_IPOF_BASE_PATH",
-      "/mental-health-forum-moderator-toolkit/"
-    )
-    const { prefixToolkitHtml, withToolkitBasePath } = await import("./base-path")
+  it("preserves external, protocol-relative and fragment references", () => {
+    const { withToolkitBasePath } = createToolkitPaths("/toolkit")
 
-    expect(withToolkitBasePath("/media/video.mp4")).toBe(
-      "/mental-health-forum-moderator-toolkit/media/video.mp4"
-    )
-    expect(
-      withToolkitBasePath(
-        "/mental-health-forum-moderator-toolkit/media/video.mp4"
-      )
-    ).toBe("/mental-health-forum-moderator-toolkit/media/video.mp4")
-    expect(
-      prefixToolkitHtml(
-        '<a href="/accessibility">Help</a><img src="/course-assets/topic.png">'
-      )
-    ).toBe(
-      '<a href="/mental-health-forum-moderator-toolkit/accessibility">Help</a><img src="/mental-health-forum-moderator-toolkit/course-assets/topic.png">'
-    )
-  })
-
-  it("does not modify external, protocol-relative or fragment references", async () => {
-    vi.stubEnv(
-      "NEXT_PUBLIC_IPOF_BASE_PATH",
-      "/mental-health-forum-moderator-toolkit"
-    )
-    const { withToolkitBasePath } = await import("./base-path")
-
-    expect(withToolkitBasePath("https://www.nhs.uk/")).toBe(
-      "https://www.nhs.uk/"
-    )
-    expect(withToolkitBasePath("//cdn.example/image.png")).toBe(
-      "//cdn.example/image.png"
-    )
-    expect(withToolkitBasePath("#content")).toBe("#content")
+    assert.equal(withToolkitBasePath("https://www.nhs.uk/"), "https://www.nhs.uk/")
+    assert.equal(withToolkitBasePath("//cdn.example/image.png"), "//cdn.example/image.png")
+    assert.equal(withToolkitBasePath("#content"), "#content")
   })
 })

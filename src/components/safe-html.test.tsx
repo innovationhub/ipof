@@ -1,11 +1,12 @@
-import { render, screen } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import assert from "node:assert/strict"
+import { describe, it } from "node:test"
+import { renderToStaticMarkup } from "react-dom/server"
 
 import { SafeHtml } from "@/components/safe-html"
 
 describe("SafeHtml", () => {
   it("normalizes migrated blank lines and dash paragraphs", () => {
-    render(
+    const markup = renderToStaticMarkup(
       <SafeHtml
         html={[
           "<p>A risk can be defined as:</p>",
@@ -18,10 +19,8 @@ describe("SafeHtml", () => {
       />
     )
 
-    expect(screen.getByRole("list")).toBeVisible()
-    expect(screen.getAllByRole("listitem")).toHaveLength(3)
-    expect(screen.getByText("The impact")).toBeVisible()
-    expect(screen.getByText(/Any posting against terms/)).toBeVisible()
-    expect(document.querySelectorAll("br")).toHaveLength(0)
+    assert.match(markup, /<ul><li>The identification of a hazard<\/li><li>The likelihood of the hazard occurring<\/li><li>The impact<\/li><\/ul>/)
+    assert.match(markup, /<p>Any posting against terms would be a concern\.<\/p>/)
+    assert.doesNotMatch(markup, /<br\b|&nbsp;/)
   })
 })

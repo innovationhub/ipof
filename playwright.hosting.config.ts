@@ -9,7 +9,9 @@ export default defineConfig({
   fullyParallel: false,
   retries: process.env.CI ? 1 : 0,
   workers: 1,
-  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
+  reporter: process.env.CI
+    ? [["list"], ["html", { open: "never", outputFolder: "playwright-report/hosting" }]]
+    : "list",
   use: {
     baseURL,
     trace: "retain-on-failure",
@@ -17,7 +19,7 @@ export default defineConfig({
     video: "retain-on-failure",
   },
   webServer: {
-    command: `npm run start -- --hostname 127.0.0.1 --port ${port} --base-path ${basePath} --host-fixture tests/fixtures/bhft-host.html`,
+    command: `node scripts/serve-static-export.mjs --hostname 127.0.0.1 --port ${port} --base-path ${basePath} --host-fixture tests/fixtures/bhft-host.html`,
     url: `${baseURL}/bhft-host/`,
     reuseExistingServer: false,
     timeout: 120_000,

@@ -27,7 +27,7 @@ test.describe("release compatibility smoke", () => {
   test("renders representative routes without accessibility or reflow regressions", async ({
     page,
   }) => {
-    await expectAccessiblePage(page, "/", "Mental Health Forum Moderator Training")
+    await expectAccessiblePage(page, "/", "Mental Health Forum Moderator Toolkit")
     await expectAccessiblePage(
       page,
       "/modules/topic-1-overview",
@@ -39,19 +39,26 @@ test.describe("release compatibility smoke", () => {
     await expectAccessiblePage(page, "/accessibility", "Accessibility statement")
   })
 
-  test("loads local media, captions and transcript controls", async ({ page }) => {
+  test("loads local media and captions and offers a transcript on every browser", async ({ page, request }) => {
     await page.goto("/modules/topic-1-overview/3")
 
-    const video = page.locator("video")
-    await expect(video).toBeVisible()
-    await expect(video.locator("source")).toHaveAttribute(
-      "src",
-      "/media/videos/overview.mp4"
+    const videoPath = "/media/videos/overview.mp4"
+    const captionsPath = "/media/captions/overview.en.vtt"
+    const supportsOverviewCodec = await page.evaluate(() =>
+      Boolean(document.createElement("video").canPlayType('video/mp4; codecs="avc1.4d001f, mp4a.40.2"'))
     )
-    await expect(video.locator("track[kind=captions]")).toHaveAttribute(
-      "src",
-      "/media/captions/overview.en.vtt"
-    )
+    if (supportsOverviewCodec) {
+      const video = page.locator("video")
+      await expect(video).toBeVisible()
+      await expect(video).toHaveAttribute("src", videoPath)
+      await expect(video.locator("track[kind=captions]")).toHaveAttribute("src", captionsPath)
+    } else {
+      await expect(page.getByRole("link", { name: "Download the media file instead" }))
+        .toHaveAttribute("href", videoPath)
+    }
+    expect((await request.head(videoPath)).ok()).toBe(true)
+    expect(await (await request.get(captionsPath)).text()).toMatch(/^WEBVTT/)
+
     await page.getByRole("button", { name: "Transcript" }).click()
     await expect(page.getByText("Welcome to our moderator training overview.")).toBeVisible()
   })

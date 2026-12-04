@@ -1,6 +1,5 @@
-// @vitest-environment node
-
-import { describe, expect, it } from "vitest"
+import assert from "node:assert/strict"
+import { describe, it } from "node:test"
 
 import { buildRuntimeAssetResolver } from "./runtime-assets.mjs"
 
@@ -50,21 +49,16 @@ describe("runtime asset governance", () => {
       "https://example.org/old"
     )}`
 
-    expect(
-      resolver.rewriteHtml(`<a href="${protectedLink}">${protectedLink}</a>`)
-    ).toBe(
-      '<a href="https://example.org/current" target="_blank" rel="noopener noreferrer">Current guidance</a>'
-    )
+    assert.equal(resolver.rewriteHtml(`<a href="${protectedLink}">${protectedLink}</a>`), '<a href="https://example.org/current" target="_blank" rel="noopener noreferrer">Current guidance</a>')
   })
 
   it("corrects the governed malformed video destination", () => {
     const resolver = buildRuntimeAssetResolver(policy())
 
-    expect(
+    assert.equal(
       resolver.rewriteHtml(
         '<a href="https://www.youtubeFwatch?v=1Evwgu369Jw&amp;ab_channel=RSA">Watch</a>'
-      )
-    ).toBe(
+      ),
       '<a href="https://www.youtube.com/watch?v=1Evwgu369Jw" target="_blank" rel="noopener noreferrer">Watch</a>'
     )
   })
@@ -74,22 +68,24 @@ describe("runtime asset governance", () => {
     const prefix =
       "https://xerte.lancaster.ac.uk/USER-FILES/2880-pilgrims-Nottingham/"
 
-    expect(
+    assert.equal(
       resolver.rewriteHtml(
         `<img src="${prefix}media/Forum_moderation/Topic%201.png" alt="Topic">`
-      )
-    ).toBe('<img src="/course-assets/topic-1.png" alt="Topic">')
-    expect(
+      ),
+      '<img src="/course-assets/topic-1.png" alt="Topic">'
+    )
+    assert.equal(
       resolver.rewriteHtml(
         `<p><img src="${prefix}media/Forum_moderation/Play_Video.png" alt="Play"></p>`
-      )
-    ).toBe("")
+      ),
+      ""
+    )
   })
 
   it("adds local download metadata without exposing migration internals", () => {
     const resolver = buildRuntimeAssetResolver(policy())
 
-    expect(resolver.metadataForUrl("/downloads/guide.pdf")).toEqual({
+    assert.deepEqual(resolver.metadataForUrl("/downloads/guide.pdf"), {
       kind: "local-download",
       title: "Moderator guide",
       format: "PDF",
@@ -102,8 +98,10 @@ describe("runtime asset governance", () => {
   it("fails closed for an unreviewed external destination", () => {
     const resolver = buildRuntimeAssetResolver(policy())
 
-    expect(() =>
-      resolver.rewriteHtml('<a href="https://unreviewed.example/">Unknown</a>')
-    ).toThrow("Ungoverned external link")
+    assert.throws(
+      () =>
+      resolver.rewriteHtml('<a href="https://unreviewed.example/">Unknown</a>'),
+      /Ungoverned external link/
+    )
   })
 })

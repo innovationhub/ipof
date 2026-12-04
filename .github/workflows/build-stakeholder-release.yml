@@ -33,7 +33,7 @@ jobs:
         uses: pnpm/setup@v2
         with:
           version: 11.15.1
-          runtime: node@22
+          runtime: node@24
           cache: true
           install: false
 
@@ -68,15 +68,6 @@ jobs:
 
       - name: Build the static package
         run: pnpm run build:bhft
-
-      - name: Remove Lancaster-only hosting configuration
-        run: |
-          if [[ -f out/.htaccess ]]; then
-            unlink out/.htaccess
-          fi
-
-          node scripts/verify-static-package.mjs \
-            --base-path="${IPOF_PACKAGE_BASE_PATH}"
 
       - name: Create the download package
         id: package

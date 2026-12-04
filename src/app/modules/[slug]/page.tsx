@@ -9,6 +9,8 @@ type ModulePageProps = {
   params: Promise<{ slug: string }>
 }
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return modules.map((module) => ({ slug: module.slug }))
 }

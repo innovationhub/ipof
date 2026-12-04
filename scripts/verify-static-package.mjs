@@ -2,6 +2,8 @@ import crypto from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
 
+import { analyticsCsp, pageCsp } from "./lib/page-csp.mjs"
+
 const root = process.cwd()
 const outputDir = path.join(root, "out")
 const configuredBasePath =
@@ -29,40 +31,7 @@ function sha256(value) {
   return crypto.createHash("sha256").update(value).digest("hex")
 }
 
-function cspHash(value) {
-  return `'sha256-${crypto.createHash("sha256").update(value).digest("base64")}'`
-}
-
-function httpsOrigin(value) {
-  if (!value) return undefined
-  try {
-    const url = new URL(value)
-    return url.protocol === "https:" ? url.origin : undefined
-  } catch {
-    return undefined
-  }
-}
-
-const posthogKey = process.env.NEXT_PUBLIC_IPOF_POSTHOG_KEY?.trim()
-const posthogOrigin = httpsOrigin(process.env.NEXT_PUBLIC_IPOF_POSTHOG_HOST)
-const posthogConfigured = Boolean(posthogKey && posthogOrigin)
-const ga4MeasurementId =
-  process.env.NEXT_PUBLIC_IPOF_GA4_MEASUREMENT_ID?.trim()
-const ga4Configured = Boolean(
-  ga4MeasurementId && /^G-[A-Z0-9]+$/.test(ga4MeasurementId)
-)
-const analyticsScriptOrigins = ga4Configured
-  ? ["https://www.googletagmanager.com"]
-  : []
-const analyticsConnectOrigins = [
-  ...(ga4Configured
-    ? [
-        "https://www.google-analytics.com",
-        "https://region1.google-analytics.com",
-      ]
-    : []),
-  ...(posthogConfigured ? [posthogOrigin] : []),
-]
+const analytics = analyticsCsp()
 
 const files = filesBelow(outputDir).sort()
 const requiredFiles = [
@@ -124,26 +93,10 @@ for (const file of htmlFiles) {
     }
   }
 
-  const inlineScripts = [
-    ...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi),
-  ]
-    .map((match) => match[1])
-    .filter(Boolean)
-  const hashes = [...new Set(inlineScripts.map(cspHash))].sort()
-  routeCsp[file] = [
-    "default-src 'self'",
-    `script-src 'self' ${[...analyticsScriptOrigins, ...hashes].join(" ")}`,
-    "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data:",
-    "media-src 'self'",
-    "frame-src 'self' https://estream.lancaster.ac.uk",
-    "font-src 'self' data:",
-    `connect-src 'self' ${analyticsConnectOrigins.join(" ")}`,
-    "object-src 'none'",
-    "base-uri 'self'",
-    "form-action 'self'",
-    "frame-ancestors 'self' https://*.berkshirehealthcare.nhs.uk",
-  ].join("; ")
+  routeCsp[file] = pageCsp(html, {
+    frameAncestors: "'self' https://*.berkshirehealthcare.nhs.uk",
+    analytics,
+  })
 }
 
 const manifest = {
@@ -161,11 +114,11 @@ const manifest = {
         ? "not-required"
         : "required",
     providers: {
-      posthog: posthogConfigured,
-      ga4: ga4Configured,
+      posthog: analytics.posthog,
+      ga4: analytics.ga4,
     },
-    scriptOrigins: analyticsScriptOrigins,
-    connectOrigins: analyticsConnectOrigins,
+    scriptOrigins: analytics.scriptOrigins,
+    connectOrigins: analytics.connectOrigins,
     identifiersIncludedInManifest: false,
   },
   files: files

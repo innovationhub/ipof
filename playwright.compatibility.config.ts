@@ -8,7 +8,9 @@ export default defineConfig({
   fullyParallel: false,
   retries: 0,
   workers: 1,
-  reporter: "list",
+  reporter: process.env.CI
+    ? [["list"], ["html", { open: "never", outputFolder: "playwright-report/compatibility" }]]
+    : "list",
   use: {
     baseURL,
     trace: "retain-on-failure",
@@ -23,10 +25,9 @@ export default defineConfig({
   },
   projects: [
     {
-      name: "installed-chrome",
+      name: "chromium-desktop-engine",
       use: {
         ...devices["Desktop Chrome"],
-        channel: "chrome",
       },
     },
     {

@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest"
+import assert from "node:assert/strict"
+import { describe, it } from "node:test"
 
 import { topicModules } from "@/content/course"
 import {
@@ -47,28 +48,28 @@ function memoryStorage(initial: Record<string, string> = {}): ProgressStorage {
 describe("progress model", () => {
   it("starts topics at zero percent and not started", () => {
     const progress = createEmptyProgress()
-    expect(modulePercent(courseModule, progress)).toBe(0)
-    expect(moduleStatus(courseModule, progress)).toBe("not-started")
+    assert.equal(modulePercent(courseModule, progress), 0)
+    assert.equal(moduleStatus(courseModule, progress), "not-started")
   })
 
   it("marks steps without completing a topic before its endpoint", () => {
     const once = completeStep(createEmptyProgress(), courseModule, firstStep.id)
     const twice = completeStep(once, courseModule, firstStep.id)
 
-    expect(twice.completedStepIds[courseModule.slug]).toEqual([firstStep.id])
-    expect(modulePercent(courseModule, twice)).toBeGreaterThan(0)
-    expect(modulePercent(courseModule, twice)).toBeLessThan(100)
-    expect(moduleStatus(courseModule, twice)).toBe("in-progress")
+    assert.deepEqual(twice.completedStepIds[courseModule.slug], [firstStep.id])
+    assert.ok(modulePercent(courseModule, twice) > 0)
+    assert.ok(modulePercent(courseModule, twice) < 100)
+    assert.equal(moduleStatus(courseModule, twice), "in-progress")
   })
 
   it("marks completed steps incomplete again", () => {
     const completed = completeStep(createEmptyProgress(), courseModule, firstStep.id)
     const incomplete = uncompleteStep(completed, courseModule, firstStep.id)
 
-    expect(incomplete.completedStepIds[courseModule.slug]).toBeUndefined()
-    expect(modulePercent(courseModule, incomplete)).toBe(0)
-    expect(moduleStatus(courseModule, incomplete)).toBe("in-progress")
-    expect(incomplete.lastLocation).toEqual({
+    assert.equal(incomplete.completedStepIds[courseModule.slug], undefined)
+    assert.equal(modulePercent(courseModule, incomplete), 0)
+    assert.equal(moduleStatus(courseModule, incomplete), "in-progress")
+    assert.deepEqual(incomplete.lastLocation, {
       moduleSlug: courseModule.slug,
       stepId: firstStep.id,
     })
@@ -78,19 +79,19 @@ describe("progress model", () => {
     const completed = completeRequiredSteps()
     const incomplete = uncompleteStep(completed, courseModule, endpoint.id)
 
-    expect(incomplete.completedStepIds[courseModule.slug]).not.toContain(endpoint.id)
-    expect(incomplete.completedTopicIds).toEqual([])
-    expect(modulePercent(courseModule, incomplete)).toBeLessThan(100)
-    expect(moduleStatus(courseModule, incomplete)).toBe("in-progress")
+    assert.ok(!incomplete.completedStepIds[courseModule.slug].includes(endpoint.id))
+    assert.deepEqual(incomplete.completedTopicIds, [])
+    assert.ok(modulePercent(courseModule, incomplete) < 100)
+    assert.equal(moduleStatus(courseModule, incomplete), "in-progress")
   })
 
   it("records the last location without completing a skipped-to end screen", () => {
     const progress = setLastStep(createEmptyProgress(), courseModule, endpoint.id)
 
-    expect(progress.completedTopicIds).toEqual([])
-    expect(modulePercent(courseModule, progress)).toBe(0)
-    expect(moduleStatus(courseModule, progress)).toBe("in-progress")
-    expect(progress.lastLocation).toEqual({
+    assert.deepEqual(progress.completedTopicIds, [])
+    assert.equal(modulePercent(courseModule, progress), 0)
+    assert.equal(moduleStatus(courseModule, progress), "in-progress")
+    assert.deepEqual(progress.lastLocation, {
       moduleSlug: courseModule.slug,
       stepId: endpoint.id,
     })
@@ -99,28 +100,28 @@ describe("progress model", () => {
   it("does not complete a topic when only its end screen is marked complete", () => {
     const progress = completeStep(createEmptyProgress(), courseModule, endpoint.id)
 
-    expect(progress.completedStepIds[courseModule.slug]).toEqual([endpoint.id])
-    expect(progress.completedTopicIds).toEqual([])
-    expect(modulePercent(courseModule, progress)).toBeGreaterThan(0)
-    expect(modulePercent(courseModule, progress)).toBeLessThan(100)
-    expect(moduleStatus(courseModule, progress)).toBe("in-progress")
+    assert.deepEqual(progress.completedStepIds[courseModule.slug], [endpoint.id])
+    assert.deepEqual(progress.completedTopicIds, [])
+    assert.ok(modulePercent(courseModule, progress) > 0)
+    assert.ok(modulePercent(courseModule, progress) < 100)
+    assert.equal(moduleStatus(courseModule, progress), "in-progress")
   })
 
   it("completes a topic when all required steps are marked complete", () => {
     const progress = completeRequiredSteps()
 
-    expect(progress.completedTopicIds).toEqual([courseModule.slug])
-    expect(modulePercent(courseModule, progress)).toBe(100)
-    expect(moduleStatus(courseModule, progress)).toBe("complete")
+    assert.deepEqual(progress.completedTopicIds, [courseModule.slug])
+    assert.equal(modulePercent(courseModule, progress), 100)
+    assert.equal(moduleStatus(courseModule, progress), "complete")
   })
 
   it("reports overall completion across exactly ten topics", () => {
     const progress = completeRequiredSteps()
     const summary = progressSummary(topicModules, progress)
 
-    expect(summary.total).toBe(10)
-    expect(summary.complete).toBe(1)
-    expect(summary.percentage).toBe(10)
+    assert.equal(summary.total, 10)
+    assert.equal(summary.complete, 1)
+    assert.equal(summary.percentage, 10)
   })
 
   it("round-trips the versioned record and safely resets unsupported data", () => {
@@ -130,11 +131,10 @@ describe("progress model", () => {
       "I need to ask for support early."
     )
 
-    expect(parseProgress(serializeProgress(progress))).toEqual(progress)
-    expect(parseProgress("not json")).toEqual(createEmptyProgress())
-    expect(parseProgress(JSON.stringify({ schemaVersion: 99 }))).toEqual(
-      createEmptyProgress()
-    )
+    const serialized = serializeProgress(progress)
+    assert.deepEqual(JSON.parse(serializeProgress(parseProgress(serialized))), JSON.parse(serialized))
+    assert.deepEqual(parseProgress("not json"), createEmptyProgress())
+    assert.deepEqual(parseProgress(JSON.stringify({ schemaVersion: 99 })), createEmptyProgress())
   })
 
   it("migrates the legacy namespace, location and completed required steps", () => {
@@ -148,16 +148,18 @@ describe("progress model", () => {
     const stored = readStoredProgress(storage)
     const migrated = inferCompletedTopics(stored.progress, topicModules)
 
-    expect(stored.migrated).toBe(true)
-    expect(migrated.lastLocation).toEqual({
+    assert.equal(stored.migrated, true)
+    assert.deepEqual(migrated.lastLocation, {
       moduleSlug: courseModule.slug,
       stepId: endpoint.id,
     })
-    expect(migrated.completedTopicIds).toEqual([courseModule.slug])
+    assert.deepEqual(migrated.completedTopicIds, [courseModule.slug])
 
     writeStoredProgress(storage, migrated, true)
-    expect(storage.getItem(PROGRESS_STORAGE_KEY)).toContain('"schemaVersion":1')
-    expect(storage.getItem(LEGACY_PROGRESS_STORAGE_KEY)).toBeNull()
+    const current = storage.getItem(PROGRESS_STORAGE_KEY)
+    assert.ok(current)
+    assert.match(current, /"schemaVersion":1/)
+    assert.equal(storage.getItem(LEGACY_PROGRESS_STORAGE_KEY), null)
   })
 
   it("prunes topic completion when only the end screen was visited", () => {
@@ -173,8 +175,8 @@ describe("progress model", () => {
       topicModules
     )
 
-    expect(progress.completedTopicIds).toEqual([])
-    expect(progress.lastLocation).toEqual({
+    assert.deepEqual(progress.completedTopicIds, [])
+    assert.deepEqual(progress.lastLocation, {
       moduleSlug: courseModule.slug,
       stepId: endpoint.id,
     })
@@ -194,10 +196,10 @@ describe("progress model", () => {
       })
     )
 
-    expect(progress.completedStepIds["topic-1-overview"]).toEqual([
+    assert.deepEqual(progress.completedStepIds["topic-1-overview"], [
       "PG1717669555498",
     ])
-    expect(progress.lastLocation).toEqual({
+    assert.deepEqual(progress.lastLocation, {
       moduleSlug: "topic-1-overview",
       stepId: "PG1717669555498",
     })
@@ -214,11 +216,12 @@ describe("progress model", () => {
       })
     )
 
-    expect(
+    assert.equal(
       progress.reflectionDrafts[
         "topic-10-course-summary:PG1696942961967:PG1696942961974"
-      ]
-    ).toBe("The summary helped me consolidate the training.")
+      ],
+      "The summary helped me consolidate the training."
+    )
   })
 
   it("resets course state without erasing private reflections", () => {
@@ -229,9 +232,9 @@ describe("progress model", () => {
     )
     const reset = resetCourseProgress(progress)
 
-    expect(reset.completedTopicIds).toEqual([])
-    expect(reset.lastLocation).toBeUndefined()
-    expect(reset.reflectionDrafts).toEqual({ private: "Keep this" })
+    assert.deepEqual(reset.completedTopicIds, [])
+    assert.equal(reset.lastLocation, undefined)
+    assert.deepEqual(reset.reflectionDrafts, { private: "Keep this" })
   })
 
   it("clears one reflection without changing other private drafts", () => {
@@ -243,10 +246,10 @@ describe("progress model", () => {
       },
     }
 
-    expect(clearReflectionDraft(progress, "first").reflectionDrafts).toEqual({
+    assert.deepEqual(clearReflectionDraft(progress, "first").reflectionDrafts, {
       second: "Ask for support.",
     })
-    expect(progress.reflectionDrafts).toHaveProperty("first")
+    assert.ok(Object.hasOwn(progress.reflectionDrafts, "first"))
   })
 
   it("clears all reflections without changing course state", () => {
@@ -256,9 +259,9 @@ describe("progress model", () => {
     }
     const cleared = clearAllReflectionDrafts(progress)
 
-    expect(cleared.reflectionDrafts).toEqual({})
-    expect(cleared.completedTopicIds).toEqual([courseModule.slug])
-    expect(cleared.lastLocation).toEqual(progress.lastLocation)
+    assert.deepEqual(cleared.reflectionDrafts, {})
+    assert.deepEqual(cleared.completedTopicIds, [courseModule.slug])
+    assert.deepEqual(cleared.lastLocation, progress.lastLocation)
   })
 
   it("surfaces storage exceptions to callers instead of corrupting state", () => {
@@ -274,9 +277,7 @@ describe("progress model", () => {
       },
     }
 
-    expect(() => readStoredProgress(failingStorage)).toThrow("Blocked")
-    expect(() => writeStoredProgress(failingStorage, createEmptyProgress())).toThrow(
-      "Quota"
-    )
+    assert.throws(() => readStoredProgress(failingStorage), /Blocked/)
+    assert.throws(() => writeStoredProgress(failingStorage, createEmptyProgress()), /Quota/)
   })
 })

@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest"
+import assert from "node:assert/strict"
+import { describe, it } from "node:test"
 
 import { glossaryHref, safeModuleReturnPath } from "@/lib/navigation"
 
@@ -6,13 +7,11 @@ describe("toolkit navigation", () => {
   it("preserves an exact module step as a glossary return path", () => {
     const path = "/modules/topic-4-mental-health-on-online-forums/14"
 
-    expect(glossaryHref(path)).toBe(
-      "/glossary?returnTo=%2Fmodules%2Ftopic-4-mental-health-on-online-forums%2F14"
-    )
-    expect(safeModuleReturnPath(path)).toBe(path)
+    assert.equal(glossaryHref(path), "/glossary?returnTo=%2Fmodules%2Ftopic-4-mental-health-on-online-forums%2F14")
+    assert.equal(safeModuleReturnPath(path), path)
   })
 
-  it.each([
+  const unsafePaths = [
     "https://example.com/modules/topic-1-overview/2",
     "//example.com/modules/topic-1-overview",
     "/resources",
@@ -22,7 +21,10 @@ describe("toolkit navigation", () => {
     "/modules/topic-1-overview/two",
     "/modules/topic-1-overview/2?next=https://example.com",
     "/modules/topic-1-overview#section",
-  ])("rejects unsafe or unsupported return path %s", (path) => {
-    expect(safeModuleReturnPath(path)).toBeUndefined()
-  })
+  ]
+  for (const path of unsafePaths) {
+    it(`rejects unsafe or unsupported return path ${path}`, () => {
+      assert.equal(safeModuleReturnPath(path), undefined)
+    })
+  }
 })

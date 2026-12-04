@@ -1,27 +1,30 @@
-const configuredBasePath = process.env.NEXT_PUBLIC_IPOF_BASE_PATH ?? ""
+export function createToolkitPaths(configuredBasePath: string) {
+  const basePath = configuredBasePath.replace(/\/+$/, "")
 
-export const toolkitBasePath =
-  configuredBasePath === "/"
-    ? ""
-    : configuredBasePath.replace(/\/+$/, "")
-
-export function withToolkitBasePath(value: string) {
-  if (
-    !value ||
-    !value.startsWith("/") ||
-    value.startsWith("//") ||
-    (toolkitBasePath && value.startsWith(`${toolkitBasePath}/`))
-  ) {
-    return value
+  function withToolkitBasePath(value: string) {
+    if (
+      !value.startsWith("/") ||
+      value.startsWith("//") ||
+      value === basePath ||
+      value.startsWith(`${basePath}/`)
+    ) {
+      return value
+    }
+    return `${basePath}${value}`
   }
-  return `${toolkitBasePath}${value}`
+
+  function prefixToolkitHtml(html: string) {
+    if (!basePath) return html
+    return html.replace(
+      /\b(href|src)="(\/(?!\/)[^"]*)"/gi,
+      (_match, attribute: string, value: string) =>
+        `${attribute}="${withToolkitBasePath(value)}"`
+    )
+  }
+
+  return { prefixToolkitHtml, withToolkitBasePath }
 }
 
-export function prefixToolkitHtml(html: string) {
-  if (!toolkitBasePath) return html
-  return html.replace(
-    /\b(href|src)="(\/(?!\/)[^"]*)"/gi,
-    (_match, attribute: string, value: string) =>
-      `${attribute}="${withToolkitBasePath(value)}"`
-  )
-}
+export const { prefixToolkitHtml, withToolkitBasePath } = createToolkitPaths(
+  process.env.NEXT_PUBLIC_IPOF_BASE_PATH ?? ""
+)

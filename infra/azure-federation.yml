@@ -1,0 +1,219 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Azure DevOps OIDC federation for IPOF production
+
+Parameters:
+  AzureDevOpsOrganizationId:
+    Type: String
+    AllowedPattern: '[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}'
+    Description: Azure DevOps organisation ID from the Toolkit OIDC token issuer
+  CreateProvider:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+    Description: Use false for an issuer already managed outside this stack
+  StateBucketName:
+    Type: String
+    AllowedPattern: 'sst-state-[a-z0-9-]+'
+    Description: Existing SST bootstrap state bucket for eu-west-2
+  AssetBucketName:
+    Type: String
+    AllowedPattern: 'sst-asset-[a-z0-9-]+'
+    Description: Existing SST bootstrap asset bucket for eu-west-2
+
+Rules:
+  WorkloadAccount:
+    Assertions:
+      - Assert: !Equals [!Ref 'AWS::AccountId', 'REDACTED_AWS_ACCOUNT_ID']
+        AssertDescription: IPOF federation must be installed in account REDACTED_AWS_ACCOUNT_ID
+
+Conditions:
+  NewProvider: !Equals [!Ref CreateProvider, 'true']
+
+Resources:
+  AzureDevOpsProvider:
+    Type: AWS::IAM::OIDCProvider
+    Condition: NewProvider
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Url: !Sub https://vstoken.dev.azure.com/${AzureDevOpsOrganizationId}
+      ClientIdList: ['api://AzureADTokenExchange']
+
+  RuntimeBoundary:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: ipof-production-runtime-boundary
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: [logs:CreateLogGroup, logs:CreateLogStream, logs:PutLogEvents]
+            Resource: !Sub arn:${AWS::Partition}:logs:eu-west-2:${AWS::AccountId}:log-group:/aws/lambda/ipof-production-*
+          - Effect: Allow
+            Action: [s3:ListBucket, s3:GetObject, s3:PutObject, s3:DeleteObject]
+            Resource: !Sub arn:${AWS::Partition}:s3:::ipof-production-*
+            Condition:
+              StringEquals:
+                aws:ResourceAccount: !Ref 'AWS::AccountId'
+          - Effect: Allow
+            Action: [sqs:SendMessage, sqs:ReceiveMessage, sqs:DeleteMessage, sqs:GetQueueAttributes]
+            Resource: !Sub arn:${AWS::Partition}:sqs:eu-west-2:${AWS::AccountId}:ipof-production-*
+          - Effect: Allow
+            Action: [dynamodb:BatchWriteItem, dynamodb:DescribeTable, dynamodb:GetItem, dynamodb:PutItem, dynamodb:Query, dynamodb:UpdateItem, dynamodb:DeleteItem]
+            Resource: !Sub arn:${AWS::Partition}:dynamodb:eu-west-2:${AWS::AccountId}:table/ipof-production-*
+
+  ProductionDeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: ipof-azure-production-deploy
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument: !Sub
+        - |
+          {
+            "Version": "2012-10-17",
+            "Statement": [{
+              "Effect": "Allow",
+              "Principal": {"Federated": "${ProviderArn}"},
+              "Action": "sts:AssumeRoleWithWebIdentity",
+              "Condition": {
+                "StringEquals": {
+                  "vstoken.dev.azure.com/${AzureDevOpsOrganizationId}:aud": "api://AzureADTokenExchange",
+                  "vstoken.dev.azure.com/${AzureDevOpsOrganizationId}:sub": "sc://ilancaster/UGA/aws-ipof-production"
+                }
+              }
+            }]
+          }
+        - ProviderArn: !If
+            - NewProvider
+            - !GetAtt AzureDevOpsProvider.Arn
+            - !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:oidc-provider/vstoken.dev.azure.com/${AzureDevOpsOrganizationId}
+      Policies:
+        - PolicyName: ipof-sst-deploy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: BootstrapMetadata
+                Effect: Allow
+                Action: [ssm:GetParameter, ssm:GetParameters, ecr:DescribeRepositories]
+                Resource:
+                  - !Sub arn:${AWS::Partition}:ssm:eu-west-2:${AWS::AccountId}:parameter/sst/bootstrap
+                  - !Sub arn:${AWS::Partition}:ecr:eu-west-2:${AWS::AccountId}:repository/sst-asset
+              - Sid: ProductionStateParameters
+                Effect: Allow
+                Action: [ssm:GetParameter, ssm:GetParameters, ssm:PutParameter, ssm:AddTagsToResource, ssm:ListTagsForResource]
+                Resource:
+                  - !Sub arn:${AWS::Partition}:ssm:eu-west-2:${AWS::AccountId}:parameter/sst/passphrase/ipof/production
+                  - !Sub arn:${AWS::Partition}:ssm:eu-west-2:${AWS::AccountId}:parameter/sst/ipof/production/*
+              - Sid: LocateBootstrapBuckets
+                Effect: Allow
+                Action: [s3:GetBucketLocation, s3:ListBucket, s3:ListBucketVersions]
+                Resource:
+                  - !Sub arn:${AWS::Partition}:s3:::${StateBucketName}
+                  - !Sub arn:${AWS::Partition}:s3:::${AssetBucketName}
+              - Sid: BootstrapObjects
+                Effect: Allow
+                Action: [s3:GetObject*, s3:PutObject, s3:DeleteObject, s3:AbortMultipartUpload]
+                Resource:
+                  - !Sub arn:${AWS::Partition}:s3:::${StateBucketName}/*/ipof/production*
+                  - !Sub arn:${AWS::Partition}:s3:::${AssetBucketName}/*
+              - Sid: ApplicationBuckets
+                Effect: Allow
+                Action: 's3:*'
+                Resource:
+                  - !Sub arn:${AWS::Partition}:s3:::ipof-production-*
+                Condition:
+                  StringEqualsIfExists:
+                    aws:ResourceAccount: !Ref 'AWS::AccountId'
+              - Sid: ApplicationRoles
+                Effect: Allow
+                Action:
+                  - iam:DeleteRole
+                  - iam:GetRole
+                  - iam:GetRolePolicy
+                  - iam:ListRolePolicies
+                  - iam:ListAttachedRolePolicies
+                  - iam:ListInstanceProfilesForRole
+                  - iam:ListRoleTags
+                  - iam:PutRolePolicy
+                  - iam:DeleteRolePolicy
+                  - iam:UpdateAssumeRolePolicy
+                  - iam:UpdateRole
+                  - iam:TagRole
+                  - iam:UntagRole
+                Resource: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/ipof-production-*
+              - Sid: CreateBoundedApplicationRoles
+                Effect: Allow
+                Action: [iam:CreateRole, iam:PutRolePermissionsBoundary]
+                Resource: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/ipof-production-*
+                Condition:
+                  ArnEquals:
+                    iam:PermissionsBoundary: !Ref RuntimeBoundary
+              - Sid: AttachLambdaLoggingPolicy
+                Effect: Allow
+                Action: [iam:AttachRolePolicy, iam:DetachRolePolicy]
+                Resource: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/ipof-production-*
+                Condition:
+                  ArnEquals:
+                    iam:PolicyARN: !Sub arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+              - Sid: PassApplicationRoles
+                Effect: Allow
+                Action: iam:PassRole
+                Resource: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/ipof-production-*
+                Condition:
+                  StringEquals:
+                    iam:PassedToService: lambda.amazonaws.com
+              - Sid: ApplicationCompute
+                Effect: Allow
+                Action: 'lambda:*'
+                Resource: !Sub arn:${AWS::Partition}:lambda:eu-west-2:${AWS::AccountId}:function:ipof-production-*
+              - Sid: RevalidationResources
+                Effect: Allow
+                Action: [dynamodb:*, sqs:*]
+                Resource:
+                  - !Sub arn:${AWS::Partition}:dynamodb:eu-west-2:${AWS::AccountId}:table/ipof-production-*
+                  - !Sub arn:${AWS::Partition}:sqs:eu-west-2:${AWS::AccountId}:ipof-production-*
+              - Sid: CloudFrontReadAndCreate
+                Effect: Allow
+                Action: [cloudfront:List*, cloudfront:CreateDistribution, cloudfront:CreateCachePolicy, cloudfront:CreateOriginAccessControl, cloudfront:CreateFunction, cloudfront:CreateKeyValueStore]
+                Resource: '*'
+              - Sid: CloudFrontDeployment
+                Effect: Allow
+                Action: [cloudfront:Get*, cloudfront:Describe*, cloudfront:Update*, cloudfront:Delete*, cloudfront:TagResource, cloudfront:UntagResource, cloudfront:CreateInvalidation, cloudfront:PublishFunction]
+                Resource:
+                  - !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/*
+                  - !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:cache-policy/*
+                  - !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:origin-access-control/*
+                  - !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:function/ipof-production-*
+                  - !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:key-value-store/*
+              - Sid: CloudFrontRoutingEntries
+                Effect: Allow
+                Action: [cloudfront-keyvaluestore:DescribeKeyValueStore, cloudfront-keyvaluestore:GetKey, cloudfront-keyvaluestore:ListKeys, cloudfront-keyvaluestore:UpdateKeys]
+                Resource: !Sub arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:key-value-store/*
+              - Sid: Firewall
+                Effect: Allow
+                Action: [wafv2:*]
+                Resource: !Sub arn:${AWS::Partition}:wafv2:us-east-1:${AWS::AccountId}:global/webacl/ipof-production-site/*
+              - Sid: FirewallDiscovery
+                Effect: Allow
+                Action: [wafv2:ListWebACLs, wafv2:ListLoggingConfigurations, wafv2:GetLoggingConfiguration, wafv2:PutLoggingConfiguration, wafv2:DeleteLoggingConfiguration]
+                Resource: '*'
+                Condition:
+                  StringEquals:
+                    aws:RequestedRegion: us-east-1
+              - Sid: ApplicationLogs
+                Effect: Allow
+                Action: 'logs:*'
+                Resource:
+                  - !Sub arn:${AWS::Partition}:logs:eu-west-2:${AWS::AccountId}:log-group:/aws/lambda/ipof-production-*
+                  - !Sub arn:${AWS::Partition}:logs:us-east-1:${AWS::AccountId}:log-group:aws-waf-logs-ipof-production-site*
+              - Sid: LogDelivery
+                Effect: Allow
+                Action: [logs:DescribeLogGroups, logs:DescribeResourcePolicies, logs:PutResourcePolicy, logs:CreateLogDelivery, logs:DeleteLogDelivery, logs:GetLogDelivery, logs:ListLogDeliveries]
+                Resource: '*'
+                Condition:
+                  StringEquals:
+                    aws:RequestedRegion: [eu-west-2, us-east-1]
+
+Outputs:
+  RoleArn:
+    Value: !GetAtt ProductionDeployRole.Arn

@@ -132,6 +132,11 @@ function ResourcePanel({
 
 function MediaPlayer({ moduleSlug, step }: { moduleSlug: string; step: CourseStep }) {
   const [failed, setFailed] = useState(false)
+  const markFailed = useCallback(() => setFailed(true), [])
+  const checkMedia = useCallback((media: HTMLMediaElement | null) => {
+    // The browser can record a load error before React hydrates the player.
+    if (media?.error) markFailed()
+  }, [markFailed])
 
   if (step.embedMediaUrl) {
     return (
@@ -220,13 +225,14 @@ function MediaPlayer({ moduleSlug, step }: { moduleSlug: string; step: CourseSte
   if (step.mediaFormat === "audio") {
     return (
       <audio
+        ref={checkMedia}
+        src={withToolkitBasePath(step.mediaUrl)}
         className="w-full"
         controls
         preload="metadata"
         aria-label={step.title}
-        onError={() => setFailed(true)}
+        onError={markFailed}
       >
-        <source src={withToolkitBasePath(step.mediaUrl)} type="audio/mp4" />
         {track}
         Your browser does not support the audio element.
       </audio>
@@ -235,14 +241,15 @@ function MediaPlayer({ moduleSlug, step }: { moduleSlug: string; step: CourseSte
 
   return (
     <video
+      ref={checkMedia}
+      src={withToolkitBasePath(step.mediaUrl)}
       className="aspect-video w-full rounded-xl border bg-slate-950"
       controls
       preload="metadata"
       playsInline
       aria-label={step.title}
-      onError={() => setFailed(true)}
+      onError={markFailed}
     >
-      <source src={withToolkitBasePath(step.mediaUrl)} type="video/mp4" />
       {track}
       Your browser does not support the video element.
     </video>

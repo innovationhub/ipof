@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest"
+import assert from "node:assert/strict"
+import { describe, it } from "node:test"
 
 import { glossary } from "@/content/course"
 import {
@@ -11,28 +12,26 @@ describe("glossary reference index", () => {
   it("preserves all governed terms and gives symbols an intentional group", () => {
     const groups = groupGlossaryTerms(glossary)
 
-    expect(groups[0]).toMatchObject({
+    assert.partialDeepStrictEqual(groups[0], {
       key: "symbols",
-      terms: [expect.objectContaining({ term: "#" })],
+      terms: [{ term: "#" }],
     })
-    expect(groups.flatMap((group) => group.terms)).toEqual(glossary)
-    expect(groups.flatMap((group) => group.terms)).toHaveLength(29)
+    assert.deepEqual(groups.flatMap((group) => group.terms), glossary)
+    assert.equal(groups.flatMap((group) => group.terms).length, 29)
   })
 
   it("derives stable alphabet keys", () => {
-    expect(glossaryIndexKey("#")).toBe("symbols")
-    expect(glossaryIndexKey("Avatar")).toBe("A")
-    expect(glossaryIndexKey("  trolling")).toBe("T")
+    assert.equal(glossaryIndexKey("#"), "symbols")
+    assert.equal(glossaryIndexKey("Avatar"), "A")
+    assert.equal(glossaryIndexKey("  trolling"), "T")
   })
 
   it("searches terms and definitions without changing their content", () => {
-    expect(filterGlossaryTerms(glossary, "MODERATOR").map((term) => term.term)).toEqual(
-      expect.arrayContaining(["Community Manager", "Moderator"])
-    )
-    expect(filterGlossaryTerms(glossary, "profile picture")).toEqual([
-      expect.objectContaining({ term: "Avatar" }),
-    ])
-    expect(filterGlossaryTerms(glossary, "not-a-course-term")).toEqual([])
-    expect(filterGlossaryTerms(glossary, "   ")).toEqual(glossary)
+    const moderatorTerms = filterGlossaryTerms(glossary, "MODERATOR").map((term) => term.term)
+    assert.ok(moderatorTerms.includes("Community Manager"))
+    assert.ok(moderatorTerms.includes("Moderator"))
+    assert.deepEqual(filterGlossaryTerms(glossary, "profile picture").map((term) => term.term), ["Avatar"])
+    assert.deepEqual(filterGlossaryTerms(glossary, "not-a-course-term"), [])
+    assert.deepEqual(filterGlossaryTerms(glossary, "   "), glossary)
   })
 })

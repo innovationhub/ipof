@@ -1,6 +1,5 @@
-// @vitest-environment node
-
-import { describe, expect, it } from "vitest"
+import assert from "node:assert/strict"
+import { describe, it } from "node:test"
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
@@ -26,9 +25,9 @@ describe("content baseline", () => {
       })
     )
 
-    expect(verifyContentBaseline(root).templateId).toBe("2880")
+    assert.equal(verifyContentBaseline(root).templateId, "2880")
     fs.writeFileSync(xmlPath, "<learningObject changed=\"true\" />")
-    expect(() => verifyContentBaseline(root)).toThrow("checksum mismatch")
+    assert.throws(() => verifyContentBaseline(root), /checksum mismatch/)
 
     fs.rmSync(root, { recursive: true, force: true })
   })

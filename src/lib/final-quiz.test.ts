@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest"
+import assert from "node:assert/strict"
+import { describe, it } from "node:test"
 
 import {
   finalQuizMatches,
@@ -13,8 +14,8 @@ import {
 
 describe("final quiz", () => {
   it("keeps all canonical learner-facing questions", () => {
-    expect(finalQuizQuestions).toHaveLength(9)
-    expect(finalQuizMatches).toHaveLength(3)
+    assert.equal(finalQuizQuestions.length, 9)
+    assert.equal(finalQuizMatches.length, 3)
   })
 
   it("keeps feedback for every multiple-choice option", () => {
@@ -24,7 +25,7 @@ describe("final quiz", () => {
         .map((option) => `${question.id}:${option.id}`)
     )
 
-    expect(emptyFeedback).toEqual([])
+    assert.deepEqual(emptyFeedback, [])
   })
 
   it("checks single and multiple answers as complete sets", () => {
@@ -35,43 +36,39 @@ describe("final quiz", () => {
       .filter((option) => option.correct)
       .map((option) => option.id)
 
-    expect(isQuestionCorrect(single, singleCorrect)).toBe(true)
-    expect(isQuestionCorrect(single, [])).toBe(false)
-    expect(isQuestionCorrect(multiple, multipleCorrect)).toBe(true)
-    expect(isQuestionCorrect(multiple, multipleCorrect.slice(0, 1))).toBe(false)
+    assert.equal(isQuestionCorrect(single, singleCorrect), true)
+    assert.equal(isQuestionCorrect(single, []), false)
+    assert.equal(isQuestionCorrect(multiple, multipleCorrect), true)
+    assert.equal(isQuestionCorrect(multiple, multipleCorrect.slice(0, 1)), false)
   })
 
   it("scores the matching question in thirds", () => {
     const selections = Object.fromEntries(
       finalQuizMatches.map((match, index) => [match.id, index < 2 ? match.id : "wrong"])
     )
-    expect(matchingCorrectCount(finalQuizMatches, selections)).toBe(2)
-    expect(
-      quizScore(
+    assert.equal(matchingCorrectCount(finalQuizMatches, selections), 2)
+    assert.ok(
+      Math.abs(quizScore(
         finalQuizQuestions,
         {},
         new Set(),
         finalQuizMatches,
         selections
-      )
-    ).toBeCloseTo(2 / 3)
-    expect(formatQuizScore(2 / 3)).toBe("0.67")
+      ) - (2 / 3)) < 0.005
+    )
+    assert.equal(formatQuizScore(2 / 3), "0.67")
   })
 
   it("randomises without mutating or losing answer associations", () => {
     const original = finalQuizQuestions[0].options
     const reordered = shuffled(original, () => 0)
 
-    expect(reordered.map((option) => option.id)).not.toEqual(
-      original.map((option) => option.id)
-    )
-    expect(new Set(reordered)).toEqual(new Set(original))
-    expect(original[0]).toBe(finalQuizQuestions[0].options[0])
+    assert.notDeepEqual(reordered.map((option) => option.id), original.map((option) => option.id))
+    assert.deepEqual(new Set(reordered), new Set(original))
+    assert.equal(original[0], finalQuizQuestions[0].options[0])
   })
 
   it("can reproduce an answer order for hydration", () => {
-    expect(shuffled([1, 2, 3, 4], seededRandom("quiz"))).toEqual(
-      shuffled([1, 2, 3, 4], seededRandom("quiz"))
-    )
+    assert.deepEqual(shuffled([1, 2, 3, 4], seededRandom("quiz")), shuffled([1, 2, 3, 4], seededRandom("quiz")))
   })
 })

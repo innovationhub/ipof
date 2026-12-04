@@ -1,0 +1,14 @@
+steps:
+  - checkout: self
+    clean: true
+
+  - task: UseNode@1
+    displayName: Install Node.js 24
+    inputs:
+      version: 24.x
+
+  - bash: |
+      set -euo pipefail
+      corepack enable
+      pnpm install --frozen-lockfile
+    displayName: Install locked dependencies

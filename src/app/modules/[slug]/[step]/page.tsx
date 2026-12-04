@@ -9,6 +9,8 @@ type ModuleStepPageProps = {
   params: Promise<{ slug: string; step: string }>
 }
 
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return modules.flatMap((module) =>
     module.steps.slice(1).map((_, index) => ({

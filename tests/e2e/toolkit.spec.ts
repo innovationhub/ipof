@@ -28,7 +28,8 @@ async function clearProgress(page: Page) {
 }
 
 async function expectNoAccessibilityViolations(page: Page) {
-  const results = await new AxeBuilder({ page }).analyze()
+  // Next.js adds its live region outside page landmarks after client navigation.
+  const results = await new AxeBuilder({ page }).exclude("next-route-announcer").analyze()
   expect(results.violations).toEqual([])
 }
 
@@ -106,7 +107,7 @@ test.describe("moderator toolkit", () => {
       })
 
     await expect(
-      page.getByRole("heading", { name: "Mental Health Forum Moderator Training" })
+      page.getByRole("heading", { name: "Mental Health Forum Moderator Toolkit" })
     ).toBeVisible()
     await expect(
       page.locator("main header").getByRole("img", { name: "Improving Peer Online Forums" })
@@ -122,7 +123,7 @@ test.describe("moderator toolkit", () => {
 
     const topics = page.locator("#topics article")
     await expect(topics).toHaveCount(10)
-    await expect(topics.first()).toContainText("About 15 minutes")
+    await expect(page.getByText("About 15 minutes each")).toBeVisible()
     await expect(topics.first().locator("img")).toHaveAttribute(
       "src",
       "/course-assets/topic1-edit.png"
@@ -192,11 +193,11 @@ test.describe("moderator toolkit", () => {
       .toContain("toolkit_view")
 
     await page.getByRole("link", { name: "Start Topic 1", exact: true }).click()
-    for (let step = 2; step <= 6; step += 1) {
+    for (let step = 2; step <= 5; step += 1) {
       await page.getByRole("button", { name: "Next", exact: true }).click()
-      await expect(page).toHaveURL(new RegExp(`/${step}`))
+      await expect(page).toHaveURL(new RegExp(`/topic-1-overview/${step}/?$`))
     }
-    await page.getByRole("button", { name: "Mark this step complete" }).click()
+    await page.getByRole("button", { name: "Next module" }).click()
     await followMainNavigation(page, "Resources")
     await page
       .getByRole("listitem")
@@ -356,12 +357,12 @@ test.describe("moderator toolkit", () => {
     ).toHaveAttribute("href", /topic-1-overview\/2\/?/)
   })
 
-  test("allows a completed step to be marked incomplete again", async ({ page }) => {
+  test("completes a step when a learner advances and retains it when going back", async ({ page }) => {
     const firstStepId = "PG1696930888397"
 
     await page.goto("/modules/topic-1-overview")
-    await page.getByRole("button", { name: "Mark this step complete" }).click()
-    await expect(page.getByRole("button", { name: "Mark this step incomplete" })).toBeVisible()
+    await page.getByRole("button", { name: "Next", exact: true }).click()
+    await expect(page).toHaveURL(/topic-1-overview\/2\/?$/)
     await expect
       .poll(() =>
         page.evaluate(
@@ -374,8 +375,8 @@ test.describe("moderator toolkit", () => {
       )
       .toBe(true)
 
-    await page.getByRole("button", { name: "Mark this step incomplete" }).click()
-    await expect(page.getByRole("button", { name: "Mark this step complete" })).toBeVisible()
+    await page.getByRole("button", { name: "Previous", exact: true }).click()
+    await expect(page).toHaveURL(/topic-1-overview\/?$/)
     await expect
       .poll(() =>
         page.evaluate(
@@ -386,33 +387,26 @@ test.describe("moderator toolkit", () => {
           [progressKey, firstStepId]
         )
       )
-      .toBe(false)
+      .toBe(true)
   })
 
   test("shows completed steps in compact module navigation", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 })
     await page.goto("/modules/topic-2-the-moderator-role")
 
-    const overview = page.getByLabel("Topic overview")
     const compactStatus = page.getByRole("list", {
       name: "Topic 2: The Moderator Role step completion status",
     })
     await expect(compactStatus).toBeVisible()
-    await expect(overview.locator("option").nth(0)).toHaveText(
-      "1. Topic 2: The Moderator Role"
-    )
-
-    await page.getByRole("button", { name: "Mark this step complete" }).click()
-    await expect(overview.locator("option").nth(0)).toHaveText(
-      "1. Topic 2: The Moderator Role ✓"
-    )
+    await expect(compactStatus.getByRole("button", { name: /Topic 2: The Moderator Role\..*Current step/ })).toBeVisible()
+    await page.getByRole("button", { name: "Next", exact: true }).click()
     await expect(
       compactStatus.getByRole("button", {
         name: /Topic 2: The Moderator Role\..*Completed/,
       })
     ).toBeVisible()
 
-    await overview.selectOption("3")
+    await compactStatus.getByRole("button", { name: /Key aspects/ }).click()
     await expect(page).toHaveURL(/topic-2-the-moderator-role\/3\/?$/)
     await expect(
       compactStatus.getByRole("button", {
@@ -441,7 +435,7 @@ test.describe("moderator toolkit", () => {
       const sideRail = page.getByRole("complementary", {
         name: "Topic 2: The Moderator Role step navigation",
       })
-      const compactOverview = page.getByLabel("Topic overview")
+      const compactOverview = page.getByRole("list", { name: /step completion status$/ })
       const heading = page.getByRole("heading", {
         level: 1,
         name: "Topic 2: The Moderator Role - Self-reflection",
@@ -481,13 +475,14 @@ test.describe("moderator toolkit", () => {
     const sideRail = page.getByRole("complementary", {
       name: "Topic 2: The Moderator Role step navigation",
     })
-    const overview = page.getByLabel("Topic overview")
+    const steps = page.getByRole("list", { name: /step completion status$/ })
+    const keyAspects = steps.getByRole("button", { name: /Key aspects/ })
 
     await expect(sideRail).toBeHidden()
-    await expect(overview).toBeVisible()
-    await overview.focus()
-    await expect(overview).toBeFocused()
-    await overview.selectOption("3")
+    await expect(steps).toBeVisible()
+    await keyAspects.focus()
+    await expect(keyAspects).toBeFocused()
+    await page.keyboard.press("Enter")
     await expect(page).toHaveURL(/topic-2-the-moderator-role\/3\/?$/)
     await expectNoHorizontalOverflow(page)
   })
@@ -562,7 +557,7 @@ test.describe("moderator toolkit", () => {
     const resume = resumedPage.getByRole("link", { name: "Resume learning" })
     await expect(resume).toHaveAttribute(
       "href",
-      "/modules/topic-1-overview/3"
+      "/modules/topic-1-overview/3/"
     )
     await resume.click()
     await expect(resumedPage).toHaveURL(/topic-1-overview\/3\/?$/)
@@ -581,10 +576,7 @@ test.describe("moderator toolkit", () => {
     await expect(page.getByText("0 of 10 topics complete")).toBeVisible()
 
     await page.goto("/modules/topic-1-overview/5")
-    await page.getByRole("button", { name: "Mark this step complete" }).click()
-    await expect(
-      page.locator("p:visible").filter({ hasText: "Step 5 of 5, 20% complete" })
-    ).toBeVisible()
+    await page.getByRole("button", { name: "Next module" }).click()
     await expect
       .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
       .toContain('"completedTopicIds":[]')
@@ -595,6 +587,7 @@ test.describe("moderator toolkit", () => {
     for (let index = 0; index < 4; index += 1) {
       await page.getByRole("button", { name: "Next", exact: true }).click()
     }
+    await page.getByRole("button", { name: "Next module" }).click()
     await expect
       .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
       .toContain('"completedTopicIds":["topic-1-overview"]')
@@ -617,7 +610,7 @@ test.describe("moderator toolkit", () => {
       .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
       .toContain("Keep this private reflection.")
     await page.getByRole("button", { name: "Next", exact: true }).click()
-    await page.getByRole("button", { name: "Mark this step complete" }).click()
+    await page.getByRole("button", { name: "Next module" }).click()
     await expect
       .poll(() => page.evaluate((key) => window.localStorage.getItem(key), progressKey))
       .toContain('"completedTopicIds":["topic-1-overview"]')
@@ -745,36 +738,26 @@ test.describe("moderator toolkit", () => {
     await expectNoAccessibilityViolations(page)
   })
 
-  test("returns from the glossary to the exact learning step and preserves history", async ({
+  test("preserves the exact learning step in browser history when visiting the glossary", async ({
     page,
   }) => {
     await page.goto("/modules/topic-4-mental-health-on-online-forums/12")
-    await page.getByRole("link", { name: "Search the glossary" }).click()
-
-    await expect(page).toHaveURL(/\/glossary\/?\?returnTo=/)
-    const returnLink = page.getByRole("link", {
-      name: "Back to Topic 4: Mental Health on Online Forums",
-    })
-    await expect(returnLink).toHaveAttribute(
-      "href",
-      /topic-4-mental-health-on-online-forums\/12\/?/
-    )
-    await returnLink.click()
-    await expect(page).toHaveURL(/topic-4-mental-health-on-online-forums\/12\/?$/)
+    await followMainNavigation(page, "Glossary")
+    await expect(page).toHaveURL(/\/glossary\/?$/)
 
     await page.goBack()
-    await expect(page).toHaveURL(/\/glossary\/?\?returnTo=/)
-    await page.goForward()
     await expect(page).toHaveURL(/topic-4-mental-health-on-online-forums\/12\/?$/)
+    await page.goForward()
+    await expect(page).toHaveURL(/\/glossary\/?$/)
   })
 
   test("finishes topic 10 without a navigation dead end", async ({ page }) => {
-    await page.goto("/modules/topic-10-course-summary/7")
+    await page.goto("/modules/topic-10-course-summary/6")
 
     await page.getByRole("button", { name: "Finish and return home" }).click()
     await expect(page).toHaveURL(/\/$/)
     await expect(
-      page.getByRole("heading", { name: "Mental Health Forum Moderator Training" })
+      page.getByRole("heading", { name: "Mental Health Forum Moderator Toolkit" })
     ).toBeVisible()
   })
 
@@ -861,7 +844,7 @@ test.describe("moderator toolkit", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 768, height: 900 })
-    await page.goto("/modules/topic-10-course-summary/5")
+    await page.goto("/modules/topic-10-course-summary/4")
 
     const entryForm = page.getByRole("link", {
       name: "Community of Practice Entry Form",
@@ -879,17 +862,9 @@ test.describe("moderator toolkit", () => {
     )
 
     await page.goto("/modules/topic-10-course-summary")
-    await expect(page.getByLabel("Topic overview").locator("option")).toHaveCount(7)
-    await expect(
-      page.getByLabel("Topic overview").locator("option", {
-        hasText: "Joining Instructions for Community of Practice",
-      })
-    ).toHaveCount(0)
-    await expect(
-      page.getByLabel("Topic overview").locator("option", {
-        hasText: "Reset Password for Community of Practice",
-      })
-    ).toHaveCount(0)
+    const steps = page.getByRole("list", { name: /step completion status$/ })
+    await expect(steps.getByRole("button")).toHaveCount(6)
+    await expect(steps.getByRole("button", { name: /Joining Instructions|Reset Password/ })).toHaveCount(0)
     await expectNoAccessibilityViolations(page)
   })
 
@@ -899,19 +874,15 @@ test.describe("moderator toolkit", () => {
     await page.setViewportSize({ width: 768, height: 900 })
     await page.goto("/modules/topic-1-overview/3")
 
-    await expect(page.getByLabel("Topic overview").locator("option")).toHaveCount(5)
-    await expect(
-      page
-        .getByLabel("Topic overview")
-        .locator("option")
-        .filter({ hasText: "Introductory Animation" })
-    ).toHaveCount(1)
+    const steps = page.getByRole("list", { name: /step completion status$/ })
+    await expect(steps.getByRole("button")).toHaveCount(5)
+    await expect(steps.getByRole("button", { name: /Introductory Animation/ })).toHaveCount(1)
     const video = page.locator("video")
     await expect(video).toBeVisible()
     await expect(video).toHaveAccessibleName("Topic 1: Overview - Introductory Animation")
     await expect(video).toHaveAttribute("controls", "")
     await expect(video).not.toHaveAttribute("autoplay", /.*/)
-    await expect(video.locator("source")).toHaveAttribute("src", "/media/videos/overview.mp4")
+    await expect(video).toHaveAttribute("src", "/media/videos/overview.mp4")
     await expect(video.locator("track[kind=captions]")).toHaveAttribute(
       "src",
       "/media/captions/overview.en.vtt"
@@ -930,11 +901,9 @@ test.describe("moderator toolkit", () => {
     await page.setViewportSize({ width: 768, height: 900 })
     await page.goto("/modules/topic-4-mental-health-on-online-forums/9")
 
-    const overview = page.getByLabel("Topic overview")
-    await expect(overview.locator("option")).toHaveCount(16)
-    await expect(
-      overview.locator("option").filter({ hasText: "Topic 4: Animation" })
-    ).toHaveCount(1)
+    const steps = page.getByRole("list", { name: /step completion status$/ })
+    await expect(steps.getByRole("button")).toHaveCount(16)
+    await expect(steps.getByRole("button", { name: /Topic 4: Animation/ })).toHaveCount(1)
     await expect(page.getByText("Feeling understood", { exact: true })).toBeVisible()
     await expect(
       page.getByText("Having the opportunity to help others - and feeling good about this")
@@ -1076,9 +1045,9 @@ test.describe("moderator toolkit", () => {
     await expect(choices.nth(1)).toBeFocused()
     await expectNoAccessibilityViolations(page)
 
-    await page.goto("/modules/topic-10-course-summary/6")
+    await page.goto("/modules/topic-10-course-summary/5")
     await expect(page.getByRole("link", { name: "Go to final quiz" })).toHaveCount(0)
-    await page.goto("/modules/topic-10-course-summary/7")
+    await page.goto("/modules/topic-10-course-summary/6")
     await page.getByRole("link", { name: "Go to final quiz" }).click()
     await expect(page.getByRole("heading", { name: "Quiz and Feedback" })).toBeVisible()
   })
@@ -1180,7 +1149,8 @@ test.describe("moderator toolkit", () => {
     )
 
     await expect(page.getByRole("button", { name: "Mark reflection complete" })).toHaveCount(0)
-    await page.getByRole("button", { name: "Mark this step complete" }).click()
+    await page.getByRole("button", { name: "Next", exact: true }).click()
+    await page.getByRole("button", { name: "Previous", exact: true }).click()
     await page.getByRole("button", { name: "Clear all reflections" }).click()
     const clearAllDialog = page.getByRole("dialog", {
       name: "Clear all reflection answers?",
@@ -1206,7 +1176,11 @@ test.describe("moderator toolkit", () => {
       ["The identification of a hazard, the likelihood of the hazard occurring and the impact."],
       ["A process which a moderator can follow to help categorise a concern"],
       ["To ensure that if there was a risk on a forum"],
-      ["An instance where there is difficulty related to unacceptable forum behaviour."],
+      [
+        "An instance where there is difficulty related to unacceptable forum behaviour.",
+        "Technical issues with a forum site.",
+        "Listening to others on forums and giving support.",
+      ],
       ["To avoid having to be honest about how they feel."],
       ["Engaging with social media."],
       ["Feeling what (we imagine) another person feels."],
@@ -1463,9 +1437,9 @@ test.describe("moderator toolkit", () => {
     await expect(trigger).toBeFocused()
 
     await page.goto("/modules/topic-1-overview")
-    const overview = page.getByLabel("Topic overview")
-    await expect(overview).toBeVisible()
-    await overview.selectOption("2")
+    const steps = page.getByRole("list", { name: /step completion status$/ })
+    await expect(steps).toBeVisible()
+    await steps.getByRole("button").nth(1).click()
     await expect(page).toHaveURL(/topic-1-overview\/2\/?$/)
   })
 

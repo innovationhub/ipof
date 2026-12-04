@@ -13,10 +13,11 @@ if (basePath && !basePath.startsWith("/")) {
 
 const environment = {
   ...process.env,
+  IPOF_STATIC_EXPORT: "1",
   NEXT_PUBLIC_IPOF_BASE_PATH: basePath,
 }
 const nextCli = path.resolve("node_modules/next/dist/bin/next")
-const next = spawnSync(process.execPath, [nextCli, "build"], {
+const next = spawnSync(process.execPath, [nextCli, "build", "--webpack"], {
   env: environment,
   stdio: "inherit",
 })

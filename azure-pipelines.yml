@@ -3,86 +3,89 @@ trigger:
     include:
       - main
 
+# Azure Repos queues PR builds through the main branch's Build Validation policy.
 pr: none
 
-parameters:
-  - name: nodeVersion
-    type: string
-    default: '20.x'
+variables:
+  AWS_REGION: eu-west-2
+  CI: 'true'
+
+pool:
+  vmImage: ubuntu-latest
 
 stages:
-  - stage: build
-    displayName: 'Build IPOF'
-    pool:
-      name: 'On-Premise'
-      demands:
-        - Agent.OS -equals Linux
+  - stage: Checks
+    displayName: Build and test
     jobs:
-      - job: build_static_site
-        displayName: 'Build static site'
+      - job: Check
         steps:
-          - checkout: self
-            clean: true
+          - template: .azuredevops/setup.yml
 
-          - task: NodeTool@0
-            displayName: 'Install Node.js'
-            inputs:
-              versionSpec: ${{ parameters.nodeVersion }}
+          - bash: |
+              set -euo pipefail
+              pnpm lint
+              pnpm typecheck
+              pnpm typecheck:infra
+              pnpm test
+              pnpm content:verify
+              pnpm media:verify
+              pnpm handover:verify
+              pnpm build:aws
+            displayName: Check code and package OpenNext
 
-          - script: npm ci
-            displayName: 'Install dependencies'
+          - bash: pnpm exec playwright install --with-deps chromium firefox webkit
+            displayName: Install Playwright browsers
 
-          - script: npm run lint
-            displayName: 'Run lint checks'
-
-          - script: npm run typecheck
-            displayName: 'Run type checks'
-
-          - script: npm run test
-            displayName: 'Run unit tests'
+          - bash: pnpm test:e2e
+            displayName: Test desktop and mobile learner journeys
             env:
-              CI: 'true'
+              NEXT_PUBLIC_IPOF_GA4_MEASUREMENT_ID: G-TEST123
 
-          - script: npm run build:bhft
-            displayName: 'Build production static export'
-            env:
-              IPOF_PACKAGE_BASE_PATH: '/itpi/ipof'
-              NODE_OPTIONS: '--max_old_space_size=4096'
+          - bash: |
+              set -euo pipefail
+              pnpm exec playwright test --config=playwright.compatibility.config.ts
+              pnpm test:hosting
+            displayName: Test browser compatibility and BHFT export
 
-          - publish: out
-            displayName: 'Publish static site'
-            artifact: ipof
+          - publish: playwright-report
+            artifact: playwright-report
+            displayName: Publish browser report
+            condition: succeededOrFailed()
 
-  - stage: deploy
-    displayName: 'Deploy IPOF'
-    dependsOn: build
-    condition: succeeded()
-    pool:
-      name: 'On-Premise'
-      demands:
-        - Agent.OS -equals Windows_NT
+  - stage: Production
+    displayName: Deploy IPOF to AWS
+    dependsOn: Checks
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'), ne(variables['Build.Reason'], 'PullRequest'))
+    lockBehavior: sequential
     variables:
-      - group: on-prem-webapp-pipeline
+      aws.rolecredential.maxduration: '3600'
     jobs:
-      - deployment: deploy_ipof
-        displayName: 'Deploy production static site'
+      - deployment: Deploy
         environment: IPOF
         strategy:
           runOnce:
             deploy:
               steps:
-                - checkout: none
+                - download: none
+                - template: .azuredevops/setup.yml
 
-                - download: current
-                  displayName: 'Download static site'
-                  artifact: ipof
-
-                - task: WindowsMachineFileCopy@2
-                  displayName: 'Copy files to production'
-                  retryCountOnTaskFailure: 10
+                - task: AWSShellScript@1
+                  displayName: Deploy production with AWS federation
                   inputs:
-                    MachineNames: lancaster.ac.uk
-                    AdminUserName: '$(itpibuild-UserName)'
-                    AdminPassword: '$(itpibuild-Password)'
-                    SourcePath: '$(Pipeline.Workspace)\ipof'
-                    TargetPath: '\\www\iss\sites\itpi\ipof'
+                    awsCredentials: aws-ipof-production
+                    regionName: $(AWS_REGION)
+                    scriptType: inline
+                    inlineScript: |
+                      set -euo pipefail
+                      pnpm run deploy --stage production
+                      SITE_URL="$(node -p 'require("./.sst/outputs.json").siteUrl')"
+                      echo "CloudFront URL $SITE_URL"
+                      echo "##vso[task.setvariable variable=IPOF_DEPLOYED_URL]$SITE_URL"
+
+                - bash: |
+                    set -euo pipefail
+                    pnpm exec playwright install --with-deps chromium
+                    pnpm test:deployed
+                  displayName: Smoke-test CloudFront
+                  env:
+                    IPOF_DEPLOYED_URL: $(IPOF_DEPLOYED_URL)

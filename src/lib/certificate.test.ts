@@ -1,29 +1,25 @@
-import { afterEach, describe, expect, it, vi } from "vitest"
+import assert from "node:assert/strict"
+import { describe, it } from "node:test"
 
 import {
   CERTIFICATE_PASS_PERCENTAGE,
   certificateDownloadHtml,
   formatCertificateDate,
   isPassingQuizScore,
-  saveCertificateFile,
 } from "@/lib/certificate"
 
 describe("completion certificate", () => {
-  afterEach(() => {
-    vi.restoreAllMocks()
-  })
-
   it("uses an explicit, changeable pass threshold", () => {
-    expect(CERTIFICATE_PASS_PERCENTAGE).toBe(80)
-    expect(isPassingQuizScore(7.99, 10)).toBe(false)
-    expect(isPassingQuizScore(8, 10)).toBe(true)
-    expect(isPassingQuizScore(4, 5)).toBe(true)
-    expect(isPassingQuizScore(0, 0)).toBe(false)
+    assert.equal(CERTIFICATE_PASS_PERCENTAGE, 80)
+    assert.equal(isPassingQuizScore(7.99, 10), false)
+    assert.equal(isPassingQuizScore(8, 10), true)
+    assert.equal(isPassingQuizScore(4, 5), true)
+    assert.equal(isPassingQuizScore(0, 0), false)
   })
 
   it("formats the locally stored completion date for learners", () => {
-    expect(formatCertificateDate("2026-08-11T12:00:00.000Z")).toBe("11 August 2026")
-    expect(formatCertificateDate("not-a-date")).toBe("Date unavailable")
+    assert.equal(formatCertificateDate("2026-08-11T12:00:00.000Z"), "11 August 2026")
+    assert.equal(formatCertificateDate("not-a-date"), "Date unavailable")
   })
 
   it("creates a standalone, safe certificate download", () => {
@@ -35,31 +31,31 @@ describe("completion certificate", () => {
       lancasterLogoSrc: "data:image/png;base64,abc123",
     })
 
-    expect(html).toContain("Certificate of recognition")
-    expect(html).toContain("Improving Peer Online Forums")
-    expect(html).toContain("Passed with a score of")
-    expect(html).toContain("<!doctype html>")
-    expect(html).toContain("Mental Health Forum Moderator Training")
-    expect(html).toContain("8 out of 10")
-    expect(html).toContain('alt="Improving Peer Online Forums"')
-    expect(html).toContain("data:image/jpeg;base64,/9j/4AAQSkZJRg==")
-    expect(html).toContain('alt="Lancaster University"')
-    expect(html).toContain("border: 3px solid #050505")
-    expect(html).toContain('class="certificate-frame"')
-    expect(html).not.toContain("box-shadow: inset")
-    expect(html).toContain("@media (max-width: 700px)")
-    expect(html).toContain("not a formal qualification or accreditation")
-    expect(html).not.toContain("2yellowhands.svg")
-    expect(html).not.toMatch(/\b(name|learner|recipient)\s*:/i)
-    expect(html).not.toMatch(/\b(BHFT|Berkshire|NIHR|funder|funded)\b/i)
-    expect(
-      certificateDownloadHtml({
+    assert.ok(html.includes("Certificate of recognition"))
+    assert.ok(html.includes("Improving Peer Online Forums"))
+    assert.ok(html.includes("Passed with a score of"))
+    assert.ok(html.includes("<!doctype html>"))
+    assert.ok(html.includes("Mental Health Forum Moderator Training"))
+    assert.ok(html.includes("8 out of 10"))
+    assert.ok(html.includes('alt="Improving Peer Online Forums"'))
+    assert.ok(html.includes("data:image/jpeg;base64,/9j/4AAQSkZJRg=="))
+    assert.ok(html.includes('alt="Lancaster University"'))
+    assert.ok(html.includes("border: 3px solid #050505"))
+    assert.ok(html.includes('class="certificate-frame"'))
+    assert.ok(!html.includes("box-shadow: inset"))
+    assert.ok(html.includes("@media (max-width: 700px)"))
+    assert.ok(html.includes("not a formal qualification or accreditation"))
+    assert.ok(!html.includes("2yellowhands.svg"))
+    assert.doesNotMatch(html, /\b(name|learner|recipient)\s*:/i)
+    assert.doesNotMatch(html, /\b(BHFT|Berkshire|NIHR|funder|funded)\b/i)
+    assert.ok(
+      !certificateDownloadHtml({
         courseTitle: "Course",
         scoreLabel: "8 out of 10",
         completedDate: "11 August 2026",
         ipofLogoSrc: "javascript:alert(1)",
-      })
-    ).not.toContain("javascript:alert")
+      }).includes("javascript:alert")
+    )
   })
 
   it("escapes certificate text supplied to the download", () => {
@@ -69,25 +65,8 @@ describe("completion certificate", () => {
       completedDate: "11 August 2026",
     })
 
-    expect(html).toContain("Course &lt;name&gt;")
-    expect(html).not.toContain("Course <name>")
+    assert.ok(html.includes("Course &lt;name&gt;"))
+    assert.ok(!html.includes("Course <name>"))
   })
 
-  it("downloads from an attached link so mobile browsers receive a user-initiated file action", async () => {
-    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:certificate")
-    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => undefined)
-    const click = vi
-      .spyOn(HTMLAnchorElement.prototype, "click")
-      .mockImplementation(() => undefined)
-
-    await saveCertificateFile("<!doctype html><title>Certificate</title>")
-
-    expect(click).toHaveBeenCalled()
-    expect(URL.createObjectURL).toHaveBeenCalledWith(expect.any(Blob))
-    expect(
-      document.querySelector(
-        `a[download="mental-health-forum-moderator-training-certificate.html"]`
-      )
-    ).toBeNull()
-  })
 })

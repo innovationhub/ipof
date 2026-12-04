@@ -2,8 +2,8 @@
 
 Next.js migration of the Mental Health Forum Moderator Training toolkit from Xerte template `2880`.
 
-The app is static and content-led. It has no login or server-side learner tracking.
-Progress and reflection state is stored in browser local storage.
+The app is content-led, with no login or server-side learner tracking.
+Progress and reflections stay in browser local storage.
 
 ## Stack
 
@@ -12,30 +12,43 @@ Progress and reflection state is stored in browser local storage.
 - Tailwind CSS v4
 - shadcn/ui on Base UI
 - localStorage progress persistence
-- Vitest unit tests
+- SST and OpenNext on AWS
+- Node.js unit tests
 - Playwright e2e tests with axe checks
 
 ## Run locally
 
+Use Node.js 24 and the pinned pnpm release. For SST development, use an
+authenticated `ipof` AWS CLI profile for account `REDACTED_AWS_ACCOUNT_ID` and choose your
+own stage name.
+
 ```sh
+corepack enable
 pnpm install --frozen-lockfile
-pnpm run content:generate
-pnpm run dev
+AWS_PROFILE=ipof pnpm dev --stage dev-yourname
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Use `pnpm dev:next` to work
+locally without AWS credentials.
 
 ## Validate the application
 
 ```sh
 pnpm run lint
 pnpm run typecheck
+pnpm run typecheck:infra
 pnpm run test
 pnpm run build
+pnpm run build:aws
+pnpm exec playwright install chromium firefox webkit
 pnpm run test:e2e
+pnpm run test:compatibility
 pnpm run test:hosting
 pnpm run handover:verify
 ```
+
+The production endpoint is the HTTPS CloudFront URL from SST. See
+[AWS hosting and release](docs/hosting/aws.md) for Azure DevOps, federation and rollback.
 
 ## Build a stakeholder release on GitHub
 
@@ -49,9 +62,8 @@ The **Build stakeholder release** workflow creates a downloadable static-site ZI
 5. Start the workflow and wait for the checks and build to finish.
 
 The completed run creates a numbered GitHub prerelease and a 30-day workflow
-artifact. Download the ZIP and extract its contents at the configured path on a
-static webserver. The ZIP excludes the Lancaster-only Cosign configuration. Do
-not open `index.html` directly from the filesystem.
+artifact. Download the ZIP and serve its contents from a static webserver at
+the configured path.
 
 ## Content
 
@@ -68,4 +80,4 @@ Source discovery material remains in `discovery/Moderator Training Info & Conten
 - Product/design notes: `PRODUCT.md`, `DESIGN.md`
 - Decision records: `docs/adr/`
 - QA screenshots: `artifacts/qa/`
-- Release and handover pack: `docs/handover/README.md`
+- Release dependencies: `docs/handover/dependency-inventory.md`

@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest"
+import assert from "node:assert/strict"
+import { describe, it } from "node:test"
 
 import {
   formatReflectionDownload,
@@ -8,9 +9,7 @@ import {
 
 describe("reflection helpers", () => {
   it("uses the source prompt identifier in a stable namespaced key", () => {
-    expect(reflectionKey("topic-2", "step-4", "prompt-3")).toBe(
-      "topic-2:step-4:prompt-3"
-    )
+    assert.equal(reflectionKey("topic-2", "step-4", "prompt-3"), "topic-2:step-4:prompt-3")
   })
 
   it("formats learner text as plain text with toolkit and topic context", () => {
@@ -27,12 +26,12 @@ describe("reflection helpers", () => {
       reflectionDrafts: { [key]: "<script>alert('private')</script>" },
     })
 
-    expect(output).toContain("Mental Health Forum Moderator Training Toolkit")
-    expect(output).toContain("Topic: Topic 2: The Moderator Role")
-    expect(output).toContain("Prompt 1\nWhat support would help?")
-    expect(output).toContain("<script>alert('private')</script>")
-    expect(output).toContain("Prompt 2\nWhat will you do next?\n\nNot answered")
-    expect(output).not.toContain("<html")
+    assert.ok(output.includes("Mental Health Forum Moderator Training Toolkit"))
+    assert.ok(output.includes("Topic: Topic 2: The Moderator Role"))
+    assert.ok(output.includes("Prompt 1\nWhat support would help?"))
+    assert.ok(output.includes("<script>alert('private')</script>"))
+    assert.ok(output.includes("Prompt 2\nWhat will you do next?\n\nNot answered"))
+    assert.ok(!output.includes("<html"))
   })
 
   it("formats learner text as a local PDF document", () => {
@@ -47,10 +46,10 @@ describe("reflection helpers", () => {
     }
 
     const pdf = formatReflectionFile(options, "pdf")
-    expect(pdf).toMatch(/^%PDF-1\.4/)
-    expect(pdf).toContain("Mental Health Forum Moderator Training Toolkit")
-    expect(pdf).toContain("What support would help?")
-    expect(pdf).toContain("<script>alert\\('private'\\)</script>")
-    expect(pdf).toContain("%%EOF")
+    assert.match(pdf, /^%PDF-1\.4/)
+    assert.ok(pdf.includes("Mental Health Forum Moderator Training Toolkit"))
+    assert.ok(pdf.includes("What support would help?"))
+    assert.ok(pdf.includes("<script>alert\\('private'\\)</script>"))
+    assert.ok(pdf.includes("%%EOF"))
   })
 })

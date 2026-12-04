@@ -40,7 +40,7 @@ test.describe("BHFT static package", () => {
     const frame = await toolkitFrame(page)
     await expect(
       frame.getByRole("heading", {
-        name: "Mental Health Forum Moderator Training",
+        name: "Mental Health Forum Moderator Toolkit",
       })
     ).toBeVisible()
     await expect(frame.locator("#ipof-toolkit")).toHaveCount(1)
@@ -115,7 +115,7 @@ test.describe("BHFT static package", () => {
     await frame.goto(
       `${page.url().split("/bhft-host/")[0]}${basePath}/modules/topic-1-overview/3`
     )
-    await expect(frame.locator("video source")).toHaveAttribute(
+    await expect(frame.locator("video")).toHaveAttribute(
       "src",
       `${basePath}/media/videos/overview.mp4`
     )
@@ -147,7 +147,7 @@ test.describe("BHFT static package", () => {
     page,
   }) => {
     let externalRequests = 0
-    await page.route("https://www.nhs.uk/**", (route) => route.abort())
+    await context.route("https://www.nhs.uk/**", (route) => route.abort())
     context.on("request", (request) => {
       if (request.url().startsWith("https://www.nhs.uk/")) externalRequests += 1
     })

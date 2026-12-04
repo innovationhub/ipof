@@ -2,6 +2,9 @@ import { z } from "zod"
 
 import courseJson from "./generated/course-content.json"
 
+// Avoid Zod's dynamic code generation under the site's script CSP.
+z.config({ jitless: true })
+
 const resourceSchema = z.object({
   title: z.string(),
   url: z.string(),
