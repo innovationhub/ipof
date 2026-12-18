@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process"
+import { copyFileSync } from "node:fs"
 import path from "node:path"
 
 const defaultBasePath = "/mental-health-forum-moderator-toolkit"
@@ -22,6 +23,10 @@ const next = spawnSync(process.execPath, [nextCli, "build", "--webpack"], {
   stdio: "inherit",
 })
 if (next.status !== 0) process.exit(next.status ?? 1)
+
+for (const name of ["LICENSE", "NOTICE"]) {
+  copyFileSync(path.resolve(name), path.resolve("out", `${name}.txt`))
+}
 
 const verify = spawnSync(
   process.execPath,

@@ -35,11 +35,14 @@ const analytics = analyticsCsp()
 
 const files = filesBelow(outputDir).sort()
 const requiredFiles = [
+  "LICENSE.txt",
+  "NOTICE.txt",
   "index.html",
   "accessibility/index.html",
   "glossary/index.html",
   "quiz/index.html",
   "resources/index.html",
+  "reuse/index.html",
   "modules/topic-1-overview/index.html",
   "downloads/five-ways-to-wellbeing.pdf",
   "media/videos/overview.mp4",

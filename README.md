@@ -95,7 +95,8 @@ pnpm install --frozen-lockfile
 IPOF_PACKAGE_BASE_PATH=/ pnpm run build:bhft
 ```
 
-Upload the contents of `out/` to an HTTPS static web host. To host within an
+The build includes `LICENSE.txt` and `NOTICE.txt`. Upload the contents of `out/`
+to an HTTPS static web host. To host within an
 existing site, replace `/` with the final path (for example `/training`) before
 building. No learner accounts or database are needed. Check navigation, media,
 downloads and accessibility on the hosted site before sharing it.
