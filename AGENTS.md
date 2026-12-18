@@ -46,10 +46,14 @@ Concept references live in `assets/concepts/`.
 Content source priority:
 
 1. Live Xerte XML for template `2880`
-2. Local client materials in `discovery/Moderator Training Info & Content`
+2. Privately held client materials (formerly `discovery/Moderator Training Info & Content`)
 3. Explicit ADRs
 
 Keep content data typed and schema-checked. Do not bury course content in JSX when it can live in structured content files.
+
+Do not commit original client documents, review comments or planning files. They
+are retained in a private backup outside the repository; published course XML,
+generated content and runtime assets remain tracked.
 
 ## Implementation Style
 

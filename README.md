@@ -74,7 +74,33 @@ The migrated course data is generated from:
 - `scripts/generate-course-content.mjs`
 - output: `src/content/generated/course-content.json`
 
-Source discovery material remains in `discovery/Moderator Training Info & Content`.
+Original client drafts, review comments and planning documents are held privately
+outside this repository. The published XML, generated course data and runtime
+media remain available here.
+
+## Reuse and licence
+
+Charities and other organisations can fork this repository and host their own
+copy. The original project contributions are [MIT licensed](LICENSE); retain
+the licence, training credits and [third-party notices](NOTICE). Update your
+organisation details, feedback links and accessibility contact, and check
+permission for any third-party images or logos you reuse.
+
+For a static site without AWS, use **Build stakeholder release** in your fork's
+Actions tab as described above, or build locally with Node.js 24:
+
+```sh
+corepack enable
+pnpm install --frozen-lockfile
+IPOF_PACKAGE_BASE_PATH=/ pnpm run build:bhft
+```
+
+Upload the contents of `out/` to an HTTPS static web host. To host within an
+existing site, replace `/` with the final path (for example `/training`) before
+building. No learner accounts or database are needed. Check navigation, media,
+downloads and accessibility on the hosted site before sharing it.
+
+The site includes these basic instructions at `/reuse`, linked from its footer.
 
 ## Documentation
 

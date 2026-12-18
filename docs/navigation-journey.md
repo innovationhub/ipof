@@ -11,6 +11,9 @@ The toolkit presents one learning journey without imposing prerequisites.
 Topic 10 contains the course summary, final self-reflection and final page linking to the
 standalone quiz. Supporting pages remain directly available without locking a learner out.
 
+The shared footer links to `/reuse`, which gives charities and other organisations
+basic instructions to fork the repository and deploy their own static copy.
+
 ## Start and resume
 
 - With no saved location, the primary dashboard action is **Start Topic 1**.

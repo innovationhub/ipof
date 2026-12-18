@@ -349,6 +349,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         ) : null}
         {children}
       </main>
+      <footer
+        className={cn(
+          "border-t px-5 py-4 text-sm print:hidden lg:px-10",
+          sidebarCollapsed ? "lg:ml-12" : "lg:ml-[280px]"
+        )}
+      >
+        <Link
+          href="/reuse"
+          className="text-primary underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring"
+        >
+          Use this toolkit for your organisation
+        </Link>
+      </footer>
     </div>
   )
 }
