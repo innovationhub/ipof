@@ -1,7 +1,5 @@
 import { execFileSync, spawnSync } from "node:child_process"
-
-const accountId = "REDACTED_AWS_ACCOUNT_ID"
-const region = "eu-west-2"
+import { loadAwsDeploymentConfig } from "./lib/aws-deployment-config.mjs"
 const [command, stageFlag, stage, ...extra] = process.argv.slice(2)
 const personal = /^dev-[a-z0-9][a-z0-9-]{0,24}$/.test(stage ?? "")
 if (stageFlag !== "--stage" || extra.length || !(
@@ -11,6 +9,14 @@ if (stageFlag !== "--stage" || extra.length || !(
   process.exit(1)
 }
 
+let configuration
+try {
+  configuration = loadAwsDeploymentConfig(command === "deploy")
+} catch (error) {
+  console.error(error.message)
+  process.exit(1)
+}
+const { accountId, region } = configuration
 const env = { ...process.env, AWS_REGION: region, AWS_DEFAULT_REGION: region }
 const pipeline = command === "deploy" && env.TF_BUILD?.toLowerCase() === "true"
 let actualAccount
@@ -34,11 +40,11 @@ try {
     "sts", "get-caller-identity", "--query", "Account", "--output", "text",
   ], { env, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }).trim()
 } catch {
-  console.error(`Unable to verify AWS credentials for account ${accountId}`)
+  console.error("Unable to verify AWS credentials for the configured deployment account")
   process.exit(1)
 }
 if (actualAccount !== accountId) {
-  console.error(`IPOF expected AWS account ${accountId} but AWS returned ${actualAccount}`)
+  console.error("AWS credentials do not match IPOF_AWS_ACCOUNT_ID")
   process.exit(1)
 }
 

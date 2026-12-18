@@ -2,6 +2,10 @@ AWSTemplateFormatVersion: '2010-09-09'
 Description: Azure DevOps OIDC federation for IPOF production
 
 Parameters:
+  ExpectedAccountId:
+    Type: String
+    AllowedPattern: '[0-9]{12}'
+    Description: Target AWS account ID supplied privately by the deployment owner
   AzureDevOpsOrganizationId:
     Type: String
     AllowedPattern: '[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}'
@@ -23,8 +27,8 @@ Parameters:
 Rules:
   WorkloadAccount:
     Assertions:
-      - Assert: !Equals [!Ref 'AWS::AccountId', 'REDACTED_AWS_ACCOUNT_ID']
-        AssertDescription: IPOF federation must be installed in account REDACTED_AWS_ACCOUNT_ID
+      - Assert: !Equals [!Ref 'AWS::AccountId', !Ref ExpectedAccountId]
+        AssertDescription: IPOF federation must be installed in the configured target account
 
 Conditions:
   NewProvider: !Equals [!Ref CreateProvider, 'true']

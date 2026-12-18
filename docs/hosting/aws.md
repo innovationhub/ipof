@@ -1,9 +1,27 @@
 # AWS development and deployment
 
 Production at https://ipof.co.uk uses SST and OpenNext. The configured workload
-account, region, protected production stage, domain, certificate and hosted zone
-are defined in `sst.config.ts`. Forks can use the static release instead, or
-replace those settings with their own AWS resources.
+account, certificate and hosted zone are supplied privately. The production
+stage and domain behaviour are defined in `sst.config.ts`. Forks can use the
+static release instead, or configure their own AWS resources.
+
+## Private configuration
+
+Set these variables in ignored `.env.local` or the deployment environment:
+
+| Variable | Purpose |
+| --- | --- |
+| `IPOF_AWS_ACCOUNT_ID` | Required account pin, checked against the resolved AWS credentials |
+| `IPOF_AWS_REGION` | Workload region; defaults to `eu-west-2` |
+| `IPOF_AWS_CERTIFICATE_ARN` | Production ACM certificate in `us-east-1`, belonging to the pinned account |
+| `IPOF_AWS_HOSTED_ZONE_ID` | Production Route 53 hosted zone |
+
+Do not commit real account IDs or resource identifiers. The deployment wrapper
+and SST load the same private configuration. Production requires the certificate
+and hosted zone; personal development only requires the account pin.
+
+The retained federation template also takes `ExpectedAccountId` as a private
+parameter when creating or updating its stack.
 
 ## Development
 

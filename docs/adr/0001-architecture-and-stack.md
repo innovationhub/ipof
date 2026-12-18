@@ -11,6 +11,9 @@ export for other hosts and iframe integration. Neither mode requires learner
 accounts or server-side learner tracking. Progress and reflections remain in
 browser local storage.
 
+AWS account and domain resource identifiers are private deployment configuration,
+loaded from ignored local files or environment variables and validated before use.
+
 Use the Node.js test runner for unit tests and Playwright for learning-flow,
 local-persistence, mobile and accessibility checks. Hosting policy and content
 verification are part of the relevant build/release checks.

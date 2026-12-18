@@ -2,11 +2,10 @@
 /// <reference path="./.sst/platform/config.d.ts" />
 /* eslint-enable @typescript-eslint/triple-slash-reference */
 
-const accountId = "REDACTED_AWS_ACCOUNT_ID"
-const region = "eu-west-2"
-
 export default $config({
-  app({ stage }) {
+  async app({ stage }) {
+    const { loadAwsDeploymentConfig } = await import("./scripts/lib/aws-deployment-config.mjs")
+    const { accountId, region } = loadAwsDeploymentConfig()
     return {
       name: "ipof",
       home: "aws",
@@ -19,6 +18,8 @@ export default $config({
   },
   async run() {
     const production = $app.stage === "production"
+    const { loadAwsDeploymentConfig } = await import("./scripts/lib/aws-deployment-config.mjs")
+    const { accountId, certificateArn, hostedZoneId } = loadAwsDeploymentConfig(production)
     if (production ? $dev : !$dev || !/^dev-[a-z0-9][a-z0-9-]{0,24}$/.test($app.stage)) {
       throw new Error("Use sst dev with a personal dev-<name> stage or deploy production")
     }
@@ -59,9 +60,9 @@ export default $config({
       domain: production ? {
         name: "ipof.co.uk",
         aliases: ["www.ipof.co.uk"],
-        cert: "YOUR_ACM_CERTIFICATE_ARN",
+        cert: certificateArn,
         dns: sst.aws.dns({
-          zone: "YOUR_HOSTED_ZONE_ID",
+          zone: hostedZoneId,
           transform: {
             record(args) {
               // CloudFront aliases do not support Route 53 target health checks.
