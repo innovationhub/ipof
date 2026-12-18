@@ -17,6 +17,9 @@ a private backup outside the checkout. Published Xerte XML, generated course
 data, runtime media and the migration site map remain in the repository so
 content generation and verification remain reproducible.
 
+Replace personal email addresses in commit metadata with a non-deliverable
+address while preserving contributor names.
+
 ## Consequences
 
 - Client source documents are consulted privately when needed; they must not be
