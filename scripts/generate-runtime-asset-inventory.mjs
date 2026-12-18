@@ -6,7 +6,7 @@ import { loadRuntimeAssetPolicy } from "./lib/runtime-assets.mjs"
 
 const root = process.cwd()
 const checkOnly = process.argv.includes("--check")
-const outputPath = path.join(root, "docs/runtime-asset-inventory.md")
+const outputPath = path.join(root, "data/generated/runtime-asset-inventory.md")
 const course = JSON.parse(
   fs.readFileSync(path.join(root, "src/content/generated/course-content.json"), "utf8")
 )
@@ -124,7 +124,7 @@ for (const link of externalLinks) {
 const lines = [
   "# Runtime asset and link inventory",
   "",
-  "This register covers deployable course images, downloads and external destinations. Historical discovery evidence is not a runtime dependency.",
+  "This generated register covers deployable course images, downloads and external destinations.",
   "",
   "## Summary",
   "",
@@ -172,6 +172,7 @@ if (checkOnly) {
     `Runtime inventory is current: ${localCourseAssets.length} images, ${downloads.length} downloads, ${externalLinks.length} external links`
   )
 } else {
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true })
   fs.writeFileSync(outputPath, output)
   console.log(`Wrote ${outputPath}`)
 }

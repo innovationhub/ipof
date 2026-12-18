@@ -19,7 +19,8 @@ export default function ReusePage() {
           <a href="https://github.com/innovationhub/ipof/blob/main/LICENSE">
             MIT licence
           </a>
-          . No learner accounts or database are needed; progress and reflections
+          . Training content and media retain their existing rights and credits.
+          No learner accounts or database are needed; progress and reflections
           stay in each learner’s browser.
         </p>
         <h2>Fork and deploy</h2>

@@ -1,6 +1,6 @@
 # Runtime asset and link inventory
 
-This register covers deployable course images, downloads and external destinations. Historical discovery evidence is not a runtime dependency.
+This generated register covers deployable course images, downloads and external destinations.
 
 ## Summary
 

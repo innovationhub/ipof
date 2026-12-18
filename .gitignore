@@ -17,6 +17,7 @@
 /.next/
 /.open-next/
 /.sst/
+/sst-env.d.ts
 /out/
 
 # production
@@ -41,6 +42,6 @@ next-env.d.ts
 .vercel
 
 # private source material and local agent working files
-/discovery/Moderator Training Info & Content/
+/discovery/
 /.anvil/
-/docs/handover/ipof-remaining-work.html
+/docs/handover/

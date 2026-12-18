@@ -1,29 +1,16 @@
-# ADR 0001: Architecture and Stack
+# ADR 0001: Application architecture
 
-## Status
+Status: Accepted
 
-Accepted
+Use Next.js App Router, React, TypeScript, Tailwind CSS and shadcn/ui. Training
+content lives in structured, schema-checked data rather than course JSX.
+Browser APIs and learner state stay behind client-component boundaries.
 
-## Context
+Production uses SST/OpenNext on AWS. The same application supports a static
+export for other hosts and iframe integration. Neither mode requires learner
+accounts or server-side learner tracking. Progress and reflections remain in
+browser local storage.
 
-The toolkit is moving from Xerte to a Berkshire NHS-hosted web platform. The brief requires Next.js, Tailwind CSS, and shadcn/ui. The app must not require login, but should persist module progress locally.
-
-## Decision
-
-Use:
-
-- Next.js App Router
-- TypeScript
-- Tailwind CSS
-- shadcn/ui components
-- Local storage for learner progress and optional reflection drafts
-- Structured content data with schema validation
-- Playwright for e2e and visual smoke tests
-
-## Consequences
-
-- The app can be hosted as a standard Next.js project.
-- Local progress is device/browser-specific.
-- No server infrastructure is needed for learner identity or tracking.
-- Client-only state must be isolated behind client components.
-- Content migration needs validation because the original Xerte content is not naturally typed.
+Use the Node.js test runner for unit tests and Playwright for learning-flow,
+local-persistence, mobile and accessibility checks. Hosting policy and content
+verification are part of the relevant build/release checks.

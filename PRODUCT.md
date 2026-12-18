@@ -6,7 +6,7 @@ product
 
 ## Product Purpose
 
-Move the Mental Health Forum Moderator Training toolkit off Xerte and into a Berkshire NHS-hosted web app. The app helps mental health forum moderators work through short training modules, revisit key terms, complete reflections, and track local progress without needing an account.
+Provide a web-based Mental Health Forum Moderator Training toolkit, with production hosted on AWS and a static export for other organisations. The app helps mental health forum moderators work through short training modules, revisit key terms, complete reflections, and track local progress without needing an account.
 
 ## Users
 

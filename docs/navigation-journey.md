@@ -24,8 +24,8 @@ basic instructions to fork the repository and deploy their own static copy.
 
 ## Module routes
 
-- Every step has a stable address:
-  `/modules/{module-slug}?step={number}`.
+- The first step uses `/modules/{module-slug}`; subsequent steps use the stable
+  address `/modules/{module-slug}/{step-number}`.
 - Browser back and forward work because step changes push a route rather than replacing local
   component state.
 - Desktop widths from 1280px upward provide the full step rail beside the lesson, covering
@@ -40,5 +40,5 @@ basic instructions to fork the repository and deploy their own static copy.
 
 Module links to the glossary include the originating module step in a `returnTo` parameter. The
 glossary offers a labelled return link to that exact location. The return value is accepted only
-when it is a relative `/modules/{slug}` path with an optional positive numeric `step`; external
-origins, fragments and additional parameters are rejected.
+when it is a valid relative module/step route; external origins, fragments and
+additional parameters are rejected.

@@ -108,26 +108,15 @@ those controls.
 IPOF uses the direct GA4 adapter for `G-WH62LJ4R8T`. It does not embed
 `GTM-KBSZK86H`. Before enabling the production measurement ID, verify the published
 tag no longer enables automatic form, search, scroll, download, video, history or
-personal-data collection. The published tag was rechecked on 4 December 2026
-after the owner saved the property settings: automatic event detection is off,
-the Enhanced Measurement listeners are absent, automatic and manual
-user-provided data detection are off, and Google Signals is disabled.
+personal-data collection. Keep automatic event detection, Enhanced Measurement,
+automatic/manual user-provided data detection and Google Signals disabled.
 The SST deployment requires `IPOF_GA4_ENABLED=1` to include the production
 measurement ID; its default is off. Set this deployment variable only after
 verifying those property controls. Local browser checks use a stub measurement ID.
 
-Deployed locally on 4 December 2026 using AWS profile `ipof`, with release
-`ipof@5362e88-workspace-ga4-20261204-1644`. Live checks verified no Google script,
-GA requests or GA cookies before consent; the governed `toolkit_view` event after
-Allow; zero browser trace sampling before consent and 10% after it; and no
-further GA requests after Reject or a reload with the saved rejection.
-Synthetic reflection, URL-query and fragment markers were absent from outgoing
-third-party requests. No automatic page view or CSP violation was observed.
-A separate normal request to Google's collection endpoint returned HTTP 204.
+## Host configuration
 
-## BHFT decisions required before production
-
-BHFT must record:
+Each deploying organisation must record:
 
 1. which provider or providers are approved;
 2. the production project identifiers and collection origins;

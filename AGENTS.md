@@ -10,7 +10,7 @@ This project uses the current Next.js scaffold. Next APIs and conventions may di
 
 ## Project
 
-This repo contains a Next.js migration of the Mental Health Forum Moderator Training toolkit from Xerte to a Berkshire NHS-hosted web app.
+This repo contains a Next.js migration of the Mental Health Forum Moderator Training toolkit from Xerte. Production runs on AWS, with an optional static package for other hosts.
 
 The product is a content-led learning tool, not a marketing site. Build the actual learning experience first.
 
@@ -46,7 +46,7 @@ Concept references live in `assets/concepts/`.
 Content source priority:
 
 1. Live Xerte XML for template `2880`
-2. Privately held client materials (formerly `discovery/Moderator Training Info & Content`)
+2. Privately held client materials
 3. Explicit ADRs
 
 Keep content data typed and schema-checked. Do not bury course content in JSX when it can live in structured content files.
@@ -80,4 +80,6 @@ Playwright tests should cover the main learning flow, local progress persistence
 ## Documentation
 
 - ADRs live in `docs/adr/`.
+- Keep docs focused on current guidance. Generated content reports live in
+  `data/generated/`; release/dependency snapshots belong in ignored `build/`.
 - Update docs when changing architecture, content source policy, state persistence, design direction, deployment assumptions, or testing strategy.

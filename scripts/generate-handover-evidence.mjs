@@ -33,7 +33,7 @@ application dependencies in a Next.js static export.
 
 - ${directDependencies.length} direct dependencies
 - ${sbom.components.length} locked direct and transitive packages
-- Full inventory: \`docs/handover/sbom.cdx.json\`
+- Full inventory: \`build/handover/sbom.cdx.json\`
 
 | Package | Declared | Locked | Purpose |
 | --- | --- | --- | --- |
@@ -47,8 +47,8 @@ ${directDependencies.map(({ name, range, purpose }) => {
 const sbomJson = `${JSON.stringify(sbom, null, 2)}\n`
 
 const outputs = [
-  ["docs/handover/dependency-inventory.md", markdown],
-  ["docs/handover/sbom.cdx.json", sbomJson],
+  ["build/handover/dependency-inventory.md", markdown],
+  ["build/handover/sbom.cdx.json", sbomJson],
 ]
 
 let hasDifference = false
@@ -73,7 +73,7 @@ for (const [relativePath, content] of outputs) {
 }
 
 if (hasDifference) {
-  console.error("Run pnpm handover:generate and commit the generated evidence.")
+  console.error("Run pnpm handover:generate to refresh the local dependency evidence.")
   process.exit(1)
 }
 

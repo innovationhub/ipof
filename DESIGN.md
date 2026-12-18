@@ -26,14 +26,6 @@ Use a professional learning workspace:
 
 These are north-star references. Do not rasterize the UI. Recreate the structure and visual intent with semantic components.
 
-## Client Design System Proposal
-
-The client-facing design language, tokens, component rules, responsive behaviour and accessibility conventions are documented in:
-
-- [`docs/design-system/moderator-toolkit-design-system-proposal.html`](docs/design-system/moderator-toolkit-design-system-proposal.html)
-
-Use this document for visual sign-off. It includes an interactive primary-colour control so the structural NHS blue and illustration-derived accent options can be reviewed in context.
-
 ## Palette
 
 Primary palette from Xerte and supplied illustration assets:
