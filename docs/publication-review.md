@@ -21,3 +21,7 @@ text and metadata, GitHub branches/tags/releases/artifacts, and runtime media.
 The complete original history and client materials are backed up privately
 outside the checkout. Do not restore excluded files or merge old uncleaned
 branches into the public history.
+
+GitHub still served an old commit after the force-push. The original repository
+is therefore retained as a private archive, with a clean replacement at the same
+public address. The replacement publishes only cleaned main history.

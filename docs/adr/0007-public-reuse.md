@@ -20,6 +20,12 @@ content generation and verification remain reproducible.
 Replace personal email addresses in commit metadata with a non-deliverable
 address while preserving contributor names.
 
+GitHub retained old commit objects after the force-push. Retain the original
+GitHub repository as a private archive and publish a clean repository at the
+same `innovationhub/ipof` address, so excluded material cannot be retrieved
+through old commit links. The replacement has a new repository ID; integrations
+that select individual repositories may need reconnecting.
+
 ## Consequences
 
 - Client source documents are consulted privately when needed; they must not be
